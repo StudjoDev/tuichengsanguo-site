@@ -3,16 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>推城三國官方網站｜調兵遣將，一舉破城</title>
-<meta name="description" content="調兵遣將，一舉破城！Q 版三國出兵策略手機遊戲，四大陣營、36 關戰役、32 位武將。武將不靠抽、取得不重複；免費遊玩、無內購，台灣 iPhone／Android 版現已推出。">
+<title>推城三國｜直式單機三國策略遊戲</title>
+<meta name="description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。看準兵種相剋、出兵攻城，挑戰四大陣營 36 關，招募 32 位武將。免費下載，無內購。">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/">
+<!-- locale-alternates:start -->
+<link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tuichengsanguo.com/zh-hans/">
+<link rel="alternate" hreflang="en" href="https://tuichengsanguo.com/en/">
+<link rel="alternate" hreflang="ja" href="https://tuichengsanguo.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://tuichengsanguo.com/ko/">
+<link rel="alternate" hreflang="th" href="https://tuichengsanguo.com/th/">
+<link rel="alternate" hreflang="es" href="https://tuichengsanguo.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://tuichengsanguo.com/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://tuichengsanguo.com/en/">
+<!-- locale-alternates:end -->
 <link rel="icon" type="image/png" href="assets/icon-256.png">
 <link rel="apple-touch-icon" href="assets/icon-256.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="推城三國">
-<meta property="og:title" content="推城三國官方網站｜調兵遣將，一舉破城">
-<meta property="og:description" content="調兵遣將，一舉破城！Q 版三國出兵策略手機遊戲，四大陣營、36 關戰役、32 位武將。武將不靠抽、取得不重複；免費遊玩、無內購，台灣 iPhone／Android 版現已推出。">
+<meta property="og:title" content="推城三國｜直式單機三國策略遊戲">
+<meta property="og:description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。看準兵種相剋、出兵攻城，挑戰四大陣營 36 關，招募 32 位武將。免費下載，無內購。">
 <meta property="og:url" content="https://tuichengsanguo.com/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="zh_TW">
@@ -50,13 +61,16 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(226,192,126,.18)}
 .foot a{color:#c9bda7;text-decoration:none}
 .foot a:hover{color:#f3dcaa}
+#languages a{display:inline-flex;align-items:center;min-height:44px}
+#languages a[aria-current="page"]{font-weight:700;color:#efe6d6}
 @media (min-width:901px){.mnav{display:none!important}}
 @media (max-width:900px){.dnav{display:none!important}.factions{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){
 .wrap{padding-left:20px;padding-right:20px}
-.hero{min-height:820px;background-position:42% 0;background-image:linear-gradient(180deg,rgba(12,10,8,.35) 0%,rgba(12,10,8,0) 14%,rgba(12,10,8,0) 36%,rgba(12,10,8,.85) 58%,#0c0a08 90%),url(assets/keyart.webp)}
+.hero{min-height:clamp(480px,75svh,640px);background-position:42% 0;background-image:linear-gradient(180deg,rgba(12,10,8,.35) 0%,rgba(12,10,8,0) 14%,rgba(12,10,8,0) 36%,rgba(12,10,8,.85) 58%,#0c0a08 90%),url(assets/keyart.webp)}
 .tag .dot{display:none}
-.hero-logo{width:300px}
+.hero>.wrap{padding-bottom:32px!important}
+.hero-logo{width:min(300px,80vw)}
 .tag span{display:block}
 .sec{padding-top:56px;padding-bottom:56px}
 .head{margin-bottom:28px}
@@ -86,7 +100,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <a href="#factions" style="display: flex; align-items: center; min-height: 44px;">四大陣營</a>
 <a href="#gallery" style="display: flex; align-items: center; min-height: 44px;">遊戲畫面</a>
 <a href="support.html" style="display: flex; align-items: center; min-height: 44px;">客服中心</a>
-<span style="padding: 6px 14px; border: 1px solid rgba(226,192,126,.5); border-radius: 999px; font-size: 13px; color: #e2c07e;">台灣現已推出</span>
+<a href="#languages" aria-label="選擇語言 / Choose language" style="display: flex; align-items: center; min-height: 44px;">語言 / Language</a>
 </nav>
 <details class="mnav" style="position: relative;">
 <summary aria-label="開啟選單" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #efe6d6;">
@@ -97,6 +111,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <a href="#factions" style="display: flex; align-items: center; min-height: 48px; padding: 0 20px;">四大陣營</a>
 <a href="#gallery" style="display: flex; align-items: center; min-height: 48px; padding: 0 20px;">遊戲畫面</a>
 <a href="support.html" style="display: flex; align-items: center; min-height: 48px; padding: 0 20px;">客服中心</a>
+<a href="#languages" aria-label="選擇語言 / Choose language" style="display: flex; align-items: center; min-height: 48px; padding: 0 20px;">語言 / Language</a>
 </nav>
 </details>
 </div>
@@ -104,13 +119,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 
 <section id="top" class="hero" style="display: flex; align-items: flex-end;">
 <div class="wrap" style="padding-bottom: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;">
-<img class="hero-logo" src="assets/logo.webp" alt="推城三國" style="height: auto;">
+<h1 style="margin: 0; line-height: 0;"><img class="hero-logo" src="assets/logo.webp" alt="推城三國" style="height: auto;"></h1>
 <p class="tag" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 32px; line-height: 1.4; letter-spacing: .08em; color: #f6e7c4;"><span>調兵遣將</span><span class="dot">・</span><span>一舉破城</span></p>
 <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.75; color: #e6dccb;">Q 版名將，率軍出征。調度糧草、掌握奧義時機，一路攻破敵營！</p>
-<p style="margin: 0; font-size: 14px; color: #d0c4ad;">台灣現已推出｜iOS・Android｜免費・無內購</p>
+<p style="margin: 0; font-size: 14px; color: #d0c4ad;">直式單機策略｜iOS・Android｜免費下載・無內購</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; width: 100%;">
 <a href="https://apps.apple.com/tw/app/%E6%8E%A8%E5%9F%8E%E4%B8%89%E5%9C%8B/id6820594185" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="142" height="52" style="display: block; height: 52px; width: auto;"></a>
-<a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dlaunch_tw" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="175" height="52" style="display: block; height: 52px; width: auto;"></a>
+<a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hant" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="175" height="52" style="display: block; height: 52px; width: auto;"></a>
 </div>
 </div>
 </section>
@@ -224,7 +239,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
 <img loading="lazy" decoding="async" src="assets/icon-256.png" alt="" style="width: 88px; height: 88px; border-radius: 20px;">
 <h2 class="h2" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 40px; letter-spacing: .05em; color: #f6e7c4;">上市資訊</h2>
-<p style="margin: 0; color: #d8ccb6;">台灣 iPhone／Android 版現已推出，免費下載。</p>
+<p style="margin: 0; color: #d8ccb6;">iOS、Android 版皆可免費下載。供應情形依商店帳號所在地區而異。</p>
 <dl class="info" style="width: 100%; max-width: 960px; margin: 24px 0 0; border: 1px solid rgba(226,192,126,.18);">
 <div style="background: #16120e; padding: 22px 16px; display: flex; flex-direction: column; gap: 4px;">
 <dt style="font-size: 13px; color: #b8ab93;">類型</dt>
@@ -235,8 +250,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <dd style="margin: 0; font-weight: 700; color: #f1e6d2;">iOS・Android</dd>
 </div>
 <div style="background: #16120e; padding: 22px 16px; display: flex; flex-direction: column; gap: 4px;">
-<dt style="font-size: 13px; color: #b8ab93;">首發地區</dt>
-<dd style="margin: 0; font-weight: 700; color: #f1e6d2;">台灣</dd>
+<dt style="font-size: 13px; color: #b8ab93;">介面語言</dt>
+<dd style="margin: 0; font-weight: 700; color: #f1e6d2;">繁中、簡中、英、日、韓、泰、西、葡（巴西）</dd>
 </div>
 <div style="background: #16120e; padding: 22px 16px; display: flex; flex-direction: column; gap: 4px;">
 <dt style="font-size: 13px; color: #b8ab93;">收費方式</dt>
@@ -245,12 +260,24 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 </dl>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px;">
 <a href="https://apps.apple.com/tw/app/%E6%8E%A8%E5%9F%8E%E4%B8%89%E5%9C%8B/id6820594185" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="131" height="48" style="display: block; height: 48px; width: auto;"></a>
-<a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dlaunch_tw" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="162" height="48" style="display: block; height: 48px; width: auto;"></a>
+<a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hant" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="162" height="48" style="display: block; height: 48px; width: auto;"></a>
 </div>
 </div>
 </section>
 
 <footer style="background: #090706; border-top: 1px solid rgba(226,192,126,.16);">
+<nav id="languages" class="wrap foot" aria-label="選擇語言 / Choose language" style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 22px;">
+<!-- language-links:start -->
+      <a href="/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+      <a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+      <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/th/" lang="th" hreflang="th">ไทย</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+<!-- language-links:end -->
+</nav>
 <div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
 <div style="display: flex; flex-direction: column; gap: 4px;">
 <span style="font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 20px; letter-spacing: .06em; color: #efe6d6;">推城三國</span>

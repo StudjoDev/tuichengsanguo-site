@@ -1,0 +1,118 @@
+{
+  "zh-hant": {
+    "path": "/", "lang": "zh-Hant", "label": "繁體中文", "og_locale": "zh_TW", "play_language": "zh-TW", "apple_store": "tw",
+    "name": "推城三國"
+  },
+  "zh-hans": {
+    "path": "/zh-hans/", "lang": "zh-Hans", "label": "简体中文", "og_locale": "zh_CN", "play_language": "zh-CN", "apple_store": "sg", "screenshot": "zh_CN",
+    "name": "推城三国", "genre": "竖屏单人三国策略游戏",
+    "heading": "看准兵种，出兵破城",
+    "description": "骑兵来袭，就派枪兵迎击。分配粮草、把握施放武将奥义的时机，攻下敌营。四大阵营共有 36 关，32 位三国武将可加入麾下。",
+    "offer": "免费下载 · 无内购 · 可自愿观看奖励广告",
+    "availability": "各平台的供应用地区取决于商店账号所在地。App Store 链接通往新加坡商店。",
+    "features_title": "从出兵到招募",
+    "features": [
+      ["用兵种相克破阵", "根据敌人的出兵节奏，在枪兵、刀盾兵、弓兵和骑兵之间取舍。"],
+      ["在战役中招募武将", "随战役迎来关羽等武将，或赢下招募挑战。宝库抽取的是装备。"],
+      ["用装备调整打法", "强化和合成装备，带着不同的阵容挑战战役、试炼和无尽模式。"]
+    ],
+    "screenshot_alt": "推城三国的竖屏战斗画面，玩家可以选择士兵和武将出战。",
+    "languages": "选择语言", "support": "客服", "privacy": "隐私政策"
+  },
+  "en": {
+    "path": "/en/", "lang": "en", "label": "English", "og_locale": "en_US", "play_language": "en-US", "apple_store": "us", "screenshot": "en",
+    "name": "Tuicheng Sanguo", "genre": "A portrait, single-player Three Kingdoms strategy game",
+    "heading": "Counter the enemy. Take the camp.",
+    "description": "Send spearmen to stop a cavalry charge. Manage supplies, time your generals’ Ultimates, and break the enemy line across 36 stages and four factions.",
+    "offer": "Free to download · No in-app purchases · Optional rewarded ads",
+    "availability": "Availability depends on your store country. The App Store link opens the US listing.",
+    "features_title": "Build your line, then break theirs",
+    "features": [
+      ["Match your troops to the enemy", "Deploy spearmen, shield infantry, archers or cavalry as the enemy formation changes."],
+      ["Recruit 32 Three Kingdoms generals", "Bring Guan Yu and other generals into your roster as you advance through campaigns and win recruitment challenges."],
+      ["Find a loadout for each fight", "Enhance and fuse gear, then try a different lineup in campaigns, trials or Endless mode."]
+    ],
+    "screenshot_alt": "A portrait battle in Tuicheng Sanguo with troop and general deployment controls.",
+    "languages": "Choose language", "support": "Support", "privacy": "Privacy policy"
+  },
+  "ja": {
+    "path": "/ja/", "lang": "ja", "label": "日本語", "og_locale": "ja_JP", "play_language": "ja-JP", "apple_store": "jp", "screenshot": "ja",
+    "name": "推城三国", "genre": "縦画面で遊ぶ一人用の三国戦略ゲーム",
+    "heading": "兵種の相性を読み、敵の砦を落とせ",
+    "description": "騎兵が攻めてきたら槍兵で迎え撃つ。兵糧をやりくりし、出兵と武将の奥義で戦線を突破。四つの陣営で全36ステージに挑めます。",
+    "offer": "ダウンロード無料 · アプリ内課金なし · リワード広告は任意",
+    "availability": "配信状況はストアの国や地域によって異なります。App Store は日本のページを開きます。",
+    "features_title": "出兵・武将登用・装備強化",
+    "features": [
+      ["敵に合わせて兵を選ぶ", "槍兵、盾兵、弓兵、騎兵を使い分け、敵の出兵に合わせて戦線を組み立てます。"],
+      ["戦いを通じて武将を登用", "戦役を進め、登用挑戦に勝つと、関羽たち全32人の武将を仲間にできます。"],
+      ["編成と装備を工夫する", "装備を強化・合成し、戦役、試練、無限モードで異なる編成を試せます。"]
+    ],
+    "screenshot_alt": "縦画面の戦闘で兵士と武将の出兵ボタンが表示されている推城三国。",
+    "languages": "言語を選ぶ", "support": "サポート", "privacy": "プライバシーポリシー"
+  },
+  "ko": {
+    "path": "/ko/", "lang": "ko", "label": "한국어", "og_locale": "ko_KR", "play_language": "ko-KR", "apple_store": "kr", "screenshot": "ko",
+    "name": "Tuicheng Sanguo", "genre": "세로 화면으로 즐기는 싱글 플레이 삼국지 전략 게임",
+    "heading": "병종의 상성을 살려 적진을 무너뜨리세요",
+    "description": "기병이 달려들면 창병을 보내세요. 군량을 배분하고 출병과 무장의 필살기 타이밍을 맞춰 4개 진영의 36개 스테이지를 돌파하세요.",
+    "offer": "무료 다운로드 · 유료 결제 없음 · 보상형 광고 시청은 선택",
+    "availability": "스토어 계정의 국가에 따라 제공 여부가 달라집니다. App Store 링크는 한국 스토어로 연결됩니다.",
+    "features_title": "출병, 무장 영입, 장비 강화",
+    "features": [
+      ["적에 맞춰 병종 선택", "창병, 방패병, 궁병, 기병을 적의 움직임에 맞춰 배치하세요."],
+      ["삼국지 무장 32명 영입", "전역을 진행하거나 영입 도전에 승리해 관우와 다른 무장을 동료로 맞이하세요."],
+      ["장비로 전술 바꾸기", "장비를 강화하고 합성해 전역, 시련, 무한 모드에 맞는 편성을 시험하세요."]
+    ],
+    "screenshot_alt": "병사와 무장의 출병 버튼이 보이는 Tuicheng Sanguo 세로 전투 화면.",
+    "languages": "언어 선택", "support": "고객 지원", "privacy": "개인정보 처리방침"
+  },
+  "th": {
+    "path": "/th/", "lang": "th", "label": "ไทย", "og_locale": "th_TH", "play_language": "th", "apple_store": "th", "screenshot": "th",
+    "name": "Tuicheng Sanguo", "genre": "เกมกลยุทธ์สามก๊กแนวตั้งสำหรับผู้เล่นคนเดียว",
+    "heading": "ส่งทหารแก้ทาง บุกตีค่ายศัตรู",
+    "description": "ส่งพลหอกรับมือทหารม้าที่บุกเข้ามา จัดสรรเสบียงแล้วจับจังหวะส่งทหารและใช้ท่าไม้ตายของขุนพล ลุย 36 ด่านจาก 4 ก๊ก",
+    "offer": "ดาวน์โหลดฟรี · ไม่มีการซื้อในแอป · เลือกดูโฆษณารับรางวัลได้",
+    "availability": "การเปิดให้ดาวน์โหลดขึ้นอยู่กับประเทศของบัญชีร้านค้า ลิงก์ App Store จะเปิดหน้าร้านประเทศไทย",
+    "features_title": "จัดทัพ รับขุนพล และเสริมอุปกรณ์",
+    "features": [
+      ["เลือกทหารให้เหมาะกับแนวรบ", "สลับใช้พลหอก พลโล่ พลธนู และทหารม้าตามกำลังของศัตรู"],
+      ["รับขุนพลสามก๊ก 32 คน", "พากวนอูและขุนพลคนอื่นเข้าร่วมกองทัพผ่านเนื้อเรื่องและการท้าทายเพื่อรับสมัคร"],
+      ["ปรับอุปกรณ์ให้เข้ากับแผน", "เสริมและรวมอุปกรณ์ แล้วลองจัดทัพใหม่ในโหมดเนื้อเรื่อง ด่านท้าทาย และโหมดไม่สิ้นสุด"]
+    ],
+    "screenshot_alt": "หน้าจอการต่อสู้แนวตั้งของ Tuicheng Sanguo พร้อมปุ่มส่งทหารและขุนพล",
+    "languages": "เลือกภาษา", "support": "ฝ่ายช่วยเหลือ", "privacy": "นโยบายความเป็นส่วนตัว"
+  },
+  "es": {
+    "path": "/es/", "lang": "es", "label": "Español", "og_locale": "es_MX", "play_language": "es-419", "apple_store": "mx", "screenshot": "es",
+    "name": "Tuicheng Sanguo", "genre": "Estrategia de los Tres Reinos en vertical para un solo jugador",
+    "heading": "Frena la carga y toma el campamento",
+    "description": "Envía lanceros contra la caballería, administra tus provisiones y elige el momento de lanzar las Definitivas de tus generales. Avanza por 36 fases de cuatro facciones.",
+    "offer": "Descarga gratuita · Sin compras en la app · Anuncios con recompensa opcionales",
+    "availability": "La disponibilidad depende del país de tu cuenta. El enlace de App Store abre la ficha de México.",
+    "features_title": "Despliega tropas, recluta generales y mejora tu equipo",
+    "features": [
+      ["Responde a cada formación", "Alterna lanceros, infantería con escudo, arqueros y caballería según las tropas rivales."],
+      ["Recluta a 32 generales", "Suma a Guan Yu y otros generales al avanzar en la campaña y superar desafíos de reclutamiento."],
+      ["Prepara un equipo para cada batalla", "Mejora y combina piezas para probar otras formaciones en campañas, pruebas y el modo sin fin."]
+    ],
+    "screenshot_alt": "Combate en vertical de Tuicheng Sanguo con los controles para desplegar tropas y generales.",
+    "languages": "Elegir idioma", "support": "Soporte", "privacy": "Política de privacidad"
+  },
+  "pt-br": {
+    "path": "/pt-br/", "lang": "pt-BR", "label": "Português (Brasil)", "og_locale": "pt_BR", "play_language": "pt-BR", "apple_store": "br", "screenshot": "pt_BR",
+    "name": "Tuicheng Sanguo", "genre": "Jogo de estratégia dos Três Reinos na vertical, para um jogador",
+    "heading": "Barre a investida e tome o acampamento",
+    "description": "Mande lanceiros para deter a cavalaria, administre seus suprimentos e escolha a hora de usar as Supremas dos generais. São 36 fases em quatro facções.",
+    "offer": "Download gratuito · Sem compras no app · Anúncios com recompensa opcionais",
+    "availability": "A disponibilidade depende do país da sua conta. O link da App Store abre a página do Brasil.",
+    "features_title": "Envie tropas, recrute generais e melhore equipamentos",
+    "features": [
+      ["Reaja à formação inimiga", "Envie lanceiros, infantaria com escudo, arqueiros ou cavalaria de acordo com o avanço inimigo."],
+      ["Recrute 32 generais", "Traga Guan Yu e outros generais para o exército ao avançar nas campanhas e vencer desafios de recrutamento."],
+      ["Ajuste seu equipamento para cada luta", "Melhore e combine peças e experimente outras formações nas campanhas, nos desafios e no modo infinito."]
+    ],
+    "screenshot_alt": "Batalha na vertical em Tuicheng Sanguo com os botões de envio de tropas e generais.",
+    "languages": "Escolher idioma", "support": "Suporte", "privacy": "Política de privacidade"
+  }
+}

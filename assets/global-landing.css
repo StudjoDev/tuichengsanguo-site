@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  --ink: #0c0a08;
+  --panel: #16120e;
+  --paper: #efe6d6;
+  --gold: #e2c07e;
+  --muted: #c9bda7;
+  --vermilion: #b8322a;
+  --line: #544332;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 1rem/1.65 system-ui, sans-serif; }
+img { max-width: 100%; }
+a { color: var(--gold); text-underline-offset: .3em; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+.wrap { width: min(100%, 73rem); margin-inline: auto; padding-inline: var(--gutter); }
+.site-header { background: var(--ink); border-bottom: 1px solid var(--line); }
+.header-content { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.125rem; }
+.brand, .language-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; }
+.brand { color: var(--paper); font-weight: 750; text-decoration: none; }
+.brand img { border-radius: .55rem; flex: none; }
+.language-link { text-align: end; }
+.hero {
+  background: linear-gradient(90deg, rgb(12 10 8 / 94%) 0%, rgb(12 10 8 / 88%) 52%, rgb(12 10 8 / 65%) 100%),
+              var(--ink) url("keyart.webp") center 27% / cover no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem); gap: clamp(2rem, 7vw, 6rem); align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+.hero h1 { font: 750 clamp(2.15rem, 4.6vw, 4.45rem)/1.11 Georgia, "Noto Serif CJK JP", serif; }
+.genre { margin-top: .8rem; color: var(--gold); font-weight: 700; }
+.lead { max-width: 43ch; margin-top: 1rem; color: var(--paper); }
+.stores { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+.store { display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 48px; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .3rem; color: var(--paper); font-weight: 750; text-decoration: none; }
+.store-play { border-color: var(--vermilion); background: var(--vermilion); color: #fff; }
+.store-apple { border-color: var(--gold); background: var(--ink); }
+.store:hover { border-color: var(--paper); }
+.offer, .availability { margin-top: .75rem; max-width: 48ch; color: var(--muted); font-size: .875rem; }
+.availability { margin-top: .3rem; }
+.battle { display: block; width: 100%; height: auto; border: 1px solid var(--gold); border-radius: .75rem; box-shadow: 0 1rem 3rem rgb(0 0 0 / 60%); }
+.features { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.features h2 { margin-bottom: 1.5rem; color: var(--paper); font: 700 clamp(1.55rem, 3vw, 2.4rem)/1.3 Georgia, "Noto Serif CJK JP", serif; }
+.feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 2.6rem); }
+.feature-list article { border-top: 1px solid var(--line); padding-top: 1rem; }
+.feature-list h3 { margin-bottom: .4rem; color: var(--gold); font-size: 1.05rem; }
+.feature-list p { color: var(--muted); }
+.site-footer { padding-block: 1rem; border-top: 1px solid var(--line); background: var(--panel); }
+.language-list, .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
+.language-list a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.language-list a[aria-current="page"] { color: var(--paper); font-weight: 750; }
+.footer-links a { color: var(--muted); }
+@media (width <= 680px) {
+  .hero { background-position: 42% top; }
+  .hero-layout, .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .battle { width: min(72vw, 16rem); margin-inline: auto; }
+}

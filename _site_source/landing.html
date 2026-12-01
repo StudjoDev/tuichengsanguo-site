@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<meta name="theme-color" content="#0c0a08">
+<link rel="canonical" href="$url">
+$alternates
+<link rel="icon" type="image/png" href="/assets/icon-256.png">
+<link rel="apple-touch-icon" href="/assets/icon-256.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="$name">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
+<meta property="og:locale" content="$og_locale">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/global-landing.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-content">
+    <a class="brand" href="$path"><img src="/assets/icon-256.png" width="40" height="40" alt=""> $name</a>
+    <a class="language-link" href="#languages">$languages</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <h1>$heading</h1>
+        <p class="genre">$genre</p>
+        <p class="lead">$description</p>
+        <div class="stores">
+          <a class="store store-play" href="$play_url">Google Play <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="$apple_url">App Store <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="offer">$offer</p>
+        <p class="availability">$availability</p>
+      </div>
+      <img class="battle" src="/assets/global-battle-$slug.webp" width="480" height="1041" alt="$screenshot_alt">
+    </div>
+  </section>
+  <section class="wrap features">
+    <h2>$features_title</h2>
+    <div class="feature-list">
+$feature_items
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav id="languages" class="language-list" aria-label="$languages">
+$language_links
+    </nav>
+    <div class="footer-links">
+      <a href="mailto:support@tuichengsanguo.com">$support</a>
+      <a href="/privacy.html" hreflang="zh-Hant">$privacy <span lang="zh-Hant">（繁中）</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
