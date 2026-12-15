@@ -3,7 +3,7 @@ const el=id=>document.getElementById(id);
 const en=new URLSearchParams(location.search).get('lang')==='en';
 const t=(zh,eng)=>en?eng:zh;
 const copy={
- home:['推城三國','Tuicheng Sanguo'],lang:['English','繁體中文'],stage:['蜀軍 · 1-1 桃園結義','SHU · STAGE 1-1'],
+ home:['推城三國','Tuicheng Sanguo'],lang:['English','繁體中文'],stage:['蜀軍 · 1-1 涿郡起義','SHU · STAGE 1-1'],
  headline:['能守住幾成營寨？','Can you hold the line?'],
  intro:['接下好友戰帖','Take a friend’s challenge'],
  how:['輸入戰帖碼，查看好友的守城成績和出兵提示。','Enter a code to see your friend’s score and a tactical tip.'],
@@ -35,13 +35,17 @@ function accept(value,kind='link') {
  el('code').value=target===null?'':encode(target);
  el('target').textContent=target===null?'':t('好友守住 ','Friend held ')+target+'%';
  el('hint').textContent=target===null?t('請確認完整戰帖碼。','Check your code and try again.'):
-   target>=80?t('挑戰滿血通關。留一隊槍兵的糧，等騎兵出現再派上場。','Aim for a perfect defense. Keep supplies for spearmen until cavalry appear.'):
-   t('先守再推。點糧倉增加產量，武將卡變金色時點擊施放奧義。','Build up supplies first. Upgrade your granary and tap a golden general card to unleash an Ultimate.');
+   target>=80?t('試試滿血通關。約 40 秒後黃巾兵會更密集，提前留糧補前排。','Try for 100%. More Yellow Turbans arrive around 40 seconds in. Save supplies to reinforce your front line.'):
+   t('先升一級糧倉，再派張飛頂住前排的黃巾兵。','Upgrade the granary once, then send Zhang Fei to hold off the Yellow Turbans.');
  const hash=target===null?'':'#'+encode(target);
- history.replaceState(null,'',location.pathname+location.search+hash);
- el('lang').href=t('?lang=en','?lang=zh')+hash;
+ const current=new URL(location.href);
+ const manual=target!==null && kind==='code';
+ if(manual)current.searchParams.set('entry','code');
+ else current.searchParams.delete('entry');
+ history.replaceState(null,'',current.pathname+current.search+hash);
+ el('lang').href=t('?lang=en','?lang=zh')+(manual?'&entry=code':'')+hash;
 }
-if(location.hash)accept(location.hash.slice(1));
+if(location.hash)accept(location.hash.slice(1),new URLSearchParams(location.search).get('entry')==='code'?'code':'link');
 window.addEventListener('hashchange',()=>accept(location.hash.slice(1)));
 el('join').onsubmit=e=>{e.preventDefault();accept(el('code').value,'code')};
 el('score').oninput=()=>{el('out').hidden=true};

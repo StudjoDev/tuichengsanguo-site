@@ -8,3 +8,39 @@ for(let i=0;i<=100;i++) {
 for(const n of [NaN,-1,5.1,Infinity,101]) assert.throws(()=>encode(n));
 for(const s of ['','SHU-101-1','<script>','SHU-0','SHU-001-!','SHU-001-Q?']) assert.equal(decode(s),null);
 console.log('All 101 scores, bad checksums, bounds and bad formats passed');
+
+import {readFileSync} from 'node:fs';
+const page=readFileSync(new URL('../duel/index.html',import.meta.url),'utf8');
+let run=0;
+async function visit(path){
+ const fields=Object.fromEntries([...page.matchAll(/id="([^"]+)"(?: href="([^"]+)")?/g)].map(([,id,href])=>[id,{href:href?.replaceAll('&amp;','&')}]));
+ globalThis.document={documentElement:{},getElementById:id=>fields[id]};
+ globalThis.location=new URL(path,'https://tuichengsanguo.com/duel/');
+ globalThis.history={replaceState(){}};
+ globalThis.window={addEventListener(){}};
+ await import('../duel/duel.mjs?test='+run++);
+ return fields;
+}
+function check(f,source){
+ const tag='intl18_duel_'+source;
+ assert.equal(new URL(f.ios.href).searchParams.get('ct'),tag);
+ assert.equal(new URLSearchParams(new URL(f.play.href).searchParams.get('referrer')).get('utm_campaign'),tag);
+}
+for(const lang of ['zh','en']){
+ const f=await visit('?lang='+lang);
+ check(f,'home');
+ if(lang==='zh')assert.match(f.stage.textContent,/涿郡起義/);
+ f.code.value=encode(79);
+ f.join.onsubmit({preventDefault(){}});
+ check(f,'code');
+ assert.match(f.hint.textContent,/張飛|Zhang Fei/);
+ f.score.valueAsNumber=88;
+ f.create.onsubmit({preventDefault(){}});
+ assert.match(f.result.textContent,/9 /);
+ check(await visit(f.lang.href),'code');
+ const receiver=await visit(f.link.value);
+ check(receiver,'link');
+ assert.match(receiver.hint.textContent,/40/);
+ check(await visit('?lang='+lang+'#invalid'),'home');
+}
+console.log('Bilingual hint, manual entry, language switch, shared link and invalid source tests passed');
