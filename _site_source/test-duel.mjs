@@ -13,7 +13,7 @@ import {readFileSync} from 'node:fs';
 const page=readFileSync(new URL('../duel/index.html',import.meta.url),'utf8');
 let run=0;
 async function visit(path){
- const fields=Object.fromEntries([...page.matchAll(/id="([^"]+)"(?: href="([^"]+)")?/g)].map(([,id,href])=>[id,{href:href?.replaceAll('&amp;','&')}]));
+ const fields=Object.fromEntries([...page.matchAll(/id="([^"]+)"(?: href="([^"]+)")?/g)].map(([,id,href])=>[id,{focus(){this.focused=true},href:href?.replaceAll('&amp;','&')}]));
  globalThis.document={documentElement:{},getElementById:id=>fields[id]};
  globalThis.location=new URL(path,'https://tuichengsanguo.com/duel/');
  globalThis.history={replaceState(){}};
@@ -29,13 +29,19 @@ function check(f,source){
 for(const lang of ['zh','en']){
  const f=await visit('?lang='+lang);
  check(f,'home');
+ assert.match(f.target.textContent,/80%/);
+ assert.match(f.start.textContent,/免費|free/);
+ assert.ok(page.indexOf('id="play"')<page.indexOf('id="create"') && page.indexOf('id="create"')<page.indexOf('id="join"'));
  if(lang==='zh')assert.match(f.stage.textContent,/涿郡起義/);
  f.code.value=encode(79);
  f.join.onsubmit({preventDefault(){}});
  check(f,'code');
+ assert.ok(f.hint.focused);
+ assert.match(f.target.textContent,/79%/);
  assert.match(f.hint.textContent,/張飛|Zhang Fei/);
  f.score.valueAsNumber=88;
  f.create.onsubmit({preventDefault(){}});
+ assert.ok(f.result.focused);
  assert.match(f.result.textContent,/9 /);
  check(await visit(f.lang.href),'code');
  const receiver=await visit(f.link.value);

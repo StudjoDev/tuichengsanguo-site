@@ -9,18 +9,21 @@
 <title>推城三國 · 蜀軍戰帖</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121914;color:#fff1cf;font:16px/1.6 system-ui}
-main{max-width:61rem;margin:auto;padding:1.25rem}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
+main{max-width:61rem;margin:auto;padding:1.25rem}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap}
 a{color:inherit;text-underline-offset:4px}header{padding-bottom:1.3rem}header a{font-weight:700}
 article{background:#f6e7c4;color:#2c291d;display:grid;grid-template-columns:42% 58%;border:1px solid #bea36a}
 aside{background:linear-gradient(0deg,#101f19 0%,transparent 52%),url(/assets/keyart.webp) 48% center/cover;display:flex;flex-direction:column;justify-content:end;color:#fff4d3;padding:1.6rem}
 h1,h2,strong{font-family:Georgia,'Songti TC',serif;line-height:1.15;margin:0}h1{font-size:clamp(1.95rem,5vw,3.1rem)}h2{font-size:1.32rem}
 section{padding:clamp(1rem,4vw,2rem)}strong{display:block;font-size:2rem;color:#f8c865;margin:.3rem 0}
-p{margin:.65rem 0 1rem}form+form{border-top:1px solid #bdaa7b;padding-top:1.35rem;margin-top:1.4rem}
+p{margin:.65rem 0 1rem}#join{border-top:1px solid #bdaa7b;padding-top:1.35rem;margin-top:1.4rem}
 button,input{border:1px solid #71684c;border-radius:3px;padding:.65rem;font:inherit;min-height:46px}
 input{width:8em;min-width:0;flex:1;background:#fff9e7;color:#252115}button{background:#883520;color:#fff4da;font-weight:650;cursor:pointer;padding-inline:1.15rem}button:hover{background:#672211}
 :focus-visible{outline:3px solid #339bca;outline-offset:3px}label{display:block;margin-bottom:.35rem}
 #out{margin-top:1rem;border-left:4px solid #946729;padding-left:1rem;overflow-wrap:anywhere}#out input{width:100%}
-#copy{margin-top:.55rem;background:#194838}#hint{margin-block:1rem;color:#61401c}footer{padding-block:1.3rem}small{display:block;color:#c9cbb8}
+#copy{margin-top:.55rem;background:#194838}#hint{margin-block:1rem;color:#61401c}#start{margin:0 0 .65rem;font-weight:600}
+nav{margin-bottom:1.45rem;gap:.45rem}nav a{flex:1;display:grid;place-items:center;min-height:48px;background:#194838;color:#fff4da;text-decoration:none;border-radius:3px;font-weight:700;font-size:clamp(.88rem,3.9vw,1rem)}
+nav a:hover{background:#0e3529}#hint:empty{display:none}#hint:focus,#result:focus{outline:none}
+small{margin-top:1rem}small{display:block;color:#c9cbb8}
 @media(max-width:670px){article{display:block}aside{min-height:215px;background-position:50% 42%;padding:1rem;background-image:linear-gradient(0deg,#101f19 2%,#111d1370 70%,transparent),url(/assets/keyart.webp)}main{padding:.85rem}.row button{padding-inline:.8rem}}
 </style>
 <main>
@@ -28,15 +31,17 @@ input{width:8em;min-width:0;flex:1;background:#fff9e7;color:#252115}button{backg
 <article>
 <aside><span id="stage"></span><h1 id="headline"></h1><strong id="target"></strong></aside>
 <section>
-<form id="join"><h2 id="intro"></h2><p id="how"></p><label for="code" id="invite"></label>
-<div class="row"><input id="code" autocomplete="off" placeholder="SHU-080-8" maxlength="16" required><button id="accept"></button></div></form>
-<div id="hint" role="status"></div>
+<p id="start"></p>
+<nav><a id="ios" href="https://apps.apple.com/app/id6820594185?pt=126354169&amp;ct=intl18_duel_home&amp;mt=8">App Store ↗</a><a id="play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;referrer=utm_source%3Dduel%26utm_medium%3Dweb%26utm_campaign%3Dintl18_duel_home">Google Play ↗</a></nav>
+<div id="hint" tabindex="-1" role="status"></div>
 <form id="create"><h2 id="respond"></h2><p id="tell"></p><label id="camp" for="score"></label>
 <div class="row"><input id="score" type="number" inputmode="numeric" min="0" max="100" required placeholder="80"><button id="make"></button></div></form>
-<div id="out" hidden><p id="result" role="status"></p><input readonly id="link" aria-label="URL"><button type="button" id="copy"></button></div>
+<div id="out" hidden><p id="result" tabindex="-1" role="status"></p><input readonly id="link" aria-label="URL"><button type="button" id="copy"></button></div>
+<form id="join"><h2 id="intro"></h2><p id="how"></p><label for="code" id="invite"></label>
+<div class="row"><input id="code" autocomplete="off" placeholder="SHU-080-8" maxlength="16" required><button id="accept"></button></div></form>
 </section></article>
-<footer><a id="ios" href="https://apps.apple.com/app/id6820594185?pt=126354169&amp;ct=intl18_duel_home&amp;mt=8">App Store ↗</a><a id="play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;referrer=utm_source%3Dduel%26utm_medium%3Dweb%26utm_campaign%3Dintl18_duel_home">Google Play ↗</a></footer>
+
 <small id="disclaimer"></small>
 </main>
-<script type="module" src="duel.mjs"></script>
+<script type="module" src="duel.mjs?v=2"></script>
 </html>
