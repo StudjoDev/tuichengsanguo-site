@@ -19,8 +19,18 @@ document.title=t('推城三國 · 蜀軍戰帖','Tuicheng Sanguo · Shu Challeng
 el('home').href=t('/','/en/');
 el('code').placeholder=encode(80);
 let target=null;
-function accept(value) {
+function attribute(kind){
+ const tag='intl18_duel_'+kind;
+ const apple=new URL(el('ios').href);
+ apple.searchParams.set('ct',tag);
+ el('ios').href=apple.href;
+ const play=new URL(el('play').href);
+ play.searchParams.set('referrer',new URLSearchParams({utm_source:'duel',utm_medium:kind==='home'?'web':'referral',utm_campaign:tag}).toString());
+ el('play').href=play.href;
+}
+function accept(value,kind='link') {
  target=decode(value);
+ attribute(target===null?'home':kind);
  el('out').hidden=true;
  el('code').value=target===null?'':encode(target);
  el('target').textContent=target===null?'':t('好友守住 ','Friend held ')+target+'%';
@@ -33,7 +43,7 @@ function accept(value) {
 }
 if(location.hash)accept(location.hash.slice(1));
 window.addEventListener('hashchange',()=>accept(location.hash.slice(1)));
-el('join').onsubmit=e=>{e.preventDefault();accept(el('code').value)};
+el('join').onsubmit=e=>{e.preventDefault();accept(el('code').value,'code')};
 el('score').oninput=()=>{el('out').hidden=true};
 el('create').onsubmit=e=>{
  e.preventDefault();

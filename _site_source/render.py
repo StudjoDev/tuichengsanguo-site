@@ -71,6 +71,7 @@ def render():
         )
         fields = {key: escape(value, quote=True) for key, value in locale.items() if isinstance(value, str)}
         fields.update(
+            challenge=('<a href="/duel/?lang=en" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">Shu 1-1 · Challenge a friend to defend the camp →</a>' if slug == 'en' else ''),
             slug=slug, alternates=alternates, url=ORIGIN + path,
             title=escape(f'{locale["name"]} | {locale["genre"]}', quote=True),
             play_url=escape(play_url(locale), quote=True),

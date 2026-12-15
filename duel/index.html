@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="推城三國 · 蜀軍戰帖 | Shu Challenge">
+<meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
+<meta name="description" content="選蜀軍挑戰 1-1，比比誰守住更多營寨。Challenge a friend to defend the camp in Shu 1-1.">
 <title>推城三國 · 蜀軍戰帖</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#121914;color:#fff1cf;font:16px/1.6 system-ui}
@@ -17,7 +20,7 @@ button,input{border:1px solid #71684c;border-radius:3px;padding:.65rem;font:inhe
 input{width:8em;min-width:0;flex:1;background:#fff9e7;color:#252115}button{background:#883520;color:#fff4da;font-weight:650;cursor:pointer;padding-inline:1.15rem}button:hover{background:#672211}
 :focus-visible{outline:3px solid #339bca;outline-offset:3px}label{display:block;margin-bottom:.35rem}
 #out{margin-top:1rem;border-left:4px solid #946729;padding-left:1rem;overflow-wrap:anywhere}#out input{width:100%}
-#copy{margin-top:.55rem;background:#194838}#hint{margin-top:1rem;color:#61401c}footer{padding-block:1.3rem}small{display:block;color:#c9cbb8}
+#copy{margin-top:.55rem;background:#194838}#hint{margin-block:1rem;color:#61401c}footer{padding-block:1.3rem}small{display:block;color:#c9cbb8}
 @media(max-width:670px){article{display:block}aside{min-height:215px;background-position:50% 42%;padding:1rem;background-image:linear-gradient(0deg,#101f19 2%,#111d1370 70%,transparent),url(/assets/keyart.webp)}main{padding:.85rem}.row button{padding-inline:.8rem}}
 </style>
 <main>
@@ -32,7 +35,7 @@ input{width:8em;min-width:0;flex:1;background:#fff9e7;color:#252115}button{backg
 <div class="row"><input id="score" type="number" inputmode="numeric" min="0" max="100" required placeholder="80"><button id="make"></button></div></form>
 <div id="out" hidden><p id="result" role="status"></p><input readonly id="link" aria-label="URL"><button type="button" id="copy"></button></div>
 </section></article>
-<footer><a id="ios" href="https://apps.apple.com/app/id6820594185?pt=126354169&amp;ct=intl18_duel_shu11&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;referrer=utm_source%3Dduel%26utm_medium%3Dreferral%26utm_campaign%3Dintl18_duel_shu11">Google Play ↗</a></footer>
+<footer><a id="ios" href="https://apps.apple.com/app/id6820594185?pt=126354169&amp;ct=intl18_duel_home&amp;mt=8">App Store ↗</a><a id="play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;referrer=utm_source%3Dduel%26utm_medium%3Dweb%26utm_campaign%3Dintl18_duel_home">Google Play ↗</a></footer>
 <small id="disclaimer"></small>
 </main>
 <script type="module" src="duel.mjs"></script>
