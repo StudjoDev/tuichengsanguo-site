@@ -1,6 +1,11 @@
 import {decode,encode} from './code.mjs';
 const el=id=>document.getElementById(id);
-const en=new URLSearchParams(location.search).get('lang')==='en';
+const query=new URLSearchParams(location.search);
+const en=query.get('lang')==='en';
+const fromX=query.get('utm_source')==='x' && query.get('utm_medium')==='organic_social'
+ && query.get('utm_campaign')==='shu11';
+const direct=fromX?'x':'home';
+const socialParams=fromX?'&utm_source=x&utm_medium=organic_social&utm_campaign=shu11':'';
 const t=(zh,eng)=>en?eng:zh;
 const copy={
  home:['推城三國','Tuicheng Sanguo'],lang:['English','繁體中文'],stage:['蜀軍 · 1-1 涿郡起義','SHU · STAGE 1-1'],
@@ -18,6 +23,7 @@ document.documentElement.lang=t('zh-Hant','en');
 document.title=t('推城三國 · 蜀軍戰帖','Tuicheng Sanguo · Shu Challenge');
 el('home').href=t('/','/en/');
 el('code').placeholder=encode(80);
+el('lang').href=t('?lang=en','?lang=zh')+socialParams;
 let target=null;
 function attribute(kind){
  const tag='intl18_duel_'+kind;
@@ -25,12 +31,12 @@ function attribute(kind){
  apple.searchParams.set('ct',tag);
  el('ios').href=apple.href;
  const play=new URL(el('play').href);
- play.searchParams.set('referrer',new URLSearchParams({utm_source:'duel',utm_medium:kind==='home'?'web':'referral',utm_campaign:tag}).toString());
+ play.searchParams.set('referrer',new URLSearchParams({utm_source:kind==='x'?'x':'duel',utm_medium:kind==='x'?'organic_social':kind==='home'?'web':'referral',utm_campaign:tag}).toString());
  el('play').href=play.href;
 }
 function accept(value,kind='link') {
  target=decode(value);
- attribute(target===null?'home':kind);
+ attribute(target===null?direct:kind);
  el('out').hidden=true;
  el('code').value=target===null?'':encode(target);
  el('target').textContent=target===null?'':t('好友守住 ','Friend held ')+target+'%';
@@ -43,9 +49,10 @@ function accept(value,kind='link') {
  if(manual)current.searchParams.set('entry','code');
  else current.searchParams.delete('entry');
  history.replaceState(null,'',current.pathname+current.search+hash);
- el('lang').href=t('?lang=en','?lang=zh')+(manual?'&entry=code':'')+hash;
+ el('lang').href=t('?lang=en','?lang=zh')+(manual?'&entry=code':'')+(target===null?socialParams:'')+hash;
 }
-if(location.hash)accept(location.hash.slice(1),new URLSearchParams(location.search).get('entry')==='code'?'code':'link');
+if(location.hash)accept(location.hash.slice(1),query.get('entry')==='code'?'code':'link');
+else attribute(direct);
 window.addEventListener('hashchange',()=>accept(location.hash.slice(1)));
 el('join').onsubmit=e=>{e.preventDefault();accept(el('code').value,'code')};
 el('score').oninput=()=>{el('out').hidden=true};

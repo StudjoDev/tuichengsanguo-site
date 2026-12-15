@@ -44,3 +44,25 @@ for(const lang of ['zh','en']){
  check(await visit('?lang='+lang+'#invalid'),'home');
 }
 console.log('Bilingual hint, manual entry, language switch, shared link and invalid source tests passed');
+
+const x='?lang=en&utm_source=x&utm_medium=organic_social&utm_campaign=shu11';
+const social=await visit(x+'&ignored=private-value');
+check(social,'x');
+for(const id of ['ios','play','lang'])assert.ok(!social[id].href.includes('private-value'));
+const params=new URLSearchParams(new URL(social.play.href).searchParams.get('referrer'));
+assert.equal(params.get('utm_source'),'x');
+assert.equal(params.get('utm_medium'),'organic_social');
+social.score.valueAsNumber=75;
+social.create.onsubmit({preventDefault(){}});
+assert.equal(social.link.value,'https://tuichengsanguo.com/duel/?lang=en#'+encode(75));
+check(await visit(social.lang.href),'x');
+check(await visit(social.link.value),'link');
+check(await visit(x+'#'+encode(0)),'link');
+check(await visit(x+'#bad'),'x');
+for(const value of ['x','organic_social','shu11'])check(await visit(x.replace(value,'untrusted')),'home');
+const manual=await visit(x);
+manual.code.value=encode(100);
+manual.join.onsubmit({preventDefault(){}});
+check(manual,'code');
+check(await visit(manual.lang.href),'code');
+console.log('Official X is isolated from direct, manual and forwarded score links');
