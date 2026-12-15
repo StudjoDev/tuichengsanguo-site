@@ -19,6 +19,7 @@ $alternates
 <meta property="og:locale" content="$og_locale">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/global-landing.css">
+<script src="/assets/campaign.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +42,7 @@ $alternates
         <p class="offer">$offer</p>
         <p class="availability">$availability</p>
       </div>
-      <img class="battle" src="/assets/global-battle-$slug.webp" width="480" height="1041" alt="$screenshot_alt">
+      <img fetchpriority="high" class="battle" src="/assets/global-battle-$slug.webp" width="480" height="1041" alt="$screenshot_alt">
     </div>
   </section>
   <section class="wrap features">
