@@ -7,6 +7,32 @@
   const name = card => card.name + card.kind;
   const fields = [find("slot1"), find("slot2"), find("slot3")];
   const mark = ["壹", "貳", "參"];
+  const tasks = [
+    {key:"cut", short:"壹　挫銳", title:"先破亂刀，再放火",
+      goal:"先讓敵方強招降為普攻，再讓兩位吳將聯手。",
+      clue:find("clue").textContent, more:find("clueMore").textContent,
+      win:r=>r.cut===1 && r.pair===2},
+    {key:"ce", short:"貳　三連", title:"同一輪，回氣又放火",
+      goal:"讓全軍額外獲得 20 戰氣，還要讓兩位吳將聯手。",
+      clue:"三張同色的令可以發動三連。紫色的策令會幫全軍回氣。",
+      more:"三張策令分別屬於不同的吳將。排在最前面的兩位會聯手，一輪只觸發一次。",
+      win:r=>Boolean(r.triple && r.pair>0)},
+    {key:"solo", short:"參　獨斷", title:"打斷亂刀，讓一人追擊",
+      goal:"不讓兩位武將聯手。先削去一格蓄力，再讓同一位武將追擊。",
+      clue:"這回先看人名。哪位武將手上有三張令，而且兵種能剋制黃巾刀兵？",
+      more:"孫策是騎兵。把出手機會都交給她，就能同時挫銳與獨斷。",
+      win:r=>r.solo && r.cut===1}
+  ];
+  const buttons = [],cleared = new Set();
+  const route = t => (t.key === "cut" ? "" : "?drill="+t.key) + "#try";
+  const requested = () => tasks.find(t=>t.key===new URLSearchParams(location.search).get("drill")) || tasks[0];
+  let task=requested();
+  const refreshButtons=()=>{
+    buttons.forEach((b,i)=>{
+      b.setAttribute("aria-pressed", String(tasks[i]===task));
+      b.textContent=tasks[i].short+(cleared.has(tasks[i])?" ✓":"");
+    });
+  };
   const say = (head, body, type = "") => {
     find("outcome").textContent = head;
     find("reason").textContent = body;
@@ -14,6 +40,7 @@
   };
   const draw = () => {
     const total = picks.length;
+    find("advance").hidden=true;
     choices.forEach((b,i) => {
       const rank = picks.indexOf(i);
       b.setAttribute("aria-pressed", String(rank !== -1));
@@ -32,18 +59,43 @@
     find("shareStatus").textContent = "";
     const first = cards[picks[0]];
     if (!total) {
-      say("先選第一令", "出令順序會改變結果。試著讓敵方強招降為普攻，再讓兩名吳將聯手。");
+      say("先選第一令", task.goal);
       return;
     }
     const lead = leads[first.type] + "。";
     if (total < 3) {
-      say(first.kind + "令先手", lead + "再選" + (3 - total) + "張。" + (total === 2 && picks.every(i=>cards[i].id==="h039") ? "兩張騎兵令已連上，第三張換位武將吧。" : ""));
+      const twoRiders=total===2 && picks.every(i=>cards[i].id==="h039");
+      const suggestion=twoRiders && task.key==="cut" ? "兩張騎兵令已連上，第三張換位武將吧。" :
+        twoRiders && task.key==="solo" ? "已能打斷亂刀，還有一張孫策的令。" : "";
+      say(first.kind + "令先手", lead + "再選" + (3 - total) + "張。" + suggestion);
       return;
     }
     const result = answers[picks.join("")];
     const duo = result.pair > 0 ? cards[picks[result.pair - 1]].name + "、" + cards[picks[result.pair]].name : "";
     const extra = result.triple ? "三策發動「" + result.triple + "」，全軍戰氣再加 20。" : "";
-    if (result.cut === 1 && result.pair === 2) {
+    const won=task.win(result);
+    if(won){
+      cleared.add(task);
+      refreshButtons();
+      const next=tasks.find(t=>!cleared.has(t));
+      if(next){
+        find("advance").textContent="接著試「"+next.title+"」 →";
+        find("advance").hidden=false;
+      }
+    }
+    if(task.key==="ce"){
+      if(won) say("三策得氣，聯手放火", extra+duo+"聯手，但亂刀仍會發動。這一手想回氣就得放棄挫銳。","win");
+      else say(result.solo ? "孫策獨斷，還差三策" : "有火計，還差三策",
+        "只排到 "+picks.filter(i=>cards[i].type==="ce").length+" 張策令。試試把三個位置都換成紫色的策令。","near");
+      return;
+    }
+    if(task.key==="solo"){
+      if(won) say("成功！挫銳加獨斷","孫策一人連出三令，先讓亂刀降為普攻，還能再追擊一次。"+lead,"win");
+      else say(result.cut > 0 ? "擋下亂刀，卻是聯手" : "火計成功，還沒擋下亂刀",
+        duo+"已經聯手。試試讓同一位騎兵連出三張令。","near");
+      return;
+    }
+    if (won) {
       say("成功！先挫銳，再火計", "孫策連出兩令，亂刀降為普攻。" + duo + "接著聯手，敵人灼燒兩回合。" + lead, "win");
     } else if (result.solo) {
       say("擋下亂刀，孫策獨斷", "三令同將會再追擊一次。保留前兩張，第三張換成周瑜或太史慈就能聯手。" + lead, "near");
@@ -74,15 +126,43 @@
     choices.push(b);
     find("hand").append(b);
   });
+  const select = (next, changeUrl=true) => {
+    task = next;
+    picks.length=0;
+    find("challenge").textContent=task.title;
+    find("clue").textContent=task.clue;
+    find("clueMore").textContent=task.more;
+    find("hints").open=false;
+    if(changeUrl){
+      const url=location.pathname+route(task);
+      if(url!==location.pathname+location.search+location.hash)history.pushState(null,"",url);
+    }
+    refreshButtons();
+    draw();
+  };
+  tasks.forEach(t=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.onclick=()=>{if(t!==task)select(t)};
+    buttons.push(b);find("missions").append(b);
+  });
+  find("advance").onclick=()=>{
+    const next=tasks.find(t=>!cleared.has(t));
+    if(!next)return;
+    select(next);
+    buttons[tasks.indexOf(task)].focus({preventScroll:true});
+    find("try").scrollIntoView({block:"start"});
+  };
+  window.addEventListener("popstate",()=>{const next=requested();if(next!==task)select(next,false)});
   find("undo").onclick = () => {picks.pop(); draw()};
   find("again").onclick = () => {picks.length = 0; draw()};
   find("copyDemo").onclick = async () => {
     const line = picks.length === 3 ? "我的排法是「" + picks.map(i=>name(cards[i])).join("、") + "」。" : "";
-    const share = "《推城三國：軍令》" + line + "你能用三張牌先挫銳、再聯手嗎？ https://tuichengsanguo.com/order/#try 本遊戲尚未上市，分級級別評定中。";
+    const share = "《推城三國：軍令》"+task.title+"。"+line+"換你出令！ https://tuichengsanguo.com/order/"+route(task)+" 本遊戲尚未上市，分級級別評定中。";
     const status = find("shareStatus");
     try { await navigator.clipboard.writeText(share); status.textContent = "已複製。"; }
     catch { status.textContent = share; }
   };
-  draw();
+  select(task,false);
   find("try").hidden = false;
 })();

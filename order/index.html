@@ -3,29 +3,31 @@
 <title>五張軍令，你會先出哪一張？｜推城三國：軍令</title><meta name="description" content="《推城三國：軍令》台灣版。從五張軍令中排出三張，讓三國女將聯手出擊。本遊戲尚未上市，分級級別評定中。">
 <meta property="og:image" content="https://tuichengsanguo.com/order/title.jpg"><meta property="og:title" content="推城三國：軍令｜五張令，你會先出哪一張？">
 <meta property="og:description" content="試著先打斷亂刀，再讓吳將聯手。本遊戲尚未上市，分級級別評定中。">
-<link rel="canonical" href="https://tuichengsanguo.com/order/"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="drill.css"></head>
+<link rel="canonical" href="https://tuichengsanguo.com/order/"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="drill.css?v=3"></head>
 <body><header><a href="./">推城三國：軍令</a><nav><a class="playlink" href="#try">試排</a><a href="support.html">客服</a><a href="privacy.html">隱私權</a></nav></header>
 <main>
 <p class="statusbar">本遊戲尚未上市，分級級別評定中。</p>
 <div class="cover"><img src="title.jpg" alt="曹操、關羽、孫策與呂布在夕陽下列陣" width="1920" height="1080"><h1>推城三國：軍令</h1></div>
 <section class="intro">
 <h2>五張軍令，你會先出哪一張？</h2>
-<p>黃巾刀兵即將使出「亂刀」。你只有三次出手機會，能不能先打斷強招，再讓兩名吳將聯手放火？</p>
+<p>黃巾刀兵即將使出「亂刀」。只用同一手牌，試試三種打法，看看什麼時候該讓孫策一個人出手。</p>
 <p class="eyebrow">台灣 iOS・Android　／　預定 NT$150 買斷<br>無廣告　·　無抽卡</p>
 <a class="start" href="#try">試排這一手　↓</a></section>
 <section id="try" aria-labelledby="challenge" hidden>
   <p class="eyebrow anchored-notice">本遊戲尚未上市，分級級別評定中。</p>
   <span class="task">江東演練　／　敵方蓄力 1 格</span>
+  <div id="missions" role="group" aria-label="選擇演練題目"></div>
   <h2 id="challenge">先破亂刀，再放火</h2>
   <p class="brief">點三張牌排出順序。再點一次可收回。</p>
   <div id="hand" role="group" aria-label="五張可選軍令"></div>
   <div class="lineup" aria-label="出手順序"><span id="slot1">壹</span>→<span id="slot2">貳</span>→<span id="slot3">參</span></div>
   <div id="reply" aria-live="polite" aria-atomic="true"><strong id="outcome"></strong><p id="reason"></p></div>
   <div class="drill-controls"><button id="undo" type="button">退一令</button><button id="again" type="button">重排</button><button id="copyDemo" type="button"><span id="shareTitle">複製挑戰連結</span></button></div>
+  <button type="button" id="advance" hidden>下一題</button>
   <p id="shareStatus" role="status"></p>
-  <details><summary>看提示</summary>
-  <p>騎兵剋步兵。先讓孫策連出兩張，削去黃巾刀兵的一格蓄力。第三張換另一位吳將，第二、三令就能聯手施放「火計」。</p>
-  <p>再試一次，把烈令換成策令起手。即使兩次都過關，獲得的加成也不同。</p></details>
+  <details id="hints"><summary>看提示</summary>
+  <p id="clue">騎兵剋步兵。先讓孫策連出兩張，削去黃巾刀兵的一格蓄力。第三張換另一位吳將，第二、三令就能聯手施放「火計」。</p>
+  <p id="clueMore">再試一次，把烈令換成策令起手。即使兩次都過關，獲得的加成也不同。</p></details>
   <small class="note">官網教學只演練出令順序，固定手牌與目標，略過擊破。<br>角色立繪使用 AI 輔助製作。</small>
 </section>
 <noscript><p class="statusbar">啟用 JavaScript 可以試排三令。下方可直接查看遊戲畫面。</p></noscript>
@@ -43,4 +45,4 @@ const picture=document.querySelector("figure img"), caption=document.querySelect
 const shots=[["selected.jpg?v=2",picture.alt,caption.textContent],["action.jpg?v=2","曹操、夏侯惇與張遼的編成介面","出戰三人各帶五令。這一隊有五烈、五策、五疾。想讓絕技早點出手，就從配令多放幾張策令。"],["join.jpg","孫策在夜營迎接手持虎符的主角","選擇江東水師，讓孫策、周瑜、太史慈接你的第一道令。三人的攻擊節奏，從你安排的第一張牌開始。"]];
 tabs.forEach((button,i)=>button.onclick=()=>{const [url,alt,line]=shots[i];picture.src=url;picture.alt=alt;picture.parentElement.href=url;caption.textContent=line;tabs.forEach(b=>b.setAttribute("aria-pressed",String(b===button)))});
 </script>
-<script src="demo-data.js"></script><script src="drill.js"></script></main><footer><span>© 2026 HSU JEN CHIEN · 嬌滴滴遊戲</span><a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a><a href="/">推城三國本傳 ↗</a></footer></body></html>
+<script src="demo-data.js"></script><script src="drill.js?v=3"></script></main><footer><span>© 2026 HSU JEN CHIEN · 嬌滴滴遊戲</span><a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a><a href="/">推城三國本傳 ↗</a></footer></body></html>

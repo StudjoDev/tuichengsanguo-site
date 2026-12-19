@@ -48,3 +48,9 @@ header .playlink{color:#ffe1a2;font-weight:700}
 @media(prefers-reduced-motion:reduce){.token{transition:none}}
 
 .anchored-notice{display:none}#try:target .anchored-notice{display:block;margin:0 0 .5em}
+#missions{display:flex;gap:5px;max-width:490px;margin:.55em auto .8em}
+#missions button{min-height:44px;padding:.42em 0;line-height:1.4;font-size:clamp(14px,1.8vw,17px);border-radius:3px 3px 0 0}
+#advance{display:block;width:100%;padding:.65em .3em;border:1px solid #97cfc4;background:#143a38;color:#bcf5db;border-radius:4px;font-size:clamp(15px,1.9vw,18px);margin-top:.55em;min-height:44px}
+#advance[hidden]{display:none}
+#try .task{letter-spacing:.04em}
+@media(max-width:640px){#missions{margin:.35em auto .6em}#hand{margin:.85em 0 .6em}#reply{min-height:7.7em;margin:.5em 0}#try h2{font-size:clamp(21px,6.3vw,27px)}}
