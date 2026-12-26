@@ -96,7 +96,8 @@ async function entry(browser) {
     await page.locator('#resume').tap();
     assert(!await page.locator('#panel').isVisible());
   }
-  for(const [src,expectedVia] of [['press','press'],['rocket','rocket'],['rocket-other','site']]){
+  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden'];
+  for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['rocket-other','site'],['playnewt-plus','site']]){
     await page.setViewportSize({width:800,height:600});
     await page.goto(origin+'/play/?lang=ja&via='+src+'&private=injected');
     await ready(page,'ja');

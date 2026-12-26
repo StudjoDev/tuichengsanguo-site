@@ -29,7 +29,25 @@ header {background:var(--night);color:var(--ice);border-bottom:1px solid #ffffff
 .site {font-weight:600;font-size:.93rem}
 .bar nav a {color:#c7dad7;position:relative}
 .bar nav a[aria-current] {color:var(--gold)}
-.bar nav a[aria-current]::after {content:"";height:2px;position:absolute;bottom:2px;inset-inline:0;background:currentColor}
+.locale {position:relative;z-index:3}
+.locale summary {display:flex;align-items:center;justify-content:flex-end;gap:.5em;min-height:44px;cursor:pointer;white-space:nowrap}
+.locale summary::-webkit-details-marker {display:none}
+.locale summary::after {content:"";width:6px;height:6px;border-bottom:1.5px solid;border-right:1.5px solid;transform:translateY(-2px) rotate(45deg);margin-inline:4px 2px}
+.locale[open] summary {color:var(--gold)}
+.locale[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.locale:not([open]) > div {display:none}
+.locale > div {position:absolute;right:0;top:calc(100% + 2px);min-width:13.5rem;max-height:min(70vh,calc(100dvh - 85px));overflow:auto;padding:6px;border:1px solid #ffffff3d;border-radius:12px;background:var(--night);box-shadow:0 12px 28px #00181835}
+.bar nav .locale a {display:flex;justify-content:space-between;padding:0 12px;border-radius:7px;font-size:.96rem}
+.bar nav .locale a:hover,.bar nav .locale a:focus-visible {background:#ffffff14;outline-offset:-3px}
+.bar nav .locale a[aria-current]::after {content:"✓"}
+:lang(ko) .question,:lang(ko) h2,:lang(ko) .trial p,:lang(ko) .story p {word-break:keep-all}
+:lang(th) .question {line-height:1.7}
+@media (max-width:425px) {
+  .locale summary {white-space:normal;line-height:1.22}
+  .locale summary svg {flex:none}
+  .bar .identity {line-height:1.26;gap:8px}
+  .bar .identity img {flex:none}
+}
 .hero {position:relative;isolation:isolate;background:var(--night);color:white;overflow:hidden}
 .artwork,.hero::before {position:absolute;inset:0;height:100%}
 .artwork {width:72%;left:auto;object-fit:cover;object-position:49% 50%;z-index:-2}
@@ -39,10 +57,10 @@ header {background:var(--night);color:var(--ice);border-bottom:1px solid #ffffff
 h1,h2,h3 {font-family:var(--display);text-wrap:balance}
 h1 {font-size:clamp(3.8rem,6.8vw,6.9rem);line-height:1.05;letter-spacing:.045em;margin-block:20px 26px}
 h1 img {width:min(385px,96%);margin-left:-1%}
-:lang(en) h1 {font-size:clamp(3.25rem,5.9vw,5.8rem);line-height:.99;letter-spacing:-.045em;max-width:9.5ch}
-:lang(en) .hero-content {padding-block:clamp(42px,4vw,82px)}
+:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) h1 {font-size:clamp(3.25rem,5.9vw,5.8rem);line-height:.99;letter-spacing:-.045em;max-width:9.5ch}
+:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .hero-content {padding-block:clamp(42px,4vw,82px)}
 .question {max-width:min(98%,25em);font-size:clamp(1.1rem,1.63vw,1.38rem);line-height:1.7;letter-spacing:.008em;color:var(--ice);text-wrap:pretty}
-:lang(en) .question {max-width:min(97%,22em);line-height:1.5}
+:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .question {max-width:min(97%,22em);line-height:1.5}
 .actions {flex-wrap:wrap;gap:12px 22px;margin-top:32px}
 .actions a {min-height:50px;font-weight:650;white-space:nowrap;font-size:1rem}
 .pack {padding:0 18px;background:var(--gold);color:var(--night);border-radius:6px;}
@@ -50,7 +68,7 @@ h1 img {width:min(385px,96%);margin-left:-1%}
 .pack span {font-weight:550;font-size:.77rem;opacity:.84;border-left:1px solid #0b282b55;padding-left:10px;margin-left:3px}
 .video svg {color:var(--gold)}
 h2 {font-size:clamp(1.65rem,2.6vw,2.27rem);line-height:1.28;letter-spacing:.01em}
-:lang(en) h2 {letter-spacing:-.026em}
+:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) h2 {letter-spacing:-.026em}
 h3 {font-size:clamp(1.18rem,1.6vw,1.4rem);line-height:1.26}
 .overview {display:grid;grid-template-columns:1.15fr 1fr;gap:6.4%;padding-block:clamp(48px,5.7vw,82px)}
 .heading,.head-row,.preview-top {justify-content:space-between;gap:16px}
@@ -101,7 +119,7 @@ h3 {font-size:clamp(1.18rem,1.6vw,1.4rem);line-height:1.26}
 .head-row {align-items:end}
 .head-row p,.caption {color:var(--muted);margin-top:10px}
 #switcher {display:flex;flex-direction:column;font-size:.92rem;font-weight:600;gap:6px;color:var(--ink)}
-#language {padding:8px 14px;font-size:1rem;border:1px solid #8bb2a9;border-radius:6px;background:var(--ice);min-height:46px;width:230px;cursor:pointer}
+#language {appearance:none;-webkit-appearance:none;padding:8px 38px 8px 14px;font-size:1rem;border:1px solid #8bb2a9;border-radius:6px;background:linear-gradient(45deg,transparent 50%,var(--jade) 50%) right 19px center / 6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--jade) 50%) right 13px center / 6px 6px no-repeat,var(--ice);min-height:46px;width:230px;cursor:pointer}
 .shots,.brands {display:grid;gap:clamp(16px,2.3vw,34px);margin-block:32px 0}
 .shots {grid-template-columns:repeat(4,minmax(0,1fr))}
 .brands {grid-template-columns:2fr 1.4fr 1fr}
@@ -170,12 +188,12 @@ html:has(dialog[open]) {overflow:hidden}
   .bar .site {display:none}
   .identity {font-size:1rem;gap:8px}
   .identity img {width:30px;height:30px}
-  .hero-content,:lang(en) .hero-content {width:100%;min-height:auto;padding-block:48vw 36px}
+  .hero-content,:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .hero-content {width:100%;min-height:auto;padding-block:48vw 36px}
   .artwork {width:100%;height:59vw;object-position:50% 30%}
   .hero::before {background:linear-gradient(0deg,var(--night) calc(100% - 59vw),#0b282b92 calc(100% - 48vw),transparent calc(100% - 35vw))}
-  h1,:lang(en) h1 {font-size:clamp(2.2rem,7.95vw,3.55rem);max-width:none;margin-block:12px 14px}
+  h1,:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) h1 {font-size:clamp(2.2rem,7.95vw,3.55rem);max-width:none;margin-block:12px 14px}
   h1 img {width:min(71%,310px)}
-  .question,:lang(en) .question {max-width:none;font-size:1.095rem}
+  .question,:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .question {max-width:none;font-size:1.095rem}
   .actions {margin-top:20px;gap:6px 16px}
   .actions a {min-height:48px}
   .actions .pack {padding-inline:15px}
@@ -206,7 +224,7 @@ html:has(dialog[open]) {overflow:hidden}
   figcaption strong {font-size:.94rem}
   figcaption a span {font-size:.71rem}
   figcaption svg {width:18px}
-  :lang(en) .actions .pack {padding-inline:12px}
+  :is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .actions .pack {padding-inline:12px}
   .bar nav a {white-space:nowrap}
   #language {width:100%}
   #switcher {width:100%;flex-direction:column;align-items:stretch;gap:5px}
@@ -227,8 +245,8 @@ html:has(dialog[open]) {overflow:hidden}
 @media print {
   header,.hero .artwork,.hero::before,.actions,.gallery,.resources,.heading button,.stores,dialog,#feedback {display:none!important}
   body,.hero,footer {background:white;color:black}
-  .wrap,.hero-content,:lang(en) .hero-content {min-height:auto;width:auto;padding:0}
-  h1,:lang(en) h1 {font-size:30pt;margin:8pt 0}
+  .wrap,.hero-content,:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) .hero-content {min-height:auto;width:auto;padding:0}
+  h1,:is(:lang(en),:lang(pt),:lang(es),:lang(th),:lang(ko)) h1 {font-size:30pt;margin:8pt 0}
   h1 img {width:170pt}
   .overview,.foot {display:block;padding-block:12pt}
   .facts {padding:10pt 0 0;border:0}
@@ -236,3 +254,5 @@ html:has(dialog[open]) {overflow:hidden}
   .question,.genre,.challenge a,.foot a,.foot p {color:inherit}
   a[href^="https"]::after {content:" (" attr(href) ")";overflow-wrap:anywhere}
 }
+
+@media (forced-colors:active) { #language {appearance:auto;background:Canvas} }

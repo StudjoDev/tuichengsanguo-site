@@ -9,7 +9,7 @@ import press
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = 'zh-hant zh-hans en ja ko th es pt-br'.split()
-TEXT = ['text/' + lang + '.txt' for lang in ('zh-hant', 'en', 'ja')]
+TEXT = ['text/' + lang + '.txt' for lang in LANGS]
 FILES = {
     'screens/battle-' + lang + '.webp':
     ('shot-battle' if lang == 'zh-hant' else 'global-battle-' + lang) + '.webp'
@@ -54,7 +54,8 @@ class PressPackage(unittest.TestCase):
                     for value in ('support@tuichengsanguo.com', 'https://tuichengsanguo.com/',
                                   'https://apps.apple.com/', '/app/id6820594185',
                                   'https://play.google.com/store/apps/details?id=com.studjo.sanguocats&hl=',
-                                  'VOD_95JuIKM', 'd73HLjerSuQ', '36', '32', 'AI'):
+                                  'VOD_95JuIKM', 'd73HLjerSuQ', '36', '32',
+                                  'IA' if file in ('text/es.txt', 'text/pt-br.txt') else 'AI'):
                         self.assertIn(value, copy)
                     for value in ('ct=', 'pt=', 'utm_', 'referrer=', '@gmail.com',
                                   'file://', '/Users/', 'localhost', '127.0.0.1'):

@@ -156,7 +156,7 @@ def render():
         outputs[f"{slug}/index.html"] = template.substitute(fields)
 
     page_paths = [item["path"] for item in locales.values()] + ["/support.html", "/privacy.html", "/play/"]
-    page_paths.extend(["/press/", "/press/en/", "/press/ja/"])
+    page_paths.extend("/press" + locale["path"] for locale in locales.values())
     page_paths.extend(guides)
     page_paths.extend(help_paths)
     page_paths.extend("/duel/" + (slug + "/" if slug != "zh-hant" else "") for slug in locales)

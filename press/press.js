@@ -1,5 +1,20 @@
 // The pages, store links and every download also work without scripts.
 'use strict';
+const localeMenu = document.querySelector('details.locale');
+if (localeMenu) {
+  document.addEventListener('click', e => {
+    if (localeMenu.open && !localeMenu.contains(e.target)) localeMenu.open = false;
+  });
+  document.addEventListener('focusin', e => {
+    if (localeMenu.open && !localeMenu.contains(e.target)) localeMenu.open = false;
+  });
+  localeMenu.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && localeMenu.open) {
+      localeMenu.open = false;
+      localeMenu.querySelector('summary').focus();
+    }
+  });
+}
 const language = document.querySelector('#language');
 const shot = document.querySelector('figure[data-name="battle"]');
 const switchImage = () => {
@@ -37,6 +52,9 @@ if (typeof box.showModal === 'function') {
       image.src = link.href;
       image.alt = caption.textContent;
       box.querySelector('a').href = link.href;
+      // Pointer activation in WebKit can leave focus on the language selector.
+      // Give the dialog an unambiguous return target before opening it.
+      link.focus({preventScroll:true});
       box.showModal();
       close.focus();
     });

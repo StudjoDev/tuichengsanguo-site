@@ -18,7 +18,7 @@ MAIL = 'support@tuichengsanguo.com'
 INFO = json.loads((SOURCE / 'locales.json').read_text(encoding='utf-8'))
 COPY = json.loads((SOURCE / 'press.json').read_text(encoding='utf-8'))
 TEMPLATE = Template((SOURCE / 'press.html').read_text(encoding='utf-8'))
-FOLDERS = {'zh-hant': '', 'en': 'en/', 'ja': 'ja/'}
+FOLDERS = {slug: ('' if slug == 'zh-hant' else slug + '/') for slug in INFO}
 ART = (('keyart','keyart.webp',1672,941), ('logo','logo.webp',900,299),
        ('icon','icon-256.png',256,256))
 EXTRA = (('ult','shot-ult.webp',540,960), ('map','shot-map.webp',540,960),
@@ -128,7 +128,7 @@ def render(slug, size):
                         f'{escape(INFO[other]["label"])}</a>')
         alternates.append(f'<link rel="alternate" hreflang="{lang}" href="{base}{folder}">')
     data = {**c, **{k:escape(v) for k,v in links(slug).items()}}
-    data.update(name=name, demoFile='hulao-'+slug+'.jpg', lang=info['lang'], langLabel=c['lang'], root=root, assets=assets,
+    data.update(name=name, currentLabel=escape(info['label']), demoFile='hulao-'+slug+'.jpg', lang=info['lang'], langLabel=c['lang'], root=root, assets=assets,
                 display=display, canonical=base+FOLDERS[slug], size=f'ZIP · {size / 1000000:.1f} MB',
                 switches=''.join(switches), alternates='\n  '.join(alternates),
                 choices=''.join(option(k, slug, assets) for k in INFO),

@@ -1,6 +1,6 @@
 // Offline smoke test. Intercept every request before it can leave this fixture.
 // Never read from or write to the system clipboard, or visit a live store.
-const {chromium} = require('playwright');
+const {chromium,webkit} = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -28,7 +28,8 @@ const server = http.createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':type,'Content-Length':content.length});
   res.end(content);
 });
-const folders = {'zh-hant': '', en: 'en/', ja: 'ja/'};
+const folders = Object.fromEntries(Object.entries(locales).map(([slug,v])=>[slug,v.path.slice(1)]));
+assert.equal(Object.keys(folders).length,8);
 const sizes = [[320,640],[360,640],[390,844],[590,1280],[740,390],[768,1024],[1024,768],[1280,800],[1440,960],[1920,1080]];
 const errors = [];
 const pack = fs.readFileSync(path.join(root,'press','tuicheng-sanguo.zip'));
@@ -56,7 +57,8 @@ async function inspect(page, lang, folder) {
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('#description').textContent(),source.intro);
   assert.equal(await page.locator('.bar nav [aria-current]').textContent(),data.label);
-  assert.equal(await page.locator('link[rel="alternate"]').count(), 3);
+  assert.equal(await page.locator('link[rel="alternate"]').count(), 8);
+  assert.equal(await page.locator('nav summary').textContent(),data.label);
   const links = await page.locator('.stores a').evaluateAll(els=>els.map(e=>e.href));
   checkUrl(links[0],'apps.apple.com','/'+data.apple_store+'/app/id6820594185');
   checkUrl(links[1],'play.google.com','id=com.studjo.sanguocats&hl='+data.play_language);
@@ -76,7 +78,7 @@ async function inspect(page, lang, folder) {
   assert.equal(await page.locator('.coverage img,.coverage iframe').count(),0);
   assert.equal(await page.locator('#coverage').innerText(),facts[lang].coverage);
   const text = await page.locator('body').innerText();
-  assert(text.includes('AI') && text.includes('36') && text.includes('32'));
+  assert(text.includes(['es','pt-br'].includes(lang)?'IA':'AI') && text.includes('36') && text.includes('32'));
   assert(!/測試用|無內購|no in-app purchases|課金なし|supply_|frame_jade|TestFlight|\.ap[p]le\.test/i.test(text));
   assert.equal(await page.locator('audio,video,iframe,form').count(),0);
   assert.equal(await page.locator('a[href^="mailto:"]').getAttribute('href'),'mailto:support@tuichengsanguo.com');
@@ -94,6 +96,19 @@ async function inspect(page, lang, folder) {
       await page.locator('.coverage').screenshot({path:path.join(output,lang+'-'+w+'-press.png'),animations:'disabled'});
       await page.evaluate(()=>window.scrollTo(0,0));
     }
+    const toggle=page.locator('nav summary');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    const menu=page.locator('nav details > div');
+    assert(await menu.isVisible());
+    assert(await menu.evaluate(e=>{
+      const box=e.getBoundingClientRect();
+      return box.left>=0 && box.right<=innerWidth+1 && box.bottom<=innerHeight+1 &&
+        [...e.querySelectorAll('a')].every(a=>a.offsetHeight>=44);
+    }),lang+' language chooser '+w);
+    await page.keyboard.press('Escape');
+    assert(!await menu.isVisible());
+    assert(await toggle.evaluate(e=>document.activeElement===e));
     const review = await page.evaluate(()=>{
       const bad = [];
       const el = document.documentElement;
@@ -104,11 +119,11 @@ async function inspect(page, lang, folder) {
         if (box.left < -1 || box.right > el.clientWidth+1) bad.push('clipped '+item.textContent.trim());
         if (item.matches('a,button,select') && box.height<43.9) bad.push('short '+item.textContent.trim());
       }
-      const visible = [...document.querySelectorAll('.actions a,.bar a,.stores a')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+      const visible = [...document.querySelectorAll('.actions a,.bar a,.bar summary,.stores a')].map(e=>({...e.getBoundingClientRect().toJSON(),label:e.textContent.trim()})).filter(r=>r.width>0);
       for (let i=0; i<visible.length; i++) for (const b of visible.slice(i+1)) {
         const a=visible[i];
         if (Math.min(a.right,b.right)>Math.max(a.left,b.left)+.5 &&
-            Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+.5) bad.push('overlap');
+            Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+.5) bad.push('overlap '+a.label+' / '+b.label);
       }
       return bad;
     });
@@ -174,7 +189,7 @@ async function inspect(page, lang, folder) {
 }
 (async()=>{
   if(output) fs.mkdirSync(output,{recursive:true});
-  const browser=await chromium.launch({channel:'chrome',args:['--mute-audio','--disable-background-networking']});
+  const browser=process.argv.includes('--webkit') ? await webkit.launch() : await chromium.launch({channel:'chrome',args:['--mute-audio','--disable-background-networking']});
   try {
     await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
     origin='http://127.0.0.1:'+server.address().port;
@@ -199,6 +214,8 @@ async function inspect(page, lang, folder) {
       assert(!await basic.locator('#switcher').isVisible());
       assert(await basic.locator('#description').isVisible());
       assert(await basic.locator('.trial .launch').isVisible());
+      await basic.locator('nav summary').click();
+      assert.equal(await basic.locator('nav a:visible').count(),8);
     }
     await noscript.close();
     assert.deepEqual(errors,[]);

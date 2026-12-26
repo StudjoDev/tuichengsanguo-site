@@ -28,7 +28,7 @@ https://tuichengsanguo.com
 
 韓國 GameBus 刊登頁指向繁中根目錄。瀏覽器有提供對應的來源網域或已知刊登網址，且首次進站沒有查詢參數時，顯示韓文入口。切換語言或前往攻略時，只保留固定的 gamebus、referral、ko 三欄，前往商店時使用 intl18_gamebus_ko，Play 另帶頁面語系。來源被瀏覽器隱藏的訪客仍可使用一般語言選單。韓文頁尾連回原刊登頁，不夾帶來源或個人資料。
 
-媒體頁用 python3 -B _site_source/press.py 產出，壓縮檔只含三份文字、實機截圖與公開品牌圖。修改後以同一指令加 --check，另跑 python3 -B _site_source/test-press.py 和 python3 -B _site_source/test-links.py。聯絡、購買還原與隱私說明入口在各語系首頁，英文政策使用 /privacy.html#privacy-en。
+媒體頁用 python3 -B _site_source/press.py 產出，壓縮檔只含八份文字、實機截圖與公開品牌圖。修改後以同一指令加 --check，另跑 python3 -B _site_source/test-press.py 和 python3 -B _site_source/test-links.py。聯絡、購買還原與隱私說明入口在各語系首頁，英文政策使用 /privacy.html#privacy-en。
 
 ## 虎牢關體驗戰
 
@@ -38,4 +38,4 @@ https://tuichengsanguo.com
 
 ### 媒體試玩
 
-中英日媒體頁獨立顯示 60 秒網頁體驗，維持原 ZIP 只收錄手機版本素材。三張 `assets/hulao-{zh-hant,en,ja}.jpg` 是三語遊玩時的關羽實際出招，另有 `assets/hulao-ja-lubu.jpg` 供日文目錄展示呂布登場。皆以遊戲專案 `tools/line_trial/capture.cjs` 的 `--wide` 模式擷取。體驗入口 `via=press` 供一般媒體，`via=rocket` 僅供 TEAM ROCKET GAMES，頁面不載入分析工具。
+八語媒體頁提供 60 秒網頁體驗，ZIP 只收錄手機版本素材與八語文字資料。八張 `assets/hulao-{zh-hant,zh-hans,en,ja,ko,th,es,pt-br}.jpg` 是各語遊玩時的關羽實際出招，另有 `assets/hulao-ja-lubu.jpg` 供日文目錄展示呂布登場。皆以遊戲專案 `tools/line_trial/capture.cjs` 的 `--wide` 模式擷取。體驗入口 `via=press` 供一般媒體，`via=rocket` 僅供 TEAM ROCKET GAMES，頁面不載入分析工具。

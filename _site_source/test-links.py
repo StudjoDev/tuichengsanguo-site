@@ -23,10 +23,15 @@ class Page(HTMLParser):
 def file_for(path):
     return path+'index.html' if path.endswith('/') else path
 paths={urlparse(n.text).path for n in parse(root/'sitemap.xml').iterfind('.//{*}loc')}
-expected={v['path'] for v in locales.values()}|{'/play/','/support.html','/privacy.html','/press/','/press/en/','/press/ja/'}
-expected.update('/'+prefix+v['path'] for prefix in ['guide','help','duel'] for v in locales.values())
+expected={v['path'] for v in locales.values()}|{'/play/','/support.html','/privacy.html'}
+expected.update('/'+prefix+v['path'] for prefix in ['guide','help','duel','press'] for v in locales.values())
 assert paths==expected,(paths-expected,expected-paths)
 pages={file_for(path):Page(file_for(path)) for path in paths}
+for locale in locales.values():
+    path=locale['path']
+    target='/press'+path
+    assert target in {href for _, href in pages[file_for(path)].links}, (path,target)
+    assert ('a','/play/?lang='+locale['lang']+'&via=press') in pages[file_for(target)].links
 stores=assets=0
 for path,page in pages.items():
     seen=set()

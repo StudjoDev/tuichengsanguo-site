@@ -28,7 +28,12 @@
   <header>
     <div class="wrap bar">
       <a class="identity" href="$siteurl"><img src="$assets/icon-256.png" width="34" height="34" alt="">$kit</a>
-      <nav aria-label="$select">$switches</nav>
+      <nav aria-label="$select">
+        <details class="locale">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>$currentLabel</summary>
+          <div>$switches</div>
+        </details>
+      </nav>
       <a class="site" href="$siteurl">$site $arrowIcon</a>
     </div>
   </header>
