@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17110d">
+<meta name="referrer" content="no-referrer">
+<title>$title | $game</title>
+<meta name="description" content="$first">
+<link rel="icon" href="/assets/icon-256.png">
+<link rel="canonical" href="$url">
+$alternates
+<link rel="stylesheet" href="/assets/help.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="$game_home"><img src="/assets/icon-256.png" width="40" height="40" alt=""> $game</a>
+    <a class="select" href="#languages">$language <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>$title</h1>
+  <div class="layout">
+    <nav class="contents" aria-label="$title">
+      <a href="#restore">$restore</a>
+      <a href="#payment">$paid</a>
+      <a href="#price">$price</a>
+      <a href="#save">$save</a>
+      <a href="#analytics">$analytics</a>
+      <a href="#support">$contact</a>
+    </nav>
+    <article>
+      <section id="restore" tabindex="-1">
+        <h2>$restore</h2>
+        <p>$first</p>
+        <ol>
+$purchase
+        </ol>
+      </section>
+      <section id="payment" tabindex="-1">
+        <h2>$paid</h2>
+        <p>$wait</p>
+        <a href="#support">$contact <span aria-hidden="true">↓</span></a>
+      </section>
+      <section id="price" tabindex="-1">
+        <h2>$price</h2>
+        <p>$check</p>
+        <p>$terms</p>
+      </section>
+      <section id="save" tabindex="-1">
+        <h2>$save</h2>
+        <p>$local</p>
+      </section>
+      <section id="analytics" tabindex="-1">
+        <h2>$analytics</h2>
+        <p>$choice</p>
+        <ol>
+$analytics_menu
+        </ol>
+        <p class="prior-label">$prior_label</p>
+        <p>$crashes</p>
+        <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy in English</span> <span aria-hidden="true">→</span></a>
+        <a href="/privacy.html" hreflang="zh-Hant">$policy <span aria-hidden="true">→</span></a>
+      </section>
+      <section id="support" tabindex="-1">
+        <h2>$contact</h2>
+        <p>$info</p>
+        <a href="mailto:support@tuichengsanguo.com" dir="ltr">support@tuichengsanguo.com</a>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <nav id="languages" aria-label="$language" tabindex="-1">
+      $languages
+    </nav>
+    <a href="$game_home"><span aria-hidden="true">←</span> $home</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -67,3 +67,23 @@ h1, h2 { text-wrap: balance; }
   .store {flex:1;min-width:8rem;padding:.55rem;gap:.3rem}
   .hero-copy .lead {margin-top:.65rem}
 }
+.battle-answer .lead { text-wrap: pretty; }
+.battle-answer .lead span { white-space: nowrap; }
+:lang(ko).battle-answer { word-break: keep-all; overflow-wrap: anywhere; }
+.battle-guides {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+  margin-block-start: .25rem;
+}
+.battle-guides a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .97rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+}
+.battle-guides a:hover, .battle-guides a:focus-visible { color: var(--paper); }

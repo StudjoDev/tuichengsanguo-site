@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuicheng Sanguo | เกมกลยุทธ์สามก๊กแนวตั้งสำหรับผู้เล่นคนเดียว</title>
-<meta name="description" content="ส่งพลหอกรับมือทหารม้าที่บุกเข้ามา จัดสรรเสบียงแล้วจับจังหวะส่งทหารและใช้ท่าไม้ตายของขุนพล ลุย 36 ด่านจาก 4 ก๊ก">
+<meta name="description" content="ผ่านด่าน 1-2 ของจ๊กก๊ก แล้วเอาชนะจูล่งในศึกท้าประลองเพื่อรับเขาเข้าทัพ ส่งเขาลงสนามได้ตั้งแต่ศึกถัดไป รวบรวมขุนพล 32 คนจาก 4 ก๊กใน 36 ด่าน">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/th/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
@@ -21,13 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tuicheng Sanguo">
 <meta property="og:title" content="Tuicheng Sanguo | เกมกลยุทธ์สามก๊กแนวตั้งสำหรับผู้เล่นคนเดียว">
-<meta property="og:description" content="ส่งพลหอกรับมือทหารม้าที่บุกเข้ามา จัดสรรเสบียงแล้วจับจังหวะส่งทหารและใช้ท่าไม้ตายของขุนพล ลุย 36 ด่านจาก 4 ก๊ก">
+<meta property="og:description" content="ผ่านด่าน 1-2 ของจ๊กก๊ก แล้วเอาชนะจูล่งในศึกท้าประลองเพื่อรับเขาเข้าทัพ ส่งเขาลงสนามได้ตั้งแต่ศึกถัดไป รวบรวมขุนพล 32 คนจาก 4 ก๊กใน 36 ด่าน">
 <meta property="og:url" content="https://tuichengsanguo.com/th/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -40,29 +41,43 @@
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <h1>ส่งทหารแก้ทาง บุกตีค่ายศัตรู</h1>
+        <h1>ชนะจูล่ง แล้วชวนมาเข้าทัพ</h1>
         <p class="genre">เกมกลยุทธ์สามก๊กแนวตั้งสำหรับผู้เล่นคนเดียว</p>
-        <p class="lead">ส่งพลหอกรับมือทหารม้าที่บุกเข้ามา จัดสรรเสบียงแล้วจับจังหวะส่งทหารและใช้ท่าไม้ตายของขุนพล ลุย 36 ด่านจาก 4 ก๊ก</p>
+        <p class="lead">ผ่านด่าน 1-2 ของจ๊กก๊ก แล้วเอาชนะจูล่งในศึกท้าประลองเพื่อรับเขาเข้าทัพ ส่งเขาลงสนามได้ตั้งแต่ศึกถัดไป รวบรวมขุนพล 32 คนจาก 4 ก๊กใน 36 ด่าน</p>
         <div class="stores">
           <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=th&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dth">Google Play <span aria-hidden="true">↗</span></a>
-          <a class="store store-apple" href="https://apps.apple.com/th/app/id6820594185">App Store <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="https://apps.apple.com/th/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">ดาวน์โหลดฟรี · ซื้อเพื่อปิดโฆษณาถาวรได้ในบางภูมิภาคและบางเวอร์ชัน · เลือกดูโฆษณารับรางวัลได้</p>
-        <p class="availability">การเปิดให้ดาวน์โหลดขึ้นอยู่กับประเทศของบัญชีร้านค้า ลิงก์ App Store จะเปิดหน้าร้านประเทศไทย</p>
+        <aside id="friend-note" hidden><strong>ท้าเพื่อน</strong> เริ่มที่จ๊ก 1-1 แล้วกรอกผลเพื่อเทียบคะแนน การท้าบนเว็บไม่มีรางวัลในเกม</aside>
+        <p class="offer">ดาวน์โหลดฟรี · ซื้อเพื่อปิดโฆษณาถาวรได้ในบางภูมิภาคและบางเวอร์ชัน · เลือกดูโฆษณารับรางวัลได้<br><a class="update-link" href="#update">อัปเดตเกมและข้ามโฆษณา ↓</a></p>
+        <p class="availability">การดาวน์โหลดและการซื้อขึ้นอยู่กับประเทศหรือภูมิภาคของบัญชีร้านค้าของคุณ</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-th.webp" width="480" height="1041" alt="หน้าจอการต่อสู้แนวตั้งของ Tuicheng Sanguo พร้อมปุ่มส่งทหารและขุนพล">
     </div>
   </section>
-
+<a href="/duel/th/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">จ๊ก 1-1 · ท้าเพื่อนมาแข่งกันรักษา HP ค่าย →</a>
+<a href="/guide/th/" hreflang="th" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">วิธีรับขุนพลทั้ง 32 คน →</a>
   <section class="wrap features">
     <h2>จัดทัพ รับขุนพล และเสริมอุปกรณ์</h2>
     <div class="feature-list">
       <article><h3>เลือกทหารให้เหมาะกับแนวรบ</h3><p>สลับใช้พลหอก พลโล่ พลธนู และทหารม้าตามกำลังของศัตรู</p></article>
       <article><h3>จะรับจูล่งได้อย่างไร</h3><p>เลือกจ๊กก๊ก หลังชนะให้ไปด่านถัดไป ผ่านด่าน 1-2 แล้วชนะการท้าประลองเพื่อรับจูล่ง ใช้ทหารหอกสู้ทหารม้า</p></article>
       <article><h3>ปรับอุปกรณ์ให้เข้ากับแผน</h3><p>เสริมและรวมอุปกรณ์ แล้วลองจัดทัพใหม่ในโหมดเนื้อเรื่อง ด่านท้าทาย และโหมดไม่สิ้นสุด</p></article>
-      <article><h3>ข้ามโฆษณาได้อย่างไร</h3><p>ซื้อครั้งเดียวในการตั้งค่าที่ล็อบบี้เพื่อรับรางวัลโดยไม่ต้องดูโฆษณา จำกัดจำนวนต่อวันและต่อการต่อสู้เท่าเดิม กู้คืนได้ด้วยบัญชีร้านค้าและแพลตฟอร์มเดิม</p></article>
     </div>
   </section>
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">กลับมาเล่นอีกครั้งใช่ไหม</h2>
+    <p>อัปเดตเกมจากร้านค้าเดิม แล้วไปที่ล็อบบี้และเลือก</p>
+    <strong>ออกศึก → เมนู → ตั้งค่า → ข้ามโฆษณาถาวร</strong>
+    <p>เลือกซื้อครั้งเดียวเพื่อรับรางวัลที่เข้าเงื่อนไขโดยไม่ต้องดูวิดีโอ จำนวนครั้งต่อวันและต่อการต่อสู้เท่าเดิม หากติดตั้งใหม่ ให้กู้คืนการซื้อด้วยบัญชีร้านค้าและแพลตฟอร์มเดิม</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/th/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=th&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Dth">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/th/#restore">ชำระเงินแล้วใช่ไหม ดูวิธีกู้คืนการซื้อและข้อมูลเซฟ <span aria-hidden="true">→</span></a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -77,7 +92,9 @@
       <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
     </nav>
     <div class="footer-links">
+      <a href="/press/en/" hreflang="en">ชุดข้อมูลสำหรับสื่อ (อังกฤษ)</a>
       <a href="mailto:support@tuichengsanguo.com">ฝ่ายช่วยเหลือ</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">นโยบายความเป็นส่วนตัว <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推城三国 | 竖屏单人三国策略游戏</title>
-<meta name="description" content="骑兵来袭，就派枪兵迎击。分配粮草、把握施放武将奥义的时机，攻下敌营。四大阵营共有 36 关，32 位三国武将可加入麾下。">
+<meta name="description" content="选蜀军，打通 1-2，再挑战赵云。赢了，下一战就能派他上阵。四大阵营共 36 关，可招募 32 位武将。">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/zh-hans/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
@@ -21,13 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="推城三国">
 <meta property="og:title" content="推城三国 | 竖屏单人三国策略游戏">
-<meta property="og:description" content="骑兵来袭，就派枪兵迎击。分配粮草、把握施放武将奥义的时机，攻下敌营。四大阵营共有 36 关，32 位三国武将可加入麾下。">
+<meta property="og:description" content="选蜀军，打通 1-2，再挑战赵云。赢了，下一战就能派他上阵。四大阵营共 36 关，可招募 32 位武将。">
 <meta property="og:url" content="https://tuichengsanguo.com/zh-hans/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -40,29 +41,43 @@
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <h1>看准兵种，出兵破城</h1>
+        <h1>击败敌将，收为己用</h1>
         <p class="genre">竖屏单人三国策略游戏</p>
-        <p class="lead">骑兵来袭，就派枪兵迎击。分配粮草、把握施放武将奥义的时机，攻下敌营。四大阵营共有 36 关，32 位三国武将可加入麾下。</p>
+        <p class="lead">选蜀军，打通 1-2，再挑战赵云。赢了，下一战就能派他上阵。四大阵营共 36 关，可招募 32 位武将。</p>
         <div class="stores">
           <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-CN&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hans">Google Play <span aria-hidden="true">↗</span></a>
-          <a class="store store-apple" href="https://apps.apple.com/sg/app/id6820594185">App Store <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="https://apps.apple.com/sg/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">免费下载 · 部分地区和版本可选购永久免广告 · 可自愿观看奖励广告</p>
-        <p class="availability">各平台的供应用地区取决于商店账号所在地。App Store 链接通往新加坡商店。</p>
+        <aside id="friend-note" hidden><strong>好友挑战</strong> 从蜀军 1-1 开始，比一比自己填写的成绩。网页挑战不发放军资。</aside>
+        <p class="offer">免费下载 · 部分地区和版本可选购永久免广告 · 可自愿观看奖励广告<br><a class="update-link" href="#update">更新与免广告说明 ↓</a></p>
+        <p class="availability">能否下载或购买，取决于你的商店账号所在的国家或地区。</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-zh-hans.webp" width="480" height="1041" alt="推城三国的竖屏战斗画面，玩家可以选择士兵和武将出战。">
     </div>
   </section>
-
+<a href="/duel/zh-hans/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">蜀军 1-1 · 和好友比比谁守住更多营寨 →</a>
+<a href="/guide/zh-hans/" hreflang="zh-Hans" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">32 位武将招募攻略 →</a>
   <section class="wrap features">
     <h2>从出兵到招募</h2>
     <div class="feature-list">
       <article><h3>用兵种相克破阵</h3><p>根据敌人的出兵节奏，在枪兵、刀盾兵、弓兵和骑兵之间取舍。</p></article>
       <article><h3>如何招募赵云？</h3><p>选蜀军，首胜后点下一关。打通 1-2，再赢得赵云的招募挑战。骑兵来时先派枪兵。</p></article>
       <article><h3>用装备调整打法</h3><p>强化和合成装备，带着不同的阵容挑战战役、试炼和无尽模式。</p></article>
-      <article><h3>永久免广告怎么用？</h3><p>在大厅设置一次买断，直接领取视频奖励。每日和每场上限不变，重装后用同一平台和商店账号恢复购买。</p></article>
     </div>
   </section>
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">回归后，在哪里找永久免广告？</h2>
+    <p>在原来的商店更新游戏，再从大厅打开</p>
+    <strong>出征 → 菜单 → 设置 → 永久免广告</strong>
+    <p>可选择一次买断，直接领取符合条件的视频奖励。每日和每场上限不变。重装后请使用同一平台与商店账号恢复购买。</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/sg/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-CN&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Dzh-Hans">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/zh-hans/#restore">已付款？查看恢复购买与存档说明 <span aria-hidden="true">→</span></a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -77,7 +92,9 @@
       <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
     </nav>
     <div class="footer-links">
+      <a href="/press/" hreflang="zh-Hant">媒体资料（繁中）</a>
       <a href="mailto:support@tuichengsanguo.com">客服</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">隐私政策 <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>

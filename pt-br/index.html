@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuicheng Sanguo | Jogo de estratégia dos Três Reinos na vertical, para um jogador</title>
-<meta name="description" content="Mande lanceiros para deter a cavalaria, administre seus suprimentos e escolha a hora de usar as Supremas dos generais. São 36 fases em quatro facções.">
+<meta name="description" content="Passe da fase 1-2 de Shu e vença Zhao Yun no desafio de recrutamento. Ele já pode lutar ao seu lado na próxima batalha. Recrute 32 generais em 36 fases de quatro facções.">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/pt-br/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
@@ -21,13 +21,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tuicheng Sanguo">
 <meta property="og:title" content="Tuicheng Sanguo | Jogo de estratégia dos Três Reinos na vertical, para um jogador">
-<meta property="og:description" content="Mande lanceiros para deter a cavalaria, administre seus suprimentos e escolha a hora de usar as Supremas dos generais. São 36 fases em quatro facções.">
+<meta property="og:description" content="Passe da fase 1-2 de Shu e vença Zhao Yun no desafio de recrutamento. Ele já pode lutar ao seu lado na próxima batalha. Recrute 32 generais em 36 fases de quatro facções.">
 <meta property="og:url" content="https://tuichengsanguo.com/pt-br/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -40,29 +41,43 @@
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <h1>Barre a investida e tome o acampamento</h1>
+        <h1>Vença Zhao Yun e recrute-o</h1>
         <p class="genre">Jogo de estratégia dos Três Reinos na vertical, para um jogador</p>
-        <p class="lead">Mande lanceiros para deter a cavalaria, administre seus suprimentos e escolha a hora de usar as Supremas dos generais. São 36 fases em quatro facções.</p>
+        <p class="lead">Passe da fase 1-2 de Shu e vença Zhao Yun no desafio de recrutamento. Ele já pode lutar ao seu lado na próxima batalha. Recrute 32 generais em 36 fases de quatro facções.</p>
         <div class="stores">
           <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=pt-BR&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dpt-BR">Google Play <span aria-hidden="true">↗</span></a>
-          <a class="store store-apple" href="https://apps.apple.com/br/app/id6820594185">App Store <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="https://apps.apple.com/br/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">Download gratuito · Compra única opcional para pular anúncios onde disponível · Anúncios com recompensa opcionais</p>
-        <p class="availability">A disponibilidade depende do país da sua conta. O link da App Store abre a página do Brasil.</p>
+        <aside id="friend-note" hidden><strong>Desafio entre amigos</strong> Comece em Shu 1-1 e compare as pontuações que vocês informarem. O desafio na web não dá recompensas no jogo.</aside>
+        <p class="offer">Download gratuito · Compra única opcional para pular anúncios onde disponível · Anúncios com recompensa opcionais<br><a class="update-link" href="#update">Atualização e remoção de anúncios ↓</a></p>
+        <p class="availability">A disponibilidade para baixar e comprar varia conforme o país ou a região da sua conta na loja.</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-pt-br.webp" width="480" height="1041" alt="Batalha na vertical em Tuicheng Sanguo com os botões de envio de tropas e generais.">
     </div>
   </section>
-
+<a href="/duel/pt-br/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">Shu 1-1 · Desafie um amigo a defender o acampamento →</a>
+<a href="/guide/pt-br/" hreflang="pt-BR" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">Como recrutar os 32 heróis →</a>
   <section class="wrap features">
     <h2>Envie tropas, recrute generais e melhore equipamentos</h2>
     <div class="feature-list">
       <article><h3>Reaja à formação inimiga</h3><p>Envie lanceiros, infantaria com escudo, arqueiros ou cavalaria de acordo com o avanço inimigo.</p></article>
       <article><h3>Como recrutar Zhao Yun?</h3><p>Escolha Shu e avance após a primeira vitória. Passe da fase 1-2 e vença Zhao Yun no desafio de recrutamento. Use lanceiros contra a cavalaria.</p></article>
       <article><h3>Ajuste seu equipamento para cada luta</h3><p>Melhore e combine peças e experimente outras formações nas campanhas, nos desafios e no modo infinito.</p></article>
-      <article><h3>Como pular anúncios?</h3><p>Compre uma vez nas configurações do menu principal para receber recompensas sem ver vídeos. Os limites diários e por batalha continuam. Restaure na mesma plataforma com a mesma conta da loja.</p></article>
     </div>
   </section>
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">Voltando a jogar?</h2>
+    <p>Atualize o jogo na loja em que o instalou. Na tela inicial, abra</p>
+    <strong>Campanha → Menu → Configurações → Pular anúncios para sempre</strong>
+    <p>Com uma compra única opcional, você recebe as recompensas disponíveis sem ver vídeos. Os limites diários e por batalha continuam. Se reinstalar o jogo, restaure a compra na mesma plataforma com a mesma conta da loja.</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/br/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=pt-BR&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Dpt-BR">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/pt-br/#restore">Já pagou? Veja como restaurar a compra <span aria-hidden="true">→</span></a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -77,7 +92,9 @@
       <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português (Brasil)</a>
     </nav>
     <div class="footer-links">
+      <a href="/press/en/" hreflang="en">Kit de imprensa (inglês)</a>
       <a href="mailto:support@tuichengsanguo.com">Suporte</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">Política de privacidade <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>

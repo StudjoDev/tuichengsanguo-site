@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推城三国 | 縦画面で遊ぶ一人用の三国戦略ゲーム</title>
-<meta name="description" content="騎兵が攻めてきたら槍兵で迎え撃つ。兵糧をやりくりし、出兵と武将の奥義で戦線を突破。四つの陣営で全36ステージに挑めます。">
+<meta name="description" content="蜀の1-2をクリアしたら、趙雲の登用に挑戦。勝てば次の戦から味方として出陣できます。4勢力、全36ステージで32人の武将を集めよう。">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/ja/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
@@ -21,13 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="推城三国">
 <meta property="og:title" content="推城三国 | 縦画面で遊ぶ一人用の三国戦略ゲーム">
-<meta property="og:description" content="騎兵が攻めてきたら槍兵で迎え撃つ。兵糧をやりくりし、出兵と武将の奥義で戦線を突破。四つの陣営で全36ステージに挑めます。">
+<meta property="og:description" content="蜀の1-2をクリアしたら、趙雲の登用に挑戦。勝てば次の戦から味方として出陣できます。4勢力、全36ステージで32人の武将を集めよう。">
 <meta property="og:url" content="https://tuichengsanguo.com/ja/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<link rel="stylesheet" href="/assets/global-landing.css?v=2">
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<script type="module" src="/assets/battle-guides.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -40,29 +42,43 @@
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <h1>兵種の相性を読み、敵の砦を落とせ</h1>
+        <h1>敵将を倒して仲間に</h1>
         <p class="genre">縦画面で遊ぶ一人用の三国戦略ゲーム</p>
-        <p class="lead">騎兵が攻めてきたら槍兵で迎え撃つ。兵糧をやりくりし、出兵と武将の奥義で戦線を突破。四つの陣営で全36ステージに挑めます。</p>
+        <p class="lead">蜀の1-2をクリアしたら、趙雲の登用に挑戦。勝てば次の戦から味方として出陣できます。4勢力、全36ステージで32人の武将を集めよう。</p>
         <div class="stores">
           <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=ja-JP&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dja">Google Play <span aria-hidden="true">↗</span></a>
-          <a class="store store-apple" href="https://apps.apple.com/jp/app/id6820594185">App Store <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="https://apps.apple.com/jp/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">ダウンロード無料 · 一部地域・バージョンで広告スキップを買い切り可能 · リワード広告は任意</p>
-        <p class="availability">配信状況はストアの国や地域によって異なります。App Store は日本のページを開きます。</p>
+        <aside id="friend-note" hidden><strong>友達と対戦成績を比較</strong> 蜀1-1の結果を入力して比べよう。Webのチャレンジにゲーム内報酬はありません。</aside>
+        <p class="offer">ダウンロード無料 · 一部地域・バージョンで広告スキップを買い切り可能 · リワード広告は任意<br><a class="update-link" href="#update">更新と広告スキップについて ↓</a></p>
+        <p class="availability">ダウンロードや購入の可否は、ストアアカウントの国や地域によって異なります。</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-ja.webp" width="480" height="1041" alt="縦画面の戦闘で兵士と武将の出兵ボタンが表示されている推城三国。">
     </div>
   </section>
-
+<a href="/duel/ja/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">蜀 1-1 · 自陣のHPを友達と比べよう →</a>
+<a href="/guide/ja/" hreflang="ja" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">全32武将を仲間にする方法 →</a>
   <section class="wrap features">
     <h2>出兵・武将登用・装備強化</h2>
     <div class="feature-list">
       <article><h3>敵に合わせて兵を選ぶ</h3><p>槍兵、盾兵、弓兵、騎兵を使い分け、敵の出兵に合わせて戦線を組み立てます。</p></article>
       <article><h3>趙雲を仲間にするには？</h3><p>蜀で初勝利を挙げたら次のステージへ。1-2をクリアし、趙雲の登用挑戦に勝とう。騎兵には槍兵が有利。</p></article>
       <article><h3>編成と装備を工夫する</h3><p>装備を強化・合成し、戦役、試練、無限モードで異なる編成を試せます。</p></article>
-      <article><h3>広告スキップは買い切りですか？</h3><p>ロビーの設定で一度購入すると、動画を見ずに報酬を受け取れます。日ごと・戦闘ごとの上限は同じです。同じプラットフォームとストアアカウントで購入を復元できます。</p></article>
     </div>
   </section>
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">久しぶりに遊ぶ方へ</h2>
+    <p>インストールしたストアで更新し、ロビーから次の順に進んでください。</p>
+    <strong>出征 → メニュー → 設定 → 広告を永久にスキップ</strong>
+    <p>一度購入すると、動画を見ずに対象の報酬を受け取れます。購入は任意です。1日・1戦ごとの上限は変わりません。再インストール後は同じプラットフォームとストアアカウントで購入を復元できます。</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/jp/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=ja-JP&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Dja">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/ja/#restore">購入済みの方へ　購入の復元とセーブについて <span aria-hidden="true">→</span></a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -77,7 +93,9 @@
       <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
     </nav>
     <div class="footer-links">
+      <a href="/press/ja/" hreflang="ja">プレスキット</a>
       <a href="mailto:support@tuichengsanguo.com">サポート</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">プライバシーポリシー <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>

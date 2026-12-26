@@ -18,8 +18,9 @@ $alternates
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="$og_locale">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<link rel="stylesheet" href="/assets/global-landing.css$battle_style">
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>$battle_script
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -39,19 +40,22 @@ $alternates
           <a class="store store-play" href="$play_url">Google Play <span aria-hidden="true">↗</span></a>
           <a class="store store-apple" href="$apple_url">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">$offer</p>
+        $invite_note
+        <p class="offer">$offer<br><a class="update-link" href="#update">$update_link ↓</a></p>
         <p class="availability">$availability</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-$slug.webp" width="480" height="1041" alt="$screenshot_alt">
     </div>
   </section>
 $challenge
+$guide
   <section class="wrap features">
     <h2>$features_title</h2>
     <div class="feature-list">
 $feature_items
     </div>
   </section>
+$update_block
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -59,7 +63,9 @@ $feature_items
 $language_links
     </nav>
     <div class="footer-links">
+      $directory_link<a href="$press_path" hreflang="$press_lang">$press_label</a>
       <a href="mailto:support@tuichengsanguo.com">$support</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">$privacy <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>

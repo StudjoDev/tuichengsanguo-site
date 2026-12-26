@@ -5,3 +5,27 @@ https://tuichengsanguo.com
 繁中首頁沿用遊戲 repo 的台灣首發版面。現行官網以本 repo 為準，由 GitHub Pages 發布。
 
 修改語言或下載頁內容時，先編輯 `_site_source/locales.json` 或 `_site_source/landing.html`，再執行 `python3 _site_source/render.py`。提交前可用 `python3 _site_source/render.py --check` 檢查頁面與站點地圖是否同步。其他遊戲的客服與隱私頁各自在原有目錄維護。
+
+戰帖以 `_site_source/duel.html` 和 `duel/messages.mjs` 為來源。執行 `node _site_source/render-duel.mjs` 產生八語靜態頁。首頁與 sitemap 仍用上述 Python 指令產生。提交前另跑 `node _site_source/render-duel.mjs --check`、`node _site_source/test-duel.mjs` 及 `node _site_source/test-campaign.mjs`。戰帖網址依語言分目錄，保留舊版 lang 查詢參數，分數只放在網址片段與玩家主動分享的文字中。
+
+招募攻略由 _site_source/guide.py 和 roster.json 產生。遊戲關卡或翻譯改動後，用 python3 _site_source/sync_roster.py /path/to/three-kingdoms-cats 更新，再執行 python3 -B _site_source/render.py。安裝 Playwright 和 Chrome 的環境可跑 node _site_source/test-guide.cjs，全部請求指向本機檔案。一般攻略來源為 intl18_roster_語系，主動複製連結帶 via=roster，兩店對應 intl18_friend_roster。連結只帶語系、固定來源和武將代號，未帶訪客資訊。標記表示下載連結的來源，不保證取得或收入。
+
+選定武將後，戰術旁的下載入口沿用頁首雙店來源。支援系統分享的瀏覽器可由玩家按鍵傳送武將提示和 ?via=rostershare#武將代號，對應 intl18_friend_rostershare。取消不讀寫剪貼簿，拒絕時顯示可手動複製的原有 via=roster 連結。兩種來源只辨識連結形式，不能推定傳送成功。
+
+好友邀請下載來源用固定的 `?via=invite`。從首頁進戰帖、切換語言、返回首頁時，沒有有效比分就保留 `intl18_friend_invite`。新分享的戰帖不帶邀請來源，有效比分依輸入或分享方式歸因。勿把遊戲好友碼寫入網址。這是下載入口統計，不能據此發放軍資或判定配對成功。用 `node _site_source/test-invite-path.cjs` 在本機 Chrome 回歸八語首頁、戰帖與兩商店連結。
+
+各語系首頁加上 #update 即可直接說明舊玩家如何更新及恢復購買。選單名稱沿用本傳翻譯。未帶已登記來源時，該區雙店按鈕使用 intl18_update。其他商店按鈕保留原有來源。來源不能證明完成更新或購買。用 node _site_source/test-update.cjs 驗證八語導覽，設定 SHOTS 目錄可保存 360px 截圖。
+
+戰帖收件人先回首頁再下載時，網址只帶固定的 via=duel_link、duel_native、duel_game、duel_code 或 duel_goal。首頁、語言切換及攻略沿用原戰帖的 intl18_duel_* 活動碼，不帶分數、好友碼或追蹤識別碼。由首頁重新開戰帖不還原好友分數。重新輸入有效比分會改採當次輸入來源。直接瀏覽空白戰帖再回首頁仍使用一般首頁活動碼。用 node _site_source/test-invite-path.cjs 回歸八語與五種入口。
+
+蜀軍 1-1 的首勝提示直接沿用遊戲結算和備戰按鈕的譯文。從武將連結進站時，需挑戰的武將會在下載按鈕前顯示解鎖步驟及武將選單路徑。開局與直接加入的武將不顯示挑戰指示。更新遊戲翻譯時一併執行 sync_roster.py、render.py 和 test-guide.cjs。
+
+八語戰帖載入 `duel/challenge.mjs`。請保留 `duel/duel.mjs` 與 `duel/code.mjs` 的舊版相容性，讓快取的雙語頁面仍能讀取分數。從含正式版 `6bd5727` 歷史的工作樹執行 `node _site_source/test-duel-deploy.cjs`，用 Playwright 和 Chrome 驗證新舊頁面的讀取、比較、分享與重開。
+
+首頁與招募攻略的新模組入口為 `assets/campaign-entry.mjs`。保留正式版 `6bd5727` 的 `assets/campaign.js` 供快取中的一般 script 使用。執行 `node _site_source/test-campaign-deploy.cjs`，用八語舊首頁搭配候選腳本，並與八語新首頁和攻略頁比較。測試限定本機 Chrome，確認兩間商店連結都保留測試來源，未登記的參數不外傳。
+
+12 月 26 日發布版的繁中主視覺直接寫在 index.html，其餘七語由 locales.json 產生。主題「擊敗敵將、收為己用」以蜀 1-2 後的趙雲招募戰為例。群雄 1-3 的呂布、董卓是首勝加入，請保留攻略裡兩種入隊方式的區別。
+
+韓國 GameBus 刊登頁指向繁中根目錄。瀏覽器有提供對應的來源網域或已知刊登網址，且首次進站沒有查詢參數時，顯示韓文入口。切換語言或前往攻略時，只保留固定的 gamebus、referral、ko 三欄，前往商店時使用 intl18_gamebus_ko，Play 另帶頁面語系。來源被瀏覽器隱藏的訪客仍可使用一般語言選單。韓文頁尾連回原刊登頁，不夾帶來源或個人資料。
+
+媒體頁用 python3 -B _site_source/press.py 產出，壓縮檔只含三份文字、實機截圖與公開品牌圖。修改後以同一指令加 --check，另跑 python3 -B _site_source/test-press.py 和 python3 -B _site_source/test-links.py。聯絡、購買還原與隱私說明入口在各語系首頁，英文政策使用 /privacy.html#privacy-en。

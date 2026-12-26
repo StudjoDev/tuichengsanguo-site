@@ -1,0 +1,75 @@
+#update {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem) max(6%, (100% - 68rem)/2);
+  background: #19120c;
+  border-block: 1px solid #574328;
+  color: #f5ead7;
+  scroll-margin-top: 1rem;
+}
+#gamebus-ko:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 1rem;
+  border: 1px solid #e2c07e;
+  border-radius: .45rem;
+  color: #ffe5ac;
+  font-size: 1rem;
+  background: #16120e;
+}
+#update h2 { font: 700 clamp(1.4rem, 3vw, 2rem)/1.3 Georgia, "Noto Serif CJK JP", serif; margin: 0 0 1rem; }
+#update p { font-size: 1rem; line-height: 1.6; color: #d5c6b0; margin: 0; max-width: 65ch; }
+#update strong { display: block; padding: .5rem 0 .5rem 1rem; margin: .75rem 0; border-left: .25rem solid #ce5739; color: #f7d089; line-height: 1.5; }
+#update a { display: flex; align-items: center; justify-content: space-between; color: #f7d089; min-height: 3rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid #85683b; }
+#update a:hover, #update a:focus-visible { color: white; border-color: white; }
+#update a:focus-visible { outline: 2px solid #f7d089; outline-offset: 3px; }
+@media (max-width: 46rem) {
+  #update { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+}
+.update-link { display: inline-flex; align-items: center; min-height: 44px; color: #f7d089; text-underline-offset: .25em; }
+
+/* A folded dispatch below the store links, only for incoming invitations. */
+#friend-note {
+  box-sizing: border-box;
+  position: relative;
+  max-width: min(100%, 48ch);
+  margin: .65rem 0 0;
+  padding: .65rem .9rem .7rem 2.8rem;
+  border-inline-start: 3px solid #ce5739;
+  background: #271a10;
+  color: #efe6d6;
+  text-align: start;
+  font: .9375rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#friend-note strong { display: block; font-size: 1rem; color: #f7d089; }
+#friend-note::before {
+  content: "";
+  position: absolute;
+  top: .95rem;
+  left: .8rem;
+  width: 1.15rem;
+  height: .8rem;
+  border: 1.5px solid #e2c07e;
+  background: linear-gradient(35deg, transparent 46%, #e2c07e 47% 56%, transparent 57%) left top / 51% 62% no-repeat,
+              linear-gradient(-35deg, transparent 46%, #e2c07e 47% 56%, transparent 57%) right top / 51% 62% no-repeat;
+}
+@media (max-width: 700px) {
+  #top.hero:has(#friend-note:not([hidden])) > .wrap {
+    gap: 12px !important;
+    padding-block-start: 18px;
+    background: linear-gradient(transparent, rgb(12 10 8 / 78%) 44%, #0c0a08);
+  }
+  #top.hero:has(#friend-note:not([hidden])) h1 { order: -2; }
+  #top.hero:has(#friend-note:not([hidden])) .tag { display: none; }
+  #top #friend-note { order: -1; margin: 0; }
+  .hero-copy #friend-note { order: -1; margin: 0 0 1rem; }
+}
+
+.help-link { background: #19120c; border-bottom: 1px solid #574328; padding: .5rem max(6%, (100% - 68rem)/2); }
+.help-link a { display: inline-flex; min-height: 48px; align-items: center; gap: 1rem; color: #f7d089; font-weight: 600; text-underline-offset: .25em; }
+.help-link a:hover, .help-link a:focus-visible { color: white; }
+.help-link a:focus-visible { outline: 2px solid #f7d089; outline-offset: 3px; }

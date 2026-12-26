@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$name · $kit</title>
+  <meta name="description" content="$intro">
+  <link rel="canonical" href="$canonical">
+  $alternates
+  <link rel="icon" href="$assets/icon-256.png">
+  <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
+  <meta property="og:title" content="$name · $kit">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="$lead">
+  <meta property="og:url" content="$canonical">
+  <link rel="stylesheet" href="${root}press.css">
+  <script src="${root}press.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V3h12"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="times" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="identity" href="$siteurl"><img src="$assets/icon-256.png" width="34" height="34" alt="">$kit</a>
+      <nav aria-label="$select">$switches</nav>
+      <a class="site" href="$siteurl">$site $arrowIcon</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <img class="artwork" src="$assets/keyart.webp" width="1672" height="941" alt="$alt" fetchpriority="high">
+      <div class="wrap">
+        <div class="hero-content">
+          <p class="genre">$pitch</p>
+          <h1 id="title">$display</h1>
+          <p class="question">$lead</p>
+          <div class="actions">
+            <a class="pack" href="${root}tuicheng-sanguo.zip" download>$downIcon $download<span>$size</span></a>
+            <a class="video" href="$trailer">$playIcon $reel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap overview" aria-labelledby="about">
+      <div class="story">
+        <div class="heading">
+          <h2 id="about">$about</h2>
+          <button type="button" id="copy" hidden>$copyIcon $copy</button>
+        </div>
+        <div role="status" id="feedback" data-done="$done" data-fail="$fail"></div>
+        <p id="description">$intro</p>
+        <div class="challenge">
+          <h3>$try</h3>
+          <p>$trytext</p>
+          <a href="$short">$trylink $arrowIcon</a>
+        </div>
+      </div>
+      <div class="facts">
+        <h2>$info</h2>
+        <dl>
+          <dt>$platform</dt><dd>iOS · Android</dd>
+          <dt>$teams</dt><dd>$routes</dd>
+          <dt>$langLabel</dt><dd>$langs</dd>
+          <dt>$model</dt><dd>$price</dd>
+        </dl>
+        <div class="stores" role="group" aria-label="$stores">
+          <a href="$app">App Store $arrowIcon</a>
+          <a href="$playstore">Google Play $arrowIcon</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap coverage" aria-labelledby="coverage">
+      <h2 id="coverage">$coverage</h2>
+      <a href="https://taptested.currenture.com/reviews/tuicheng-sanguo/" hreflang="en" rel="noreferrer">
+        <span><strong lang="en">TapTested</strong>$tapTitle</span>$arrowIcon
+      </a>
+      <a href="https://reviews.handdaily.com/games/tuicheng-sanguo/" hreflang="en" rel="noreferrer">
+        <span><strong lang="en">Hand Daily Reviews</strong>$handTitle</span>$arrowIcon
+      </a>
+    </section>
+    <section class="gallery" aria-labelledby="screens">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <h2 id="screens">$gallery</h2>
+            <p>$galleryNote</p>
+          </div>
+          <label for="language" id="switcher" hidden>$screen<select id="language">$choices</select></label>
+        </div>
+        <div class="shots">$screenshots</div>
+        <p class="caption">$version</p>
+      </div>
+    </section>
+    <section class="wrap resources" aria-labelledby="art">
+      <h2 id="art">$art</h2>
+      <div class="brands">$branding</div>
+      <div class="zip-row">
+        <a href="${root}tuicheng-sanguo.zip" download>$downIcon $download · $size</a>
+        <p>$inside</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><h2>$credits</h2><p>$disclosure</p></div>
+      <div><p>$contact</p><a href="mailto:$mail" aria-label="$contactLabel · $mail">$mail $arrowIcon</a></div>
+    </div>
+  </footer>
+  <dialog id="preview" aria-labelledby="caption">
+    <div class="preview-top"><strong id="caption"></strong><button type="button" aria-label="$close">$closeIcon</button></div>
+    <img id="full" alt="">
+    <a download>$downIcon $save</a>
+  </dialog>
+</body>
+</html>

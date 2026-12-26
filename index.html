@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推城三國｜直式單機三國策略遊戲</title>
-<meta name="description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。看準兵種相剋、出兵攻城，挑戰四大陣營 36 關，招募 32 位武將。免費下載，依商店地區及版本可選購永久免廣告。">
+<meta name="description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。擊敗敵將、收為己用。通過蜀軍 1-2，再打贏招募挑戰，讓趙雲加入你的隊伍。四大陣營、36 關、32 位武將。免費下載，依商店地區及版本可選購永久免廣告。">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/">
 <!-- locale-alternates:start -->
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="推城三國">
 <meta property="og:title" content="推城三國｜直式單機三國策略遊戲">
-<meta property="og:description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。看準兵種相剋、出兵攻城，挑戰四大陣營 36 關，招募 32 位武將。免費下載，依商店地區及版本可選購永久免廣告。">
+<meta property="og:description" content="《推城三國》是 iOS 與 Android 上的直式單機三國策略遊戲。擊敗敵將、收為己用。通過蜀軍 1-2，再打贏招募挑戰，讓趙雲加入你的隊伍。四大陣營、36 關、32 位武將。免費下載，依商店地區及版本可選購永久免廣告。">
 <meta property="og:url" content="https://tuichengsanguo.com/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="zh_TW">
@@ -85,7 +85,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 .h2{font-size:30px!important}
 }
 </style>
-<script src="/assets/campaign.js" defer></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #efe6d6; background: #0c0a08; font-size: 16px; line-height: 1.8;">
@@ -120,18 +121,25 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 
 <section id="top" class="hero" style="display: flex; align-items: flex-end;">
 <div class="wrap" style="padding-bottom: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;">
+<a id="gamebus-ko" href="/ko/" lang="ko" hidden>한국어로 보기 · 조운 등용 방법 →</a>
 <h1 style="margin: 0; line-height: 0;"><img class="hero-logo" src="assets/logo.webp" alt="推城三國" style="height: auto;"></h1>
-<p class="tag" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 32px; line-height: 1.4; letter-spacing: .08em; color: #f6e7c4;"><span>調兵遣將</span><span class="dot">・</span><span>一舉破城</span></p>
-<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.75; color: #e6dccb;">選蜀軍，首勝後按「下一關」。打通 1-2，再贏得趙雲的招募挑戰。騎兵來時先派槍兵。</p>
-<p style="margin: 0; font-size: 14px; color: #d0c4ad;">直式單機策略｜iOS・Android｜免費下載・含選購項目</p>
+<p class="tag" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 32px; line-height: 1.4; letter-spacing: .08em; color: #f6e7c4;"><span>擊敗敵將</span><span class="dot">・</span><span>收為己用</span></p>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.75; color: #e6dccb;">選蜀軍，首勝後按「下一關」。打通 1-2，再打贏趙雲的招募挑戰，下一戰就能派他上陣。</p>
+<p style="margin: 0; font-size: 14px; color: #d0c4ad;">直式單機策略｜iOS・Android｜免費下載・含選購項目<br><a class="update-link" href="#update">更新與免廣告說明 ↓</a></p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; width: 100%;">
-<a href="https://apps.apple.com/tw/app/%E6%8E%A8%E5%9F%8E%E4%B8%89%E5%9C%8B/id6820594185" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="142" height="52" style="display: block; height: 52px; width: auto;"></a>
+<a href="https://apps.apple.com/tw/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="142" height="52" style="display: block; height: 52px; width: auto;"></a>
 <a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hant" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="175" height="52" style="display: block; height: 52px; width: auto;"></a>
 </div>
+<!-- invite:start -->
+<aside id="friend-note" hidden><strong>好友戰帖</strong> 從蜀軍 1-1 開始，比較自己填寫的成績。網頁只用來比成績，不發放軍資。</aside>
+<!-- invite:end -->
 </div>
 </section>
 
 <a href="/duel/" style="display:block;background:#271a10;color:#f4d48e;text-align:center;padding:16px;font-weight:700">蜀軍 1-1 好友戰帖　比比誰守住更多營寨 →</a>
+<!-- guide:start -->
+<a href="/guide/" hreflang="zh-Hant" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">32 位武將招募攻略 →</a>
+<!-- guide:end -->
 <section id="play" class="sec">
 <div class="wrap">
 <div class="head" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
@@ -237,7 +245,21 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 </div>
 </section>
 
-<details style="padding:1rem 6%;color:#f1e6d2;background:#120e0b"><summary style="cursor:pointer;padding:1rem 0;color:#e2c07e">永久免廣告怎麼用？</summary><p>在大廳設定一次買斷，直接領取影片獎勵。每日與每場上限不變，重裝後用同一平台與商店帳號恢復購買。</p></details>
+<!-- update:start -->
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">回鍋後，在哪裡找永久免廣告？</h2>
+    <p>到原本的商店更新遊戲，再從大廳開啟</p>
+    <strong>出征 → 選單 → 設定 → 永久免廣告</strong>
+    <p>可選擇一次買斷，直接領取符合條件的影片獎勵。每日與每場上限不變。重裝後用同一平台與商店帳號恢復購買。</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/tw/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Dzh-Hant">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/#restore">已付款？查恢復購買與存檔說明 <span aria-hidden="true">→</span></a></div>
+<!-- update:end -->
 <section id="launch" class="sec" style="background: #120e0b; border-top: 1px solid rgba(226,192,126,.12);">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
 <img loading="lazy" decoding="async" src="assets/icon-256.png" alt="" style="width: 88px; height: 88px; border-radius: 20px;">
@@ -262,7 +284,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 </div>
 </dl>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px;">
-<a href="https://apps.apple.com/tw/app/%E6%8E%A8%E5%9F%8E%E4%B8%89%E5%9C%8B/id6820594185" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="131" height="48" style="display: block; height: 48px; width: auto;"></a>
+<a href="https://apps.apple.com/tw/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="131" height="48" style="display: block; height: 48px; width: auto;"></a>
 <a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hant" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="162" height="48" style="display: block; height: 48px; width: auto;"></a>
 </div>
 </div>
@@ -287,6 +309,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <span style="font-size: 13px; color: #9a8d77;">© 2026 推城三國. All rights reserved.</span>
 </div>
 <nav class="foot" aria-label="頁尾" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 14px;">
+<a href="/press/" hreflang="zh-Hant" style="display:flex;align-items:center;min-height:44px">媒體資料</a>
 <a href="support.html" style="display: flex; align-items: center; min-height: 44px;">客服中心</a>
 <a href="privacy.html" style="display: flex; align-items: center; min-height: 44px;">隱私權政策</a>
 <a href="mailto:support@tuichengsanguo.com" style="display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere;">support@tuichengsanguo.com</a>

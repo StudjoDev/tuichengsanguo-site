@@ -1,14 +1,23 @@
 {
   "zh-hant": {
+    "invite_note": ["好友戰帖", "從蜀軍 1-1 開始，比較自己填寫的成績。網頁只用來比成績，不發放軍資。"],
     "path": "/",
     "lang": "zh-Hant",
     "label": "繁體中文",
     "og_locale": "zh_TW",
     "play_language": "zh-TW",
     "apple_store": "tw",
-    "name": "推城三國"
+    "name": "推城三國",
+    "update": [
+      "回鍋後，在哪裡找永久免廣告？",
+      "到原本的商店更新遊戲，再從大廳開啟",
+      "出征 → 選單 → 設定 → 永久免廣告",
+      "可選擇一次買斷，直接領取符合條件的影片獎勵。每日與每場上限不變。重裝後用同一平台與商店帳號恢復購買。"
+    ],
+    "update_link": "更新與免廣告說明"
   },
   "zh-hans": {
+    "invite_note": ["好友挑战", "从蜀军 1-1 开始，比一比自己填写的成绩。网页挑战不发放军资。"],
     "path": "/zh-hans/",
     "lang": "zh-Hans",
     "label": "简体中文",
@@ -18,10 +27,13 @@
     "screenshot": "zh_CN",
     "name": "推城三国",
     "genre": "竖屏单人三国策略游戏",
-    "heading": "看准兵种，出兵破城",
-    "description": "骑兵来袭，就派枪兵迎击。分配粮草、把握施放武将奥义的时机，攻下敌营。四大阵营共有 36 关，32 位三国武将可加入麾下。",
+    "heading": "击败敌将，收为己用",
+    "press_label": "媒体资料（繁中）",
+    "press_path": "/press/",
+    "press_lang": "zh-Hant",
+    "description": "选蜀军，打通 1-2，再挑战赵云。赢了，下一战就能派他上阵。四大阵营共 36 关，可招募 32 位武将。",
     "offer": "免费下载 · 部分地区和版本可选购永久免广告 · 可自愿观看奖励广告",
-    "availability": "各平台的供应用地区取决于商店账号所在地。App Store 链接通往新加坡商店。",
+    "availability": "能否下载或购买，取决于你的商店账号所在的国家或地区。",
     "features_title": "从出兵到招募",
     "features": [
       [
@@ -35,18 +47,22 @@
       [
         "用装备调整打法",
         "强化和合成装备，带着不同的阵容挑战战役、试炼和无尽模式。"
-      ],
-      [
-        "永久免广告怎么用？",
-        "在大厅设置一次买断，直接领取视频奖励。每日和每场上限不变，重装后用同一平台和商店账号恢复购买。"
       ]
     ],
     "screenshot_alt": "推城三国的竖屏战斗画面，玩家可以选择士兵和武将出战。",
     "languages": "选择语言",
     "support": "客服",
-    "privacy": "隐私政策"
+    "privacy": "隐私政策",
+    "update": [
+      "回归后，在哪里找永久免广告？",
+      "在原来的商店更新游戏，再从大厅打开",
+      "出征 → 菜单 → 设置 → 永久免广告",
+      "可选择一次买断，直接领取符合条件的视频奖励。每日和每场上限不变。重装后请使用同一平台与商店账号恢复购买。"
+    ],
+    "update_link": "更新与免广告说明"
   },
   "en": {
+    "invite_note": ["Friend challenge", "Start with Shu 1-1 and compare the scores you enter. The web challenge gives no in-game rewards."],
     "path": "/en/",
     "lang": "en",
     "label": "English",
@@ -56,10 +72,13 @@
     "screenshot": "en",
     "name": "Tuicheng Sanguo",
     "genre": "A portrait, single-player Three Kingdoms strategy game",
-    "heading": "Counter the enemy. Take the camp.",
-    "description": "Send spearmen to stop a cavalry charge. Manage supplies, time your generals’ Ultimates, and break the enemy line across 36 stages and four factions.",
+    "heading": "Beat Zhao Yun. Recruit him.",
+    "press_label": "Press kit",
+    "press_path": "/press/en/",
+    "press_lang": "en",
+    "description": "Clear Shu 1-2, then beat Zhao Yun in his recruitment battle. You can field him in the very next fight. Recruit 32 generals across four campaigns and 36 stages.",
     "offer": "Free to download · Optional one-time ad removal where available · Optional rewarded ads",
-    "availability": "Availability depends on your store country. The App Store link opens the US listing.",
+    "availability": "Downloads and purchases depend on your store account’s country or region.",
     "features_title": "Build your line, then break theirs",
     "features": [
       [
@@ -68,23 +87,27 @@
       ],
       [
         "How do I recruit Zhao Yun?",
-        "Start with Shu. After your first win, tap Next Stage. Clear 1-2 and beat Zhao Yun in his recruitment challenge. Send spears against cavalry."
+        "Start with Shu. After your first win, tap “Next 1-2”. Lead with Shields, then send Archers. Clear the stage and beat Zhao Yun in his recruitment challenge."
       ],
       [
         "Find a loadout for each fight",
         "Enhance and fuse gear, then try a different lineup in campaigns, trials or Endless mode."
-      ],
-      [
-        "How does the ad skip work?",
-        "Buy once in lobby settings to claim video rewards without watching ads. Daily and battle limits still apply. Reinstalling? Restore with the same store account on the same platform."
       ]
     ],
     "screenshot_alt": "A portrait battle in Tuicheng Sanguo with troop and general deployment controls.",
     "languages": "Choose language",
     "support": "Support",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "update": [
+      "Back after a break?",
+      "Update the game in the store you used to install it. From the lobby, open",
+      "Campaign → Menu → Settings → Skip rewarded ads forever",
+      "An optional one-time purchase lets you claim eligible rewards without watching videos. Daily and per-battle limits still apply. After reinstalling, restore your purchase on the same platform with the same store account."
+    ],
+    "update_link": "Updates and ad removal"
   },
   "ja": {
+    "invite_note": ["友達と対戦成績を比較", "蜀1-1の結果を入力して比べよう。Webのチャレンジにゲーム内報酬はありません。"],
     "path": "/ja/",
     "lang": "ja",
     "label": "日本語",
@@ -94,10 +117,13 @@
     "screenshot": "ja",
     "name": "推城三国",
     "genre": "縦画面で遊ぶ一人用の三国戦略ゲーム",
-    "heading": "兵種の相性を読み、敵の砦を落とせ",
-    "description": "騎兵が攻めてきたら槍兵で迎え撃つ。兵糧をやりくりし、出兵と武将の奥義で戦線を突破。四つの陣営で全36ステージに挑めます。",
+    "heading": "敵将を倒して仲間に",
+    "press_label": "プレスキット",
+    "press_path": "/press/ja/",
+    "press_lang": "ja",
+    "description": "蜀の1-2をクリアしたら、趙雲の登用に挑戦。勝てば次の戦から味方として出陣できます。4勢力、全36ステージで32人の武将を集めよう。",
     "offer": "ダウンロード無料 · 一部地域・バージョンで広告スキップを買い切り可能 · リワード広告は任意",
-    "availability": "配信状況はストアの国や地域によって異なります。App Store は日本のページを開きます。",
+    "availability": "ダウンロードや購入の可否は、ストアアカウントの国や地域によって異なります。",
     "features_title": "出兵・武将登用・装備強化",
     "features": [
       [
@@ -111,18 +137,22 @@
       [
         "編成と装備を工夫する",
         "装備を強化・合成し、戦役、試練、無限モードで異なる編成を試せます。"
-      ],
-      [
-        "広告スキップは買い切りですか？",
-        "ロビーの設定で一度購入すると、動画を見ずに報酬を受け取れます。日ごと・戦闘ごとの上限は同じです。同じプラットフォームとストアアカウントで購入を復元できます。"
       ]
     ],
     "screenshot_alt": "縦画面の戦闘で兵士と武将の出兵ボタンが表示されている推城三国。",
     "languages": "言語を選ぶ",
     "support": "サポート",
-    "privacy": "プライバシーポリシー"
+    "privacy": "プライバシーポリシー",
+    "update": [
+      "久しぶりに遊ぶ方へ",
+      "インストールしたストアで更新し、ロビーから次の順に進んでください。",
+      "出征 → メニュー → 設定 → 広告を永久にスキップ",
+      "一度購入すると、動画を見ずに対象の報酬を受け取れます。購入は任意です。1日・1戦ごとの上限は変わりません。再インストール後は同じプラットフォームとストアアカウントで購入を復元できます。"
+    ],
+    "update_link": "更新と広告スキップについて"
   },
   "ko": {
+    "invite_note": ["친구와 기록 비교", "촉 1-1 결과를 직접 입력해 비교해 보세요. 웹 도전에서는 게임 보상을 지급하지 않습니다."],
     "path": "/ko/",
     "lang": "ko",
     "label": "한국어",
@@ -132,35 +162,42 @@
     "screenshot": "ko",
     "name": "Tuicheng Sanguo",
     "genre": "세로 화면으로 즐기는 싱글 플레이 삼국지 전략 게임",
-    "heading": "병종의 상성을 살려 적진을 무너뜨리세요",
-    "description": "기병이 달려들면 창병을 보내세요. 군량을 배분하고 출병과 무장의 필살기 타이밍을 맞춰 4개 진영의 36개 스테이지를 돌파하세요.",
+    "heading": "적장을 꺾고 아군으로",
+    "press_label": "프레스 키트 (영어)",
+    "press_path": "/press/en/",
+    "press_lang": "en",
+    "description": "촉 1-2를 클리어하고 조운 등용 도전에서 승리하세요. 다음 전투부터 조운을 출전시킬 수 있어요. 4개 진영의 36개 스테이지에서 무장 32명을 모아 보세요.",
     "offer": "무료 다운로드 · 일부 지역 및 버전에서 광고 제거 구매 가능 · 보상형 광고 시청은 선택",
-    "availability": "스토어 계정의 국가에 따라 제공 여부가 달라집니다. App Store 링크는 한국 스토어로 연결됩니다.",
-    "features_title": "출병, 무장 영입, 장비 강화",
+    "availability": "스토어 계정의 국가 또는 지역에 따라 다운로드 및 구매 가능 여부가 달라집니다.",
+    "features_title": "출병, 무장 등용, 장비 강화",
     "features": [
       [
         "적에 맞춰 병종 선택",
         "창병, 방패병, 궁병, 기병을 적의 움직임에 맞춰 배치하세요."
       ],
       [
-        "조운을 영입하려면?",
-        "촉으로 첫 승리를 거두고 다음 단계로 이동하세요. 1-2를 깨고 조운 영입 도전에서 승리하세요. 기병에게는 창병이 강합니다."
+        "조운을 등용하려면?",
+        "촉으로 첫 승리를 거두고 다음 단계로 이동하세요. 1-2를 깨고 조운 등용 도전에서 승리하세요. 기병에게는 창병이 강합니다."
       ],
       [
         "장비로 전술 바꾸기",
         "장비를 강화하고 합성해 전역, 시련, 무한 모드에 맞는 편성을 시험하세요."
-      ],
-      [
-        "광고 건너뛰기는 어떻게 쓰나요?",
-        "로비 설정에서 한 번 구매하면 광고 없이 보상을 받습니다. 일일 및 전투별 한도는 그대로입니다. 같은 플랫폼과 스토어 계정으로 구매를 복원하세요."
       ]
     ],
     "screenshot_alt": "병사와 무장의 출병 버튼이 보이는 Tuicheng Sanguo 세로 전투 화면.",
     "languages": "언어 선택",
     "support": "고객 지원",
-    "privacy": "개인정보 처리방침"
+    "privacy": "개인정보 처리방침",
+    "update": [
+      "오랜만에 돌아오셨나요?",
+      "설치한 스토어에서 게임을 업데이트한 뒤 로비에서 아래 순서로 이동하세요.",
+      "출정 → 메뉴 → 설정 → 영구 광고 제거",
+      "원한다면 한 번 구매해 동영상을 보지 않고 대상 보상을 받을 수 있어요. 일일 및 전투별 한도는 그대로예요. 재설치 후에는 같은 플랫폼과 스토어 계정으로 구매를 복원하세요."
+    ],
+    "update_link": "업데이트 및 광고 제거 안내"
   },
   "th": {
+    "invite_note": ["ท้าเพื่อน", "เริ่มที่จ๊ก 1-1 แล้วกรอกผลเพื่อเทียบคะแนน การท้าบนเว็บไม่มีรางวัลในเกม"],
     "path": "/th/",
     "lang": "th",
     "label": "ไทย",
@@ -170,10 +207,13 @@
     "screenshot": "th",
     "name": "Tuicheng Sanguo",
     "genre": "เกมกลยุทธ์สามก๊กแนวตั้งสำหรับผู้เล่นคนเดียว",
-    "heading": "ส่งทหารแก้ทาง บุกตีค่ายศัตรู",
-    "description": "ส่งพลหอกรับมือทหารม้าที่บุกเข้ามา จัดสรรเสบียงแล้วจับจังหวะส่งทหารและใช้ท่าไม้ตายของขุนพล ลุย 36 ด่านจาก 4 ก๊ก",
+    "heading": "ชนะจูล่ง แล้วชวนมาเข้าทัพ",
+    "press_label": "ชุดข้อมูลสำหรับสื่อ (อังกฤษ)",
+    "press_path": "/press/en/",
+    "press_lang": "en",
+    "description": "ผ่านด่าน 1-2 ของจ๊กก๊ก แล้วเอาชนะจูล่งในศึกท้าประลองเพื่อรับเขาเข้าทัพ ส่งเขาลงสนามได้ตั้งแต่ศึกถัดไป รวบรวมขุนพล 32 คนจาก 4 ก๊กใน 36 ด่าน",
     "offer": "ดาวน์โหลดฟรี · ซื้อเพื่อปิดโฆษณาถาวรได้ในบางภูมิภาคและบางเวอร์ชัน · เลือกดูโฆษณารับรางวัลได้",
-    "availability": "การเปิดให้ดาวน์โหลดขึ้นอยู่กับประเทศของบัญชีร้านค้า ลิงก์ App Store จะเปิดหน้าร้านประเทศไทย",
+    "availability": "การดาวน์โหลดและการซื้อขึ้นอยู่กับประเทศหรือภูมิภาคของบัญชีร้านค้าของคุณ",
     "features_title": "จัดทัพ รับขุนพล และเสริมอุปกรณ์",
     "features": [
       [
@@ -187,18 +227,22 @@
       [
         "ปรับอุปกรณ์ให้เข้ากับแผน",
         "เสริมและรวมอุปกรณ์ แล้วลองจัดทัพใหม่ในโหมดเนื้อเรื่อง ด่านท้าทาย และโหมดไม่สิ้นสุด"
-      ],
-      [
-        "ข้ามโฆษณาได้อย่างไร",
-        "ซื้อครั้งเดียวในการตั้งค่าที่ล็อบบี้เพื่อรับรางวัลโดยไม่ต้องดูโฆษณา จำกัดจำนวนต่อวันและต่อการต่อสู้เท่าเดิม กู้คืนได้ด้วยบัญชีร้านค้าและแพลตฟอร์มเดิม"
       ]
     ],
     "screenshot_alt": "หน้าจอการต่อสู้แนวตั้งของ Tuicheng Sanguo พร้อมปุ่มส่งทหารและขุนพล",
     "languages": "เลือกภาษา",
     "support": "ฝ่ายช่วยเหลือ",
-    "privacy": "นโยบายความเป็นส่วนตัว"
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "update": [
+      "กลับมาเล่นอีกครั้งใช่ไหม",
+      "อัปเดตเกมจากร้านค้าเดิม แล้วไปที่ล็อบบี้และเลือก",
+      "ออกศึก → เมนู → ตั้งค่า → ข้ามโฆษณาถาวร",
+      "เลือกซื้อครั้งเดียวเพื่อรับรางวัลที่เข้าเงื่อนไขโดยไม่ต้องดูวิดีโอ จำนวนครั้งต่อวันและต่อการต่อสู้เท่าเดิม หากติดตั้งใหม่ ให้กู้คืนการซื้อด้วยบัญชีร้านค้าและแพลตฟอร์มเดิม"
+    ],
+    "update_link": "อัปเดตเกมและข้ามโฆษณา"
   },
   "es": {
+    "invite_note": ["Reto entre amigos", "Empieza por Shu 1-1 y compara las puntuaciones que introduces. El reto web no otorga premios en el juego."],
     "path": "/es/",
     "lang": "es",
     "label": "Español",
@@ -208,10 +252,13 @@
     "screenshot": "es",
     "name": "Tuicheng Sanguo",
     "genre": "Estrategia de los Tres Reinos en vertical para un solo jugador",
-    "heading": "Frena la carga y toma el campamento",
-    "description": "Envía lanceros contra la caballería, administra tus provisiones y elige el momento de lanzar las Definitivas de tus generales. Avanza por 36 fases de cuatro facciones.",
+    "heading": "Derrota a Zhao Yun y reclútalo",
+    "press_label": "Kit de prensa (inglés)",
+    "press_path": "/press/en/",
+    "press_lang": "en",
+    "description": "Supera la fase 1-2 de Shu y vence a Zhao Yun en su desafío de reclutamiento. Podrás llevarlo a la siguiente batalla. Recluta a 32 generales en 36 fases de cuatro facciones.",
     "offer": "Descarga gratuita · Compra única opcional para omitir anuncios según disponibilidad · Anuncios con recompensa opcionales",
-    "availability": "La disponibilidad depende del país de tu cuenta. El enlace de App Store abre la ficha de México.",
+    "availability": "Las descargas y las compras dependen del país o la región de tu cuenta de la tienda.",
     "features_title": "Despliega tropas, recluta generales y mejora tu equipo",
     "features": [
       [
@@ -225,18 +272,22 @@
       [
         "Prepara un equipo para cada batalla",
         "Mejora y combina piezas para probar otras formaciones en campañas, pruebas y el modo sin fin."
-      ],
-      [
-        "¿Cómo se omiten los anuncios?",
-        "Con una compra en los ajustes del menú principal puedes recibir recompensas sin ver vídeos. Se mantienen los límites diarios y por batalla. Restaura la compra en la misma plataforma y cuenta de la tienda."
       ]
     ],
     "screenshot_alt": "Combate en vertical de Tuicheng Sanguo con los controles para desplegar tropas y generales.",
     "languages": "Elegir idioma",
     "support": "Soporte",
-    "privacy": "Política de privacidad"
+    "privacy": "Política de privacidad",
+    "update": [
+      "¿Vuelves a jugar?",
+      "Actualiza el juego en la tienda donde lo instalaste. En la pantalla principal, abre",
+      "Campaña → Menú → Ajustes → Omitir anuncios para siempre",
+      "Con una compra única opcional puedes recibir las recompensas disponibles sin ver vídeos. Se mantienen los límites diarios y por batalla. Si reinstalas el juego, restaura la compra en la misma plataforma con la misma cuenta de la tienda."
+    ],
+    "update_link": "Actualizar y omitir anuncios"
   },
   "pt-br": {
+    "invite_note": ["Desafio entre amigos", "Comece em Shu 1-1 e compare as pontuações que vocês informarem. O desafio na web não dá recompensas no jogo."],
     "path": "/pt-br/",
     "lang": "pt-BR",
     "label": "Português (Brasil)",
@@ -246,10 +297,13 @@
     "screenshot": "pt_BR",
     "name": "Tuicheng Sanguo",
     "genre": "Jogo de estratégia dos Três Reinos na vertical, para um jogador",
-    "heading": "Barre a investida e tome o acampamento",
-    "description": "Mande lanceiros para deter a cavalaria, administre seus suprimentos e escolha a hora de usar as Supremas dos generais. São 36 fases em quatro facções.",
+    "heading": "Vença Zhao Yun e recrute-o",
+    "press_label": "Kit de imprensa (inglês)",
+    "press_path": "/press/en/",
+    "press_lang": "en",
+    "description": "Passe da fase 1-2 de Shu e vença Zhao Yun no desafio de recrutamento. Ele já pode lutar ao seu lado na próxima batalha. Recrute 32 generais em 36 fases de quatro facções.",
     "offer": "Download gratuito · Compra única opcional para pular anúncios onde disponível · Anúncios com recompensa opcionais",
-    "availability": "A disponibilidade depende do país da sua conta. O link da App Store abre a página do Brasil.",
+    "availability": "A disponibilidade para baixar e comprar varia conforme o país ou a região da sua conta na loja.",
     "features_title": "Envie tropas, recrute generais e melhore equipamentos",
     "features": [
       [
@@ -263,15 +317,18 @@
       [
         "Ajuste seu equipamento para cada luta",
         "Melhore e combine peças e experimente outras formações nas campanhas, nos desafios e no modo infinito."
-      ],
-      [
-        "Como pular anúncios?",
-        "Compre uma vez nas configurações do menu principal para receber recompensas sem ver vídeos. Os limites diários e por batalha continuam. Restaure na mesma plataforma com a mesma conta da loja."
       ]
     ],
     "screenshot_alt": "Batalha na vertical em Tuicheng Sanguo com os botões de envio de tropas e generais.",
     "languages": "Escolher idioma",
     "support": "Suporte",
-    "privacy": "Política de privacidade"
+    "privacy": "Política de privacidade",
+    "update": [
+      "Voltando a jogar?",
+      "Atualize o jogo na loja em que o instalou. Na tela inicial, abra",
+      "Campanha → Menu → Configurações → Pular anúncios para sempre",
+      "Com uma compra única opcional, você recebe as recompensas disponíveis sem ver vídeos. Os limites diários e por batalha continuam. Se reinstalar o jogo, restaure a compra na mesma plataforma com a mesma conta da loja."
+    ],
+    "update_link": "Atualização e remoção de anúncios"
   }
 }

@@ -48,6 +48,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 @media (min-width:901px){.mnav{display:none!important}}
 @media (max-width:900px){.dnav{display:none!important}.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"faq" "contact" "privacy";row-gap:48px}}
 @media (max-width:767px){.wrap{padding-left:20px;padding-right:20px}.h1{font-size:34px}.card{padding:20px!important}.policy table{font-size:14px}}
+.policy-language{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;text-underline-offset:4px}
+#privacy-en{display:none;max-width:780px;overflow-wrap:anywhere}
+#privacy-en:target{display:block}
+#privacy-en:target+#privacy{display:none}
+#privacy-en p{text-wrap:pretty}
+#privacy-en h2{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 12px;color:#f6e7c4}
+#privacy-en table{table-layout:fixed}
+#privacy-en th:first-child{width:40%}
+@media(max-width:460px){#privacy-en th,#privacy-en td{padding:8px}}
 </style>
 </head>
 <body>
@@ -86,7 +95,57 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 </section>
 
 <main class="wrap" style="padding-top: 48px; padding-bottom: 96px;">
-<section id="privacy" class="policy" style="max-width: 780px;">
+<section id="privacy-en" lang="en" class="policy" aria-labelledby="notice-title" tabindex="-1">
+<a class="policy-language" href="#privacy" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<h2 id="notice-title">Tuicheng Sanguo Privacy Policy</h2>
+<p>Updated December 25, 2026 · For Android and iOS</p>
+<p>Tuicheng Sanguo is a single-player mobile game. You can play without creating an account or signing in. We do not ask you for personal details such as your name, phone number or email address.</p>
+<h3>1. Your progress</h3>
+<p>The game stores your save file and settings on this device. It does not offer cloud saves. Deleting the game or clearing its data may erase your progress. Restoring purchases recovers the option to skip ads on the platform where you bought it. It cannot recover your campaign progress, generals or equipment. Section 4 explains which gameplay details may appear in analytics.</p>
+<p>In versions that offer friend challenges, you can copy a link for Shu 1-1. It contains your remaining camp health as a percentage, a check code, the source and a language setting. It contains no save file or account information. You decide whether to share the link. Anyone with the link can see your score. When someone opens it, the website host receives standard connection information.</p>
+<h3>2. Checking for updates</h3>
+<p>At startup the game reads a public version list over HTTPS to tell you about updates. This check does not send your progress. The host, GitHub, may log standard connection details such as your IP address under its own policies.</p>
+<p>The Android version also uses Google Play in-app updates. Google Play processes device metadata, the app version and a list of installed modules to provide updates. See <a href="https://developer.android.com/guide/playcore/in-app-updates#data-safety">Google’s data safety information</a>.</p>
+<h3>3. Ads</h3>
+<p>Google AdMob provides rewarded ads. You can play the full game without watching ads. The game may request and load an ad from Google before you tap the watch button. It plays only when you choose to watch.</p>
+<p><strong>Correction for Android players.</strong> The ad settings in Android version 1.0.9 and some earlier versions did not work as intended. Our earlier statement that the game only requested non-personalized ads was inaccurate. Depending on your device settings, location and choices, Google may use your Android advertising ID or other available identifiers to show ads based on your interests.</p>
+<p>In version 1.0.10 on both Android and iOS, the game checks that publisher personalization is off in Google’s ads SDK and the maximum ad content rating is G. If either check fails, the game does not load ads. You need to install the corresponding update for the change to take effect. Version 1.0.9 on iOS already disables ad personalization. The game does not ask for tracking permission on iOS.</p>
+<p>“Analytics and crash reports” (“Share anonymous data” in version 1.0.9) is separate from ad settings. Turning it off does not stop ad requests. If “Ad privacy settings” appears in Settings, you can review and change the ad privacy options available to you there.</p>
+<p>Google’s AdMob SDK may collect and share the following data with Google to serve ads, measure performance and prevent fraud.</p>
+<table>
+<thead><tr><th scope="col">Data</th><th scope="col">How it is used</th></tr></thead>
+<tbody>
+<tr><td>IP address, used to estimate your approximate location</td><td>Ad delivery, performance analysis and fraud prevention</td></tr>
+<tr><td>Device and app identifiers such as the Android advertising ID or iOS IDFV</td><td>Ad delivery, including possible personalized ads in the affected Android versions, frequency limits, performance analysis and fraud prevention</td></tr>
+<tr><td>App interactions such as launches and taps, and ad views and clicks</td><td>Ad delivery, performance analysis and fraud prevention</td></tr>
+<tr><td>Crash, performance and other diagnostic data</td><td>Keeping ads working, analysis and fraud prevention</td></tr>
+</tbody>
+</table>
+<p>Google handles this data under its own policies. See <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses information from partner sites and apps</a> and <a href="https://policies.google.com/privacy?hl=en">Google’s Privacy Policy</a>. On Android, go to Settings → Privacy → Ads to reset or delete your advertising ID. On iOS, manage tracking in Settings → Privacy &amp; Security → Tracking.</p>
+<h3>4. Gameplay, performance and crash reports</h3>
+<p>To understand how stages, tutorials and the game work, the game sends events to Google’s Firebase Analytics. These include game launches, tutorial steps, battle starts and results, stages, modes, selected generals and their levels, battle duration, upgrades, changes in resources and balances, interactions with rewarded ads, and store activity such as product IDs, price requests and the status of purchases and restores. Firebase uses an app instance ID to associate events from the same installation. It also collects the device model, operating system version, app version, approximate location derived from your IP address and usage time.</p>
+<p>To improve performance and battery use, the game periodically summarizes time spent playing in the foreground, frame intervals, reduced-effects settings and, when available, memory information, battery level and charging status. Battery readings come from the start and end of each foreground play period. To diagnose problems, the game also records loading times, categories of loading and saving errors, ad SDK status and error codes, reward outcomes and types of actions in the issue reporting feature. Analytics events do not contain your save file or the text of an issue report.</p>
+<p>If the game closes unexpectedly, Google’s Firebase Crashlytics may record and send a report with the stack trace, device model, operating system and app versions, memory and storage status at the time, and an identifier that Crashlytics generates for this installation. When analytics is on, diagnostics may include events and details from before the crash, including the stage, lineup and resource changes. The game does not attach your full save file.</p>
+<p>Crash reports and gameplay analytics share a single switch. If you turn it off, Crashlytics stops automatically uploading reports the next time you start the game. Reports may still be stored on your device. If you turn the switch back on, reports saved earlier may also be uploaded.</p>
+<p>The game has no player accounts and we do not assign analytics user IDs. We use gameplay and diagnostic events for analysis. To opt out, go to <strong>Campaign → Menu → Settings → Advanced &amp; data</strong> and turn off <strong>Analytics and crash reports</strong>. In version 1.0.9, turn off “Share anonymous data”. The game then stops recording new gameplay and performance analytics events. Version 1.0.10 also clears analytics events still waiting in the game’s own queue. Events already passed to Firebase may finish uploading. Ads and store transactions follow separate processes. Google processes this data as described in its <a href="https://firebase.google.com/support/privacy?hl=en">Firebase privacy and security information</a>.</p>
+<h3>5. Reporting an issue</h3>
+<p>“Report an issue” generates text on your phone with the device model, operating system version, game version and operation times. The game does not send it automatically. We receive it only if you copy and send it to us. We use it only to fix problems.</p>
+<h3>6. Accounts, purchases and other data</h3>
+<ul>
+<li>No game account is required. There are no cloud saves.</li>
+<li>If you buy “Skip rewarded ads forever”, Apple or Google handles payment. The game checks products, transactions and refund status with the store to provide or restore your purchase. Your save file does not store transaction receipts.</li>
+<li>To understand how players use purchases and rewards, Firebase Analytics may record purchase events, products, amounts, currencies and how rewards were claimed. It may associate these with the app instance ID.</li>
+<li>Sections 3 and 4 cover ads, analytics and related services. We do not sell your data.</li>
+<li>The game does not access your contacts, photos, microphone, camera or precise location.</li>
+</ul>
+<h3>7. Children</h3>
+<p>The game is intended for players aged 13 and over. We do not knowingly collect personal data from children. If you believe a child has provided data through this game, please contact us so we can delete it.</p>
+<h3>8. Changes and contact</h3>
+<p>If the policy changes, we will update this page and the date above. For questions, email <a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a>.</p>
+<a class="policy-language" href="#privacy" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+</section>
+<section id="privacy" class="policy" tabindex="-1" style="max-width: 780px;">
+<a class="policy-language" href="#privacy-en" lang="en" hreflang="en">Read in English</a>
 <p style="font-size: 14px; color: #a8997f;">2026 年 12 月 25 日更新・適用於 Android 與 iOS 版《推城三國》</p>
 <p>《推城三國》（以下稱「本遊戲」）是一款單機手機遊戲。本遊戲不需要註冊或登入，我們不會要求你提供姓名、電話、電子郵件等個人資料。</p>
 <h3>一、遊戲進度</h3>

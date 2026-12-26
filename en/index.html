@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tuicheng Sanguo | A portrait, single-player Three Kingdoms strategy game</title>
-<meta name="description" content="Send spearmen to stop a cavalry charge. Manage supplies, time your generals’ Ultimates, and break the enemy line across 36 stages and four factions.">
+<meta name="description" content="Clear Shu 1-2, then beat Zhao Yun in his recruitment battle. You can field him in the very next fight. Recruit 32 generals across four campaigns and 36 stages.">
 <meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://tuichengsanguo.com/en/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tuichengsanguo.com/">
@@ -21,13 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tuicheng Sanguo">
 <meta property="og:title" content="Tuicheng Sanguo | A portrait, single-player Three Kingdoms strategy game">
-<meta property="og:description" content="Send spearmen to stop a cavalry charge. Manage supplies, time your generals’ Ultimates, and break the enemy line across 36 stages and four factions.">
+<meta property="og:description" content="Clear Shu 1-2, then beat Zhao Yun in his recruitment battle. You can field him in the very next fight. Recruit 32 generals across four campaigns and 36 stages.">
 <meta property="og:url" content="https://tuichengsanguo.com/en/">
 <meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/global-landing.css">
-<script src="/assets/campaign.js" defer></script>
+<link rel="stylesheet" href="/assets/global-landing.css?v=2">
+<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<script type="module" src="/assets/battle-guides.mjs?v=1"></script>
+<link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -40,29 +42,43 @@
   <section class="hero">
     <div class="wrap hero-layout">
       <div class="hero-copy">
-        <h1>Counter the enemy. Take the camp.</h1>
+        <h1>Beat Zhao Yun. Recruit him.</h1>
         <p class="genre">A portrait, single-player Three Kingdoms strategy game</p>
-        <p class="lead">Send spearmen to stop a cavalry charge. Manage supplies, time your generals’ Ultimates, and break the enemy line across 36 stages and four factions.</p>
+        <p class="lead">Clear Shu 1-2, then beat Zhao Yun in his recruitment battle. You can field him in the very next fight. Recruit 32 generals across four campaigns and 36 stages.</p>
         <div class="stores">
           <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=en-US&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Den">Google Play <span aria-hidden="true">↗</span></a>
-          <a class="store store-apple" href="https://apps.apple.com/us/app/id6820594185">App Store <span aria-hidden="true">↗</span></a>
+          <a class="store store-apple" href="https://apps.apple.com/us/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="offer">Free to download · Optional one-time ad removal where available · Optional rewarded ads</p>
-        <p class="availability">Availability depends on your store country. The App Store link opens the US listing.</p>
+        <aside id="friend-note" hidden><strong>Friend challenge</strong> Start with Shu 1-1 and compare the scores you enter. The web challenge gives no in-game rewards.</aside>
+        <p class="offer">Free to download · Optional one-time ad removal where available · Optional rewarded ads<br><a class="update-link" href="#update">Updates and ad removal ↓</a></p>
+        <p class="availability">Downloads and purchases depend on your store account’s country or region.</p>
       </div>
       <img fetchpriority="high" class="battle" src="/assets/global-battle-en.webp" width="480" height="1041" alt="A portrait battle in Tuicheng Sanguo with troop and general deployment controls.">
     </div>
   </section>
-<a href="/duel/?lang=en" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">Shu 1-1 · Challenge a friend to defend the camp →</a>
+<a href="/duel/en/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">Shu 1-1 · Challenge a friend to defend the camp →</a>
+<a href="/guide/en/" hreflang="en" style="display:block;text-align:center;padding:16px;color:#f4d48e;background:#16120e;font-weight:700">How to recruit all 32 heroes →</a>
   <section class="wrap features">
     <h2>Build your line, then break theirs</h2>
     <div class="feature-list">
       <article><h3>Match your troops to the enemy</h3><p>Deploy spearmen, shield infantry, archers or cavalry as the enemy formation changes.</p></article>
-      <article><h3>How do I recruit Zhao Yun?</h3><p>Start with Shu. After your first win, tap Next Stage. Clear 1-2 and beat Zhao Yun in his recruitment challenge. Send spears against cavalry.</p></article>
+      <article><h3>How do I recruit Zhao Yun?</h3><p>Start with Shu. After your first win, tap “Next 1-2”. Lead with Shields, then send Archers. Clear the stage and beat Zhao Yun in his recruitment challenge.</p></article>
       <article><h3>Find a loadout for each fight</h3><p>Enhance and fuse gear, then try a different lineup in campaigns, trials or Endless mode.</p></article>
-      <article><h3>How does the ad skip work?</h3><p>Buy once in lobby settings to claim video rewards without watching ads. Daily and battle limits still apply. Reinstalling? Restore with the same store account on the same platform.</p></article>
     </div>
   </section>
+<section id="update" aria-labelledby="update-title">
+  <div>
+    <h2 id="update-title">Back after a break?</h2>
+    <p>Update the game in the store you used to install it. From the lobby, open</p>
+    <strong>Campaign → Menu → Settings → Skip rewarded ads forever</strong>
+    <p>An optional one-time purchase lets you claim eligible rewards without watching videos. Daily and per-battle limits still apply. After reinstalling, restore your purchase on the same platform with the same store account.</p>
+  </div>
+  <div>
+    <a data-update="" href="https://apps.apple.com/us/app/id6820594185?pt=126354169&amp;ct=intl18_update&amp;mt=8">App Store <span aria-hidden="true">↗</span></a>
+    <a data-update="" href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=en-US&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dintl18_update%26utm_content%3Den">Google Play <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<div class="help-link"><a href="/help/en/#restore">Already paid? Get help restoring your purchase <span aria-hidden="true">→</span></a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -77,7 +93,9 @@
       <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
     </nav>
     <div class="footer-links">
+      <a href="/press/en/" hreflang="en">Press kit</a>
       <a href="mailto:support@tuichengsanguo.com">Support</a>
+      <a href="/privacy.html#privacy-en" hreflang="en"><span lang="en">Privacy (EN)</span></a>
       <a href="/privacy.html" hreflang="zh-Hant">Privacy policy <span lang="zh-Hant">（繁中）</span></a>
     </div>
   </div>
