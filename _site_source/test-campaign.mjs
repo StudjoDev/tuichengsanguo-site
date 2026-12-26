@@ -5,14 +5,14 @@ import {applyCampaign,registeredCampaign} from '../assets/attribution.mjs?v=6';
 const origin = 'https://tuichengsanguo.com';
 for (const dir of ['','en/','ja/','ko/','zh-hans/','es/','th/','pt-br/']) {
   const html = readFileSync(dir+'index.html','utf8');
-  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=2"'));
+  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=3"'));
   for (const source of ['x','unknown','']) {
     const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>/g)].map(([tag,url])=>({
       href:new URL(url.replaceAll('&amp;','&'),origin+'/'+dir).href,
       hasAttribute:key=>tag.includes(key+'=')
     }));
     const before = links.map(a=>a.href);
-    const pressDir = dir === '' || dir === 'zh-hans/' ? '' : dir === 'ja/' ? 'ja/' : 'en/';
+    const pressDir = dir;
     assert.deepEqual(before.filter(href=>new URL(href).pathname.startsWith('/press/')), [origin+'/press/'+pressDir]);
     for(const host of ['apps.apple.com','play.google.com']){
       const store=before.map(h=>new URL(h)).filter((u,i)=>u.hostname===host&&!links[i].hasAttribute('data-update'));

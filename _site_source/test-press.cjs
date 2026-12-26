@@ -66,7 +66,7 @@ async function inspect(page, lang, folder) {
   const demo=page.locator('.trial');
   assert.equal(await demo.locator('h2').textContent(),source.demoTitle);
   assert.equal(await demo.locator('.trial-note').textContent(),source.demoNote);
-  assert.equal(await demo.locator('a').getAttribute('href'),'/play/?lang='+data.lang+'&via=press');
+  assert.equal(await demo.locator('a').getAttribute('href'),'/play/'+lang+'.html?via=press');
   assert.equal(await demo.locator('img').getAttribute('alt'),source.demoAlt);
   assert.equal(await demo.locator('img').evaluate(e=>e.src),origin+'/assets/hulao-'+lang+'.jpg');
   const coverage=page.locator('.coverage a');

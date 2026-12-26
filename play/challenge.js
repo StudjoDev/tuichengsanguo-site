@@ -32,7 +32,7 @@ const GateChallenge = (() => {
   }
   function link(lang, seconds) {
     if(!locales.has(lang)||!valid(seconds))return '';
-    return 'https://tuichengsanguo.com/play/?lang='+lang+'&via=friend#beat='+seconds;
+    return 'https://tuichengsanguo.com/play/'+lang.toLowerCase()+'.html?via=friend#beat='+seconds;
   }
   function available(source,origin) {
     return source==='site'&&origin==='https://tuichengsanguo.com';

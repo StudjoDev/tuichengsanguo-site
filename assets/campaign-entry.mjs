@@ -13,7 +13,8 @@ if (korean && hit?.tag === 'intl18_gamebus_ko') {
 const trial = document.getElementById('trial-link');
 const channel = new Map([
   ['x','x'],['youtube','yt'],['ig','ig'],['fb','fb'],['threads','threads'],
-  ['tiktok','tiktok'],['bluesky','bsky'],['reddit','reddit'],['note','note'],['press','press']
+  ['tiktok','tiktok'],['bluesky','bsky'],['reddit','reddit'],['note','note'],['press','press'],
+  ['gamebus','gamebus'],['gamemint','gamemint'],['pixelpicked','pixelpicked'],['discord','discord']
 ]).get(hit?.params.utm_source);
 if (trial && channel) {
   const url = new URL(trial.href);

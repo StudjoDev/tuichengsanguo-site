@@ -79,7 +79,7 @@ async function entry(browser) {
     const rect=await target.boundingBox();
     assert(rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width+1);
     const via=expected[index];
-    const dest=origin+'/play/?lang='+lang+(via==='site'?'':'&via='+via);
+    const dest=origin+'/play/'+lang.toLowerCase()+'.html'+(via==='site'?'':'?via='+via);
     assert.equal(await target.getAttribute('href').then(x=>new URL(x,origin).href),dest);
     if(lang==='zh-Hant'){
       // On compact TW phones both badges must stay together and the
@@ -102,8 +102,22 @@ async function entry(browser) {
     await page.locator('#resume').tap();
     assert(!await page.locator('#panel').isVisible());
   }
-  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop'];
-  for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['rocket-other','site'],['playnewt-plus','site'],['guassia-fake','site']]){
+  // Match referral tags passed from the eight landing pages. Never carry
+  // click identifiers into the demo or store link.
+  for(const [home,lang,query,via] of [
+    ['ko/','ko','utm_source=gamebus&utm_medium=referral&utm_campaign=ko','gamebus'],
+    ['','zh-Hant','utm_source=gamemint&utm_medium=referral&utm_campaign=launch','gamemint'],
+    ['en/','en','utm_source=pixelpicked&utm_medium=referral&utm_campaign=tactics','pixelpicked'],
+    ['en/','en','utm_source=discord&utm_medium=referral&utm_campaign=tactics','discord'],
+    ['','zh-Hant','utm_source=fb&utm_medium=organic_social&utm_campaign=lubu&fbclid=injected','fb'],
+    ['','zh-Hant','utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=injected','ig']
+  ]){
+    await page.goto(origin+'/'+home+'?'+query);
+    assert.equal(new URL(await page.locator('#trial-link').getAttribute('href'),origin).href,
+      origin+'/play/'+lang.toLowerCase()+'.html?via='+via);
+  }
+  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord'];
+  for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['fb&via=ig','site'],['fb&via=fb','site'],['rocket-other','site'],['playnewt-plus','site'],['guassia-fake','site'],['gamebus2','site'],['gamemint-test','site'],['pixelpicked0','site'],['discord-plus','site']]){
     await page.setViewportSize({width:800,height:600});
     await page.goto(origin+'/play/?lang=ja&via='+src+'&private=injected');
     await ready(page,'ja');
@@ -125,6 +139,26 @@ async function entry(browser) {
     await page.locator('#resume').tap();
     assert.equal(await page.locator('#game').getAttribute('data-phase'),'ready');
   }
+  for(const lang of Object.keys(tags)){
+    const slug=lang.toLowerCase();
+    const url=origin+'/play/'+slug+'.html';
+    await page.goto(url+'?via=friend&private=injected#beat=39');
+    await ready(page,lang);
+    assert.match(await page.locator('#intro').innerText(),/39/);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),url);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),url);
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),origin+'/assets/hulao-'+slug+'.jpg');
+    await page.locator('#pause').tap();
+    await panel(page,'friend',lang);
+  }
+  await page.goto(origin+'/play/ja.html?via=friend');
+  await ready(page,'ja');
+  await page.locator('#pause').tap();
+  await panel(page,'site','ja');
+  await page.goto(origin+'/play/ja.html?lang=es&via=x#beat=37');
+  await ready(page,'es');
+  await page.locator('#pause').tap();
+  await panel(page,'x','es');
   await page.close();
 }
 async function fallback(browser){
@@ -180,6 +214,6 @@ async function fight(browser){
     await fallback(browser);
     if(engine===chromium)await fight(browser);
     assert.deepEqual(errors,[]);
-    console.log(engine.name()+': 8 official links, 11 locales, 6 sizes, touch pause/resume, both stores, missing art'+(engine===chromium?', keyboard win & replay':'')+' OK');
+    console.log(engine.name()+': 8 official links, 11 static cards and legacy locales, 6 sizes, touch pause/resume, both stores, missing art'+(engine===chromium?', keyboard win & replay':'')+' OK');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -573,3 +573,4 @@ const Translations = {
     use: "ใช้",
   },
 };
+if (typeof module !== 'undefined' && module.exports) module.exports = Translations;

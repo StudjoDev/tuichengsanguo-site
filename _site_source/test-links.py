@@ -25,13 +25,16 @@ def file_for(path):
 paths={urlparse(n.text).path for n in parse(root/'sitemap.xml').iterfind('.//{*}loc')}
 expected={v['path'] for v in locales.values()}|{'/play/','/support.html','/privacy.html'}
 expected.update('/'+prefix+v['path'] for prefix in ['guide','help','duel','press'] for v in locales.values())
+demo_paths={'/play/'+lang+'.html' for lang in [*locales,'ms','id','vi']}
+assert len(demo_paths)==11
+expected.update(demo_paths)
 assert paths==expected,(paths-expected,expected-paths)
 pages={file_for(path):Page(file_for(path)) for path in paths}
 for locale in locales.values():
     path=locale['path']
     target='/press'+path
     assert target in {href for _, href in pages[file_for(path)].links}, (path,target)
-    assert ('a','/play/?lang='+locale['lang']+'&via=press') in pages[file_for(target)].links
+    assert ('a','/play/'+locale['lang'].lower()+'.html?via=press') in pages[file_for(target)].links
 stores=assets=0
 for path,page in pages.items():
     seen=set()
@@ -51,10 +54,16 @@ for path,page in pages.items():
             if u.fragment and f in pages:
                 assert unquote(u.fragment) in pages[f].ids, (path,link)
             assets+=1
-    if path == '/play/index.html':
+    if path == '/play/index.html' or path in demo_paths:
         # The demo populates both store links on language selection.
         assert {'play', 'apple', 'language', 'panel'} <= page.ids
         assert ('script','game.js') in page.links
+        slug = 'en' if path=='/play/index.html' else Path(path).stem
+        raw = (root/path[1:]).read_text()
+        assert f'property="og:image" content="{origin}/assets/hulao-{slug}.jpg"' in raw, path
+        assert f'name="twitter:image" content="{origin}/assets/hulao-{slug}.jpg"' in raw, path
+        assert (root/'assets'/f'hulao-{slug}.jpg').is_file(), path
+        assert {('link',origin+r) for r in demo_paths} <= set(page.links)
     elif not path.startswith('/help/') and path not in ['/support.html','/privacy.html']:
         assert seen=={'android','ios'},path
 assert any(link=='https://gamebus.app/new/studjo-sanguocats' for _, link in pages['/ko/index.html'].links)

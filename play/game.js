@@ -39,8 +39,9 @@
     const [short,hl]=langTable[lang];
     // Keep reporting aggregate. Accept only named channels on the official site.
     // Never pass arbitrary query strings to a store or send a background event.
-    const via=new URLSearchParams(location.search).get('via');
-    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop'];
+    const origins=new URLSearchParams(location.search).getAll('via');
+    const via=origins.length===1 ? origins[0] : null;
+    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord'];
     const src=Sheets.source==='site'&&via==='friend'&&target?'friend':
       Sheets.source==='site'&&accepted.includes(via)?via:Sheets.source;
     let apple='https://apps.apple.com/app/id6820594185';
@@ -86,7 +87,9 @@
     };
   }
   for(const [l,text] of Object.entries(Translations))$('language').add(new Option(text.name,l));
-  const requested=language(new URLSearchParams(location.search).get('lang'));
+  // Old links use ?lang=. Localized HTML also works when a sharing app strips the query.
+  const requested=language(new URLSearchParams(location.search).get('lang'))||
+    language(document.documentElement.dataset.trialLang);
   setLanguage(requested||(navigator.languages||[navigator.language]).map(language).find(Boolean)||'en');
   $('language').addEventListener('change',e=>setLanguage(e.currentTarget.value));
   const terminal=()=>!['ready','fight'].includes(match.state);

@@ -45,7 +45,7 @@ def invite_note(locale):
 
 def trial_link(locale):
     lang = escape(locale["lang"], quote=True)
-    return (f'<a id="trial-link" href="/play/?lang={lang}" '
+    return (f'<a id="trial-link" href="/play/{lang.lower()}.html" '
             'style="display:inline-flex;align-items:center;gap:.65rem;min-height:44px;'
             'max-width:100%;width:fit-content;color:#f4d48e;font-size:1rem;font-weight:700;'
             'text-underline-offset:.25em;line-height:1.35">'
@@ -156,6 +156,7 @@ def render():
         outputs[f"{slug}/index.html"] = template.substitute(fields)
 
     page_paths = [item["path"] for item in locales.values()] + ["/support.html", "/privacy.html", "/play/"]
+    page_paths.extend(f"/play/{lang}.html" for lang in [*locales, "vi", "ms", "id"])
     page_paths.extend("/press" + locale["path"] for locale in locales.values())
     page_paths.extend(guides)
     page_paths.extend(help_paths)
