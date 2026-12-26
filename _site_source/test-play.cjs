@@ -96,8 +96,8 @@ async function entry(browser) {
     await page.locator('#resume').tap();
     assert(!await page.locator('#panel').isVisible());
   }
-  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden'];
-  for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['rocket-other','site'],['playnewt-plus','site']]){
+  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop'];
+  for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['rocket-other','site'],['playnewt-plus','site'],['guassia-fake','site']]){
     await page.setViewportSize({width:800,height:600});
     await page.goto(origin+'/play/?lang=ja&via='+src+'&private=injected');
     await ready(page,'ja');
@@ -142,7 +142,7 @@ async function fight(browser){
   await p.close();
 }
 (async()=>{
-  const browser=await engine.launch(engine===chromium?{channel:'chrome',args:['--mute-audio']}:{});
+  const browser=await engine.launch(engine===chromium?{channel:'chrome',args:['--mute-audio']}:{executablePath:process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE});
   try{
     await entry(browser);
     if(engine===chromium)await fight(browser);
