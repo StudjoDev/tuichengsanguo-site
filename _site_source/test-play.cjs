@@ -38,6 +38,10 @@ async function ready(page,lang){
   await page.locator('#load').waitFor({state:'hidden'});
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   assert.equal(await page.locator('#language option').count(),11);
+  assert(!await page.locator('#panel').isVisible());
+  assert(await page.locator('#pause .platforms').isVisible());
+  assert.match(await page.locator('#pause').getAttribute('aria-label'),/^iOS \/ Android · .+/);
+  assert(await page.locator('header').evaluate(el=>el.scrollWidth<=el.clientWidth+1),lang);
   assert.equal(await page.locator('[data-kind]:enabled').count(),3);
   assert.equal(await page.locator('video,audio,iframe').count(),0);
   const bad=await page.locator('[data-kind],#pause,#language').evaluateAll(buttons=>buttons.filter(b=>{
@@ -60,7 +64,7 @@ async function panel(page,src,lang){
   assert.equal(await page.locator('#panel').evaluate(m=>m.scrollWidth<=m.clientWidth+1),true);
   assert(!/beat=|injected|private/.test(ios.href+gp.href));
   if(['vi','ms','id'].includes(lang)){
-    assert.equal(gp.searchParams.get('hl'),'en');
+    assert.equal(gp.searchParams.get('hl'),lang);
     assert.match(await page.locator('[data-t=mission]').innerText(),/chưa|belum/);
   }
 }
@@ -91,6 +95,8 @@ async function entry(browser) {
     if(['en','ja','zh-Hant'].includes(lang))await save(page,'start-'+lang);
     await page.locator('[data-kind=shu_spear]').tap();
     assert.equal(await page.locator('#game').getAttribute('data-phase'),'fight');
+    assert(!await page.locator('#pause .platforms').isVisible());
+    assert(!/iOS/.test(await page.locator('#pause').getAttribute('aria-label')));
     await page.locator('#pause').tap();
     await panel(page,via,lang);
     await page.locator('#resume').tap();
@@ -105,15 +111,40 @@ async function entry(browser) {
     await panel(page,expectedVia,'ja');
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),origin+'/assets/hulao-en.jpg');
   }
-  for(const lang of ['ms','vi','id']){
-    await page.setViewportSize({width:360,height:640});
+  for(const lang of Object.keys(tags)){
+    await page.setViewportSize({width:320,height:568});
     await page.goto(origin+'/play/?lang='+lang+'&via=yt&private=injected');
     await ready(page,lang);
     await page.locator('#pause').tap();
     await panel(page,'yt',lang);
+    const portrait=page.locator('.download img');
+    assert.equal(await portrait.getAttribute('src'),'art/recruit.webp');
+    await portrait.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('.download img').naturalWidth>0);
     if(lang==='ms')await save(page,'full-game-ms');
+    await page.locator('#resume').tap();
+    assert.equal(await page.locator('#game').getAttribute('data-phase'),'ready');
   }
   await page.close();
+}
+async function fallback(browser){
+  const p=await launch(browser);
+  await p.route('**/art/recruit.webp',r=>r.abort());
+  await p.goto(origin+'/play/?lang=vi&via=yt');
+  await ready(p,'vi');
+  await p.locator('#pause').tap();
+  await panel(p,'yt','vi');
+  await p.locator('#resume').tap();
+  await p.locator('[data-kind=shu_spear]').tap();
+  assert.equal(await p.locator('#game').getAttribute('data-phase'),'fight');
+  await p.route('**/art/brand.webp',r=>r.abort());
+  await p.goto(origin+'/play/?lang=id&via=yt');
+  await p.locator('#again').waitFor({state:'visible'});
+  await p.locator('#pause').tap();
+  await panel(p,'yt','id');
+  await p.locator('#resume').tap();
+  assert(await p.locator('#again').isVisible());
+  await p.close();
 }
 async function fight(browser){
   const p=await launch(browser);
@@ -139,14 +170,16 @@ async function fight(browser){
   await save(p,'win-en');
   await p.keyboard.press('Enter');
   assert.equal(await p.locator('#game').getAttribute('data-phase'),'ready');
+  assert(await p.locator('#pause .platforms').isVisible());
   await p.close();
 }
 (async()=>{
   const browser=await engine.launch(engine===chromium?{channel:'chrome',args:['--mute-audio']}:{executablePath:process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE});
   try{
     await entry(browser);
+    await fallback(browser);
     if(engine===chromium)await fight(browser);
     assert.deepEqual(errors,[]);
-    console.log(engine.name()+': 8 official links, 11 locales, 5 sizes, touch pause/resume, both stores'+(engine===chromium?', keyboard win & replay':'')+' OK');
+    console.log(engine.name()+': 8 official links, 11 locales, 6 sizes, touch pause/resume, both stores, missing art'+(engine===chromium?', keyboard win & replay':'')+' OK');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

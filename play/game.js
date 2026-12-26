@@ -16,8 +16,8 @@
   const langTable={
     'zh-Hant':['tw','zh-TW'],'zh-Hans':['zh','zh-CN'],en:['en','en'],ja:['ja','ja'],
     ko:['ko','ko'],es:['es','es'],'pt-BR':['br','pt_BR'],th:['th','th'],
-    // These trial translations precede the native UI. Use the actual English store copy.
-    vi:['vi','en'],ms:['ms','en'],id:['id','en'],
+    // The store and trial are localized. The mission still discloses native UI languages.
+    vi:['vi','vi'],ms:['ms','ms'],id:['id','id'],
   };
   function language(value) {
     const code=String(value||'').toLowerCase();
@@ -52,7 +52,7 @@
     }
     $('apple').href=apple;$('play').href=play;
     tipUntil=duelUntil=0;lastHint='';override='';
-    if(loaded)paintUI();
+    if(loaded)paintUI();else labelMenu();
     if(failed)$('again').textContent=words.fail;
   }
   function showGoal(){
@@ -91,7 +91,7 @@
   $('language').addEventListener('change',e=>setLanguage(e.currentTarget.value));
   const terminal=()=>!['ready','fight'].includes(match.state);
   function panel() {
-    if(dialog.open||!loaded)return;
+    if(dialog.open)return;
     const over=terminal(),playing=match.state==='fight',state=match.state;
     game.dataset.phase=state;
     $('heading').textContent=words[over?state:playing?'paused':'title'];
@@ -159,8 +159,12 @@
   });
   function text(el,s){if(el.textContent!==String(s))el.textContent=String(s);}
   function mark(el,attr,value){if(el.getAttribute(attr)!==String(value))el.setAttribute(attr,String(value));}
+  function labelMenu(){
+    mark($('pause'),'aria-label',match.state==='ready'?'iOS / Android · '+words.menu:words.menu);
+  }
   function paintUI(){
     mark(game,'data-phase',match.state);
+    labelMenu();
     const time=Math.max(0,Math.ceil(LAST-match.elapsed));
     text($('seconds'),time);
     $('seconds').style.color=time<=10?'#ffa083':'';
@@ -373,13 +377,15 @@
   async function start(){
     let done=0;
     try{
-      await Promise.all(Sheets.files.map(async name=>{
+      // The store portrait loads independently and must never block the fight.
+      const required=Sheets.files.filter(name=>name!=='recruit');
+      await Promise.all(required.map(async name=>{
         const img=new Image();
         await new Promise((resolve,reject)=>{
           img.onload=resolve;img.onerror=reject;img.src=Sheets.embedded?Sheets.embedded[name]:'art/'+name+'.webp';
         });
         images[name]=img;
-        $('load').querySelector('progress').value=(++done)/Sheets.files.length;
+        $('load').querySelector('progress').value=(++done)/required.length;
       }));
       loaded=true;$('load').hidden=true;
       buttons.forEach(b=>b.disabled=false);
