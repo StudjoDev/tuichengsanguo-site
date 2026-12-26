@@ -116,7 +116,7 @@ async function entry(browser) {
     assert.equal(new URL(await page.locator('#trial-link').getAttribute('href'),origin).href,
       origin+'/play/'+lang.toLowerCase()+'.html?via='+via);
   }
-  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord'];
+  const namedSources=['press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord','baha','medium'];
   for(const [src,expectedVia] of [...namedSources.map(x=>[x,x]),['fb&via=ig','site'],['fb&via=fb','site'],['rocket-other','site'],['playnewt-plus','site'],['guassia-fake','site'],['gamebus2','site'],['gamemint-test','site'],['pixelpicked0','site'],['discord-plus','site']]){
     await page.setViewportSize({width:800,height:600});
     await page.goto(origin+'/play/?lang=ja&via='+src+'&private=injected');
@@ -150,6 +150,13 @@ async function entry(browser) {
     assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),origin+'/assets/hulao-'+slug+'.jpg');
     await page.locator('#pause').tap();
     await panel(page,'friend',lang);
+  }
+  for(const [via,lang] of [['baha','zh-Hant'],['medium','en']]){
+    await page.goto(origin+'/play/'+lang.toLowerCase()+'.html?via='+via+'#beat=39');
+    await ready(page,lang);
+    assert.match(await page.locator('#intro').innerText(),/39/);
+    await page.locator('#pause').tap();
+    await panel(page,via,lang);
   }
   await page.goto(origin+'/play/ja.html?via=friend');
   await ready(page,'ja');

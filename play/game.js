@@ -41,7 +41,7 @@
     // Never pass arbitrary query strings to a store or send a background event.
     const origins=new URLSearchParams(location.search).getAll('via');
     const via=origins.length===1 ? origins[0] : null;
-    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord'];
+    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press','rocket','loadmy','radar','playnewt','slowden','guassia','yokily','gameloop','gamebus','gamemint','pixelpicked','discord','baha','medium'];
     const src=Sheets.source==='site'&&via==='friend'&&target?'friend':
       Sheets.source==='site'&&accepted.includes(via)?via:Sheets.source;
     let apple='https://apps.apple.com/app/id6820594185';
