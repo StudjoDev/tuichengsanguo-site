@@ -2,6 +2,7 @@
   "zh-hant": {
     "invite_note": ["好友戰帖", "從蜀軍 1-1 開始，比較自己填寫的成績。網頁只用來比成績，不發放軍資。"],
     "path": "/",
+    "trial": "免安裝試玩 · 60 秒攻破虎牢關",
     "lang": "zh-Hant",
     "label": "繁體中文",
     "og_locale": "zh_TW",
@@ -19,6 +20,7 @@
   "zh-hans": {
     "invite_note": ["好友挑战", "从蜀军 1-1 开始，比一比自己填写的成绩。网页挑战不发放军资。"],
     "path": "/zh-hans/",
+    "trial": "免安装试玩 · 60 秒攻破虎牢关",
     "lang": "zh-Hans",
     "label": "简体中文",
     "og_locale": "zh_CN",
@@ -64,6 +66,7 @@
   "en": {
     "invite_note": ["Friend challenge", "Start with Shu 1-1 and compare the scores you enter. The web challenge gives no in-game rewards."],
     "path": "/en/",
+    "trial": "Play the 60-second demo in your browser",
     "lang": "en",
     "label": "English",
     "og_locale": "en_US",
@@ -109,6 +112,7 @@
   "ja": {
     "invite_note": ["友達と対戦成績を比較", "蜀1-1の結果を入力して比べよう。Webのチャレンジにゲーム内報酬はありません。"],
     "path": "/ja/",
+    "trial": "インストール不要 · 虎牢関で60秒体験",
     "lang": "ja",
     "label": "日本語",
     "og_locale": "ja_JP",
@@ -154,6 +158,7 @@
   "ko": {
     "invite_note": ["친구와 기록 비교", "촉 1-1 결과를 직접 입력해 비교해 보세요. 웹 도전에서는 게임 보상을 지급하지 않습니다."],
     "path": "/ko/",
+    "trial": "설치 없이 호로관 60초 체험하기",
     "lang": "ko",
     "label": "한국어",
     "og_locale": "ko_KR",
@@ -199,6 +204,7 @@
   "th": {
     "invite_note": ["ท้าเพื่อน", "เริ่มที่จ๊ก 1-1 แล้วกรอกผลเพื่อเทียบคะแนน การท้าบนเว็บไม่มีรางวัลในเกม"],
     "path": "/th/",
+    "trial": "ลองเล่น 60 วินาทีโดยไม่ต้องติดตั้ง",
     "lang": "th",
     "label": "ไทย",
     "og_locale": "th_TH",
@@ -244,6 +250,7 @@
   "es": {
     "invite_note": ["Reto entre amigos", "Empieza por Shu 1-1 y compara las puntuaciones que introduces. El reto web no otorga premios en el juego."],
     "path": "/es/",
+    "trial": "Prueba el juego en 60 s sin instalarlo",
     "lang": "es",
     "label": "Español",
     "og_locale": "es_MX",
@@ -289,6 +296,7 @@
   "pt-br": {
     "invite_note": ["Desafio entre amigos", "Comece em Shu 1-1 e compare as pontuações que vocês informarem. O desafio na web não dá recompensas no jogo."],
     "path": "/pt-br/",
+    "trial": "Jogue por 60 s sem instalar",
     "lang": "pt-BR",
     "label": "Português (Brasil)",
     "og_locale": "pt_BR",

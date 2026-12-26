@@ -7,3 +7,16 @@ if (korean && hit?.tag === 'intl18_gamebus_ko') {
   korean.href = '/ko/?' + hit.search;
   korean.hidden = false;
 }
+
+// Only a recognized channel travels to the demo. Omit referrer URLs,
+// campaign names, user-supplied text, scores and click IDs.
+const trial = document.getElementById('trial-link');
+const channel = new Map([
+  ['x','x'],['youtube','yt'],['ig','ig'],['fb','fb'],['threads','threads'],
+  ['tiktok','tiktok'],['bluesky','bsky'],['reddit','reddit'],['note','note'],['press','press']
+]).get(hit?.params.utm_source);
+if (trial && channel) {
+  const url = new URL(trial.href);
+  url.searchParams.set('via',channel);
+  trial.href = url.href;
+}

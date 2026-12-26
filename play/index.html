@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c21">
+<meta name="description" content="Lead Guan Yu against Lü Bu at Hulao Pass. A short, free browser battle from Tuicheng Sanguo.">
+<title>推城三國 · 虎牢關 | Tuicheng Sanguo</title>
+<link rel="icon" href="art/brand.webp">
+<link rel="stylesheet" href="trial.css">
+<script defer src="sheets.js"></script>
+<script defer src="battle.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="challenge.js"></script>
+<script defer src="game.js"></script>
+<link rel="canonical" href="https://tuichengsanguo.com/play/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="推城三國 · Hulao Pass | Can you break the gate in 60 seconds?">
+<meta property="og:url" content="https://tuichengsanguo.com/play/">
+<meta property="og:description" content="用槍兵擋騎兵，再讓關羽出手。Play a free battle in your browser. No account or install required.">
+<meta property="og:image" content="https://tuichengsanguo.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="game" data-phase="ready">
+  <header>
+    <img class="app" src="art/brand.webp" alt="">
+    <div class="title"><b data-t="brand">推城三國</b><small data-t="trial">戰術試玩</small></div>
+    <div class="options">
+      <label class="picker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3C7 8 7 16 12 21M12 3C17 8 17 16 12 21"/></svg>
+        <span id="languageTag">繁中</span><small>▾</small>
+        <select id="language" aria-label="語言 · Language"></select>
+      </label>
+      <button type="button" class="nav" id="pause" data-label="menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="navIcon" d="M5 6h14M5 12h14M5 18h14"/></svg>
+      </button>
+    </div>
+  </header>
+  <section id="arena" aria-label="Battle">
+    <div class="illustration" aria-hidden="true"><i></i><i></i></div>
+    <div class="score">
+      <div class="health">
+        <div class="label"><b data-t="us">蜀軍</b><span id="ownHP">100%</span></div>
+        <div class="bar"><i id="ownBar"></i></div>
+      </div>
+      <div class="clock"><span id="seconds">60</span></div>
+      <div class="health right">
+        <div class="label"><b data-t="them">虎牢關</b><span id="foeHP">100%</span></div>
+        <div class="bar"><i id="foeBar"></i></div>
+      </div>
+    </div>
+    <div id="intro" aria-hidden="true">
+      <p><span data-t="objective">一分鐘內攻破敵營</span></p>
+      <h1 data-t="title">虎牢關</h1>
+    </div>
+    <div id="duel" aria-hidden="true"><img id="duelArt" alt=""><b id="duelText"></b></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div id="load" role="status"><span data-t="loading">整軍中</span><progress value="0" max="1"></progress></div>
+    <div id="guide"><span class="mark" aria-hidden="true"></span><b id="hint" role="status" aria-live="polite"></b></div>
+  </section>
+  <section id="controls">
+    <div id="bank">
+      <img src="art/food.webp" alt=""><span data-t="grain">軍糧</span>
+      <strong id="rice">190</strong><div class="bar"><i id="bankFill"></i></div>
+      <span class="income" dir="ltr">+34<span data-t="per">／秒</span></span>
+    </div>
+    <div id="cards">
+      <button type="button" data-kind="shu_spear" aria-keyshortcuts="1" disabled>
+        <span class="picture"><img src="art/spear.webp" alt=""><i></i></span>
+        <span class="info"><b data-t="spear">槍兵</b><em><img src="art/food.webp" alt=""><strong>40</strong></em></span>
+        <kbd>1</kbd>
+      </button>
+      <button type="button" data-kind="shu_archer" aria-keyshortcuts="2" disabled>
+        <span class="picture"><img src="art/bow.webp" alt=""><i></i></span>
+        <span class="info"><b data-t="bow">弓兵</b><em><img src="art/food.webp" alt=""><strong>80</strong></em></span>
+        <kbd>2</kbd>
+      </button>
+      <button type="button" data-kind="guanyu" aria-keyshortcuts="3" disabled>
+        <span class="picture"><img src="art/green_icon.webp" alt=""><i></i></span>
+        <span class="info"><b id="heroName" data-t="guan">關羽</b><em><img src="art/food.webp" alt=""><strong>320</strong></em></span>
+        <kbd>3</kbd>
+      </button>
+    </div>
+  </section>
+  <dialog id="panel" aria-labelledby="heading">
+    <div id="resultHero"><b id="ribbon"></b><h2 id="heading"></h2></div>
+    <div class="resultBody">
+      <div id="stats"><span><b id="spent"></b><small data-t="time">時間</small></span><span><b id="kills"></b><small data-t="kills">擊破</small></span><span><b id="casts"></b><small data-t="casts">奧義</small></span></div>
+      <p id="tip"></p>
+      <div id="replay">
+        <button type="button" class="action" id="resume"></button>
+        <button type="button" class="action" id="challenge" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>
+          <span id="invite"></span>
+        </button>
+      </div>
+      <span id="feedback" role="status"></span>
+      <input id="manual" type="text" dir="ltr" readonly hidden>
+      <div class="download">
+        <img class="app" src="art/brand.webp" alt=""><div><b data-t="next">想讓趙雲加入？</b><p data-t="mission">本傳蜀軍 1-2 後挑戰趙雲，打贏就能招募。</p></div>
+      </div>
+      <div class="stores">
+        <a id="apple" target="_blank" rel="noopener noreferrer">App Store <span>↗</span></a>
+        <a id="play" target="_blank" rel="noopener noreferrer">Google Play <span>↗</span></a>
+      </div>
+      <small data-t="price">免費下載，永久免廣告可選購。獎勵次數上限不變。</small>
+      <small data-t="local">獨立試玩關卡，戰績不帶入本傳。美術有 AI 輔助。</small>
+      <button type="button" id="restart" data-t="retry">再戰一次</button>
+    </div>
+  </dialog>
+</main>
+<noscript>請開啟 JavaScript · Enable JavaScript to play.</noscript>
+</body>
+</html>

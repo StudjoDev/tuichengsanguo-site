@@ -5,7 +5,7 @@ import {applyCampaign,registeredCampaign} from '../assets/attribution.mjs?v=6';
 const origin = 'https://tuichengsanguo.com';
 for (const dir of ['','en/','ja/','ko/','zh-hans/','es/','th/','pt-br/']) {
   const html = readFileSync(dir+'index.html','utf8');
-  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=1"'));
+  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=2"'));
   for (const source of ['x','unknown','']) {
     const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>/g)].map(([tag,url])=>({
       href:new URL(url.replaceAll('&amp;','&'),origin+'/'+dir).href,

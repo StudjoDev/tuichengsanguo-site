@@ -29,3 +29,9 @@ https://tuichengsanguo.com
 韓國 GameBus 刊登頁指向繁中根目錄。瀏覽器有提供對應的來源網域或已知刊登網址，且首次進站沒有查詢參數時，顯示韓文入口。切換語言或前往攻略時，只保留固定的 gamebus、referral、ko 三欄，前往商店時使用 intl18_gamebus_ko，Play 另帶頁面語系。來源被瀏覽器隱藏的訪客仍可使用一般語言選單。韓文頁尾連回原刊登頁，不夾帶來源或個人資料。
 
 媒體頁用 python3 -B _site_source/press.py 產出，壓縮檔只含三份文字、實機截圖與公開品牌圖。修改後以同一指令加 --check，另跑 python3 -B _site_source/test-press.py 和 python3 -B _site_source/test-links.py。聯絡、購買還原與隱私說明入口在各語系首頁，英文政策使用 /privacy.html#privacy-en。
+
+## 虎牢關體驗戰
+
+八語首頁從 `trial` 欄位產生免安裝入口，網址用 `/play/?lang=en`。專用入口可加 `&via=x`。支援 11 語，越南、馬來與印尼文結算頁提示本傳可用英文。體驗的數值獨立，沒有廣告、購買、發獎、背景追蹤和登入。分享只限玩家主動操作。商店收到 `intl18_try_來源_語系` 活動標記，不帶計時、點擊識別碼或私人參數。
+
+遊戲專案的 `tools/line_trial/` 是來源，更新時以 `tools/build_line_trial.py --source site` 在獨立資料夾產出，僅取網站版本的公開 26 檔。重新產生首頁與 sitemap 後跑 `node _site_source/test-play.cjs` 及加 `--webkit` 的版本。測試攔截所有網路請求，由本機提供檔案，繁中首頁採系統後備字體。Chrome 測到勝利、分享入口與重玩，不會真的傳送邀請。

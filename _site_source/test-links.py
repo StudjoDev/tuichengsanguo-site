@@ -23,7 +23,7 @@ class Page(HTMLParser):
 def file_for(path):
     return path+'index.html' if path.endswith('/') else path
 paths={urlparse(n.text).path for n in parse(root/'sitemap.xml').iterfind('.//{*}loc')}
-expected={v['path'] for v in locales.values()}|{'/support.html','/privacy.html','/press/','/press/en/','/press/ja/'}
+expected={v['path'] for v in locales.values()}|{'/play/','/support.html','/privacy.html','/press/','/press/en/','/press/ja/'}
 expected.update('/'+prefix+v['path'] for prefix in ['guide','help','duel'] for v in locales.values())
 assert paths==expected,(paths-expected,expected-paths)
 pages={file_for(path):Page(file_for(path)) for path in paths}
@@ -46,7 +46,11 @@ for path,page in pages.items():
             if u.fragment and f in pages:
                 assert unquote(u.fragment) in pages[f].ids, (path,link)
             assets+=1
-    if not path.startswith('/help/') and path not in ['/support.html','/privacy.html']:
+    if path == '/play/index.html':
+        # The demo populates both store links on language selection.
+        assert {'play', 'apple', 'language', 'panel'} <= page.ids
+        assert ('script','game.js') in page.links
+    elif not path.startswith('/help/') and path not in ['/support.html','/privacy.html']:
         assert seen=={'android','ios'},path
 assert any(link=='https://gamebus.app/new/studjo-sanguocats' for _, link in pages['/ko/index.html'].links)
 print(len(pages),'pages,',assets,'internal links and assets,',stores,'links to verified app IDs')

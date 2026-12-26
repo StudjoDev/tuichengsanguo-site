@@ -44,8 +44,9 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 .mnav summary{list-style:none;cursor:pointer}
 .mnav summary::-webkit-details-marker{display:none}
 .mnav a{color:#efe6d6;text-decoration:none}
-.hero{background-color:#0c0a08;background-image:linear-gradient(180deg,rgba(12,10,8,.5) 0%,rgba(12,10,8,0) 18%,rgba(12,10,8,0) 40%,rgba(12,10,8,.78) 66%,#0c0a08 96%),url(assets/keyart.webp);background-size:cover;background-position:center 22%;min-height:clamp(640px,85svh,820px)}
+.hero{background-color:#0c0a08;background-image:linear-gradient(180deg,rgba(12,10,8,.5) 0%,rgba(12,10,8,.12) 14%,rgba(12,10,8,.68) 37%,rgba(12,10,8,.85) 66%,#0c0a08 96%),url(assets/keyart.webp);background-size:cover;background-position:center 22%;min-height:clamp(640px,85svh,820px)}
 .hero-logo{width:480px}
+.hero .tag,.hero p{text-shadow:0 2px 5px #090805}
 .btn-primary{background:#b8322a;color:#fff;text-decoration:none}
 .btn-primary:hover{background:#cf3a30;color:#fff}
 .btn-ghost{color:#f1e6d2;text-decoration:none;border:1px solid rgba(226,192,126,.6)}
@@ -67,11 +68,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 @media (max-width:900px){.dnav{display:none!important}.factions{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){
 .wrap{padding-left:20px;padding-right:20px}
-.hero{min-height:clamp(480px,75svh,640px);background-position:42% 0;background-image:linear-gradient(180deg,rgba(12,10,8,.35) 0%,rgba(12,10,8,0) 14%,rgba(12,10,8,0) 36%,rgba(12,10,8,.85) 58%,#0c0a08 90%),url(assets/keyart.webp)}
+.hero{min-height:clamp(480px,75svh,640px);background-position:42% 0;background-image:linear-gradient(180deg,rgba(12,10,8,.35) 0%,rgba(12,10,8,.1) 13%,rgba(12,10,8,.7) 32%,rgba(12,10,8,.87) 58%,#0c0a08 90%),url(assets/keyart.webp)}
 .tag .dot{display:none}
-.hero>.wrap{padding-bottom:32px!important}
-.hero-logo{width:min(300px,80vw)}
-.tag span{display:block}
+.hero>.wrap{padding:1.2rem 20px 1.45rem!important;gap:12px!important}
+.hero-logo{width:min(300px,76vw)}
+.hero .tag{font-size:clamp(25px,7.5vw,32px)!important;letter-spacing:.045em!important;line-height:1.28!important}
+.tag span+span+span{margin-inline-start:.4em}
+.hero .download-row{gap:8px!important}
+.hero .download-row img{height:clamp(42px,calc(16vw - 8px),52px)!important}
 .sec{padding-top:56px;padding-bottom:56px}
 .head{margin-bottom:28px}
 .play{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -85,7 +89,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 .h2{font-size:30px!important}
 }
 </style>
-<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=2"></script>
 <link rel="stylesheet" href="/assets/update.css?v=3">
 </head>
 <body>
@@ -126,10 +130,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <p class="tag" style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 32px; line-height: 1.4; letter-spacing: .08em; color: #f6e7c4;"><span>擊敗敵將</span><span class="dot">・</span><span>收為己用</span></p>
 <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.75; color: #e6dccb;">選蜀軍，首勝後按「下一關」。打通 1-2，再打贏趙雲的招募挑戰，下一戰就能派他上陣。</p>
 <p style="margin: 0; font-size: 14px; color: #d0c4ad;">直式單機策略｜iOS・Android｜免費下載・含選購項目<br><a class="update-link" href="#update">更新與免廣告說明 ↓</a></p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; width: 100%;">
+<div class="download-row" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; width: 100%;">
 <a href="https://apps.apple.com/tw/app/id6820594185?pt=126354169&amp;ct=organic_global_202612&amp;mt=8" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-app-store-zh-tw.svg" alt="在 App Store 下載" width="142" height="52" style="display: block; height: 52px; width: auto;"></a>
 <a href="https://play.google.com/store/apps/details?id=com.studjo.sanguocats&amp;hl=zh-TW&amp;referrer=utm_source%3Dofficial_site%26utm_medium%3Dweb%26utm_campaign%3Dorganic_global_202612%26utm_content%3Dzh-Hant" style="display: flex; align-items: center; min-height: 48px; text-decoration: none;"><img src="assets/badge-google-play-zh-tw.png" alt="立即下載 Google Play" width="175" height="52" style="display: block; height: 52px; width: auto;"></a>
 </div>
+<!-- trial:start -->
+<a id="trial-link" href="/play/?lang=zh-Hant" style="display:inline-flex;align-items:center;gap:.65rem;min-height:44px;max-width:100%;width:fit-content;color:#f4d48e;font-size:1rem;font-weight:700;text-underline-offset:.25em;line-height:1.35"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" style="flex:none" fill="currentColor"><path d="M4 2v16l14-8z"/></svg><span>免安裝試玩 · 60 秒攻破虎牢關</span></a>
+<!-- trial:end -->
 <!-- invite:start -->
 <aside id="friend-note" hidden><strong>好友戰帖</strong> 從蜀軍 1-1 開始，比較自己填寫的成績。網頁只用來比成績，不發放軍資。</aside>
 <!-- invite:end -->

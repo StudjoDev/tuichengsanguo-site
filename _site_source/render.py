@@ -43,6 +43,17 @@ def invite_note(locale):
     return f'<aside id="friend-note" hidden><strong>{title}</strong> {hint}</aside>'
 
 
+def trial_link(locale):
+    lang = escape(locale["lang"], quote=True)
+    return (f'<a id="trial-link" href="/play/?lang={lang}" '
+            'style="display:inline-flex;align-items:center;gap:.65rem;min-height:44px;'
+            'max-width:100%;width:fit-content;color:#f4d48e;font-size:1rem;font-weight:700;'
+            'text-underline-offset:.25em;line-height:1.35">'
+            '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" '
+            'style="flex:none" fill="currentColor"><path d="M4 2v16l14-8z"/></svg>'
+            f'<span>{escape(locale["trial"])}</span></a>')
+
+
 def update_block(locale):
     title, intro, steps, terms = map(escape, locale["update"])
     tag = "intl18_update"
@@ -113,6 +124,7 @@ def render():
                 raise ValueError("Expected both Traditional Chinese download buttons")
             page = root_block(page, "locale-alternates", alternates)
             page = root_block(page, "guide", link)
+            page = root_block(page, "trial", trial_link(locale))
             page = root_block(page, "invite", invite_note(locale))
             page = root_block(page, "update", updates)
             outputs["index.html"] = root_block(page, "language-links", language_links(locales, path))
@@ -131,7 +143,7 @@ def render():
                   'pt-br':'Shu 1-1 · Desafie um amigo a defender o acampamento →'}[slug]
         fields.update(
             challenge=(f'<a href="/duel/{slug}/" style="display:block;text-align:center;color:#f4d48e;background:#271a10;padding:16px;font-weight:700">{prompt}</a>' if prompt else ''),
-            invite_note=invite_note(locale), update_block=updates, guide=link, slug=slug, alternates=alternates, url=ORIGIN + path,
+            trial_link=trial_link(locale), invite_note=invite_note(locale), update_block=updates, guide=link, slug=slug, alternates=alternates, url=ORIGIN + path,
             title=escape(f'{locale["name"]} | {locale["genre"]}', quote=True),
             directory_link=('<a href="https://gamebus.app/new/studjo-sanguocats" rel="noreferrer nofollow">게임버스에서 게임 소개 보기 ↗</a>\n      ' if slug == "ko" else ""),
             play_url=escape(play_url(locale), quote=True),
@@ -143,7 +155,7 @@ def render():
         )
         outputs[f"{slug}/index.html"] = template.substitute(fields)
 
-    page_paths = [item["path"] for item in locales.values()] + ["/support.html", "/privacy.html"]
+    page_paths = [item["path"] for item in locales.values()] + ["/support.html", "/privacy.html", "/play/"]
     page_paths.extend(["/press/", "/press/en/", "/press/ja/"])
     page_paths.extend(guides)
     page_paths.extend(help_paths)
