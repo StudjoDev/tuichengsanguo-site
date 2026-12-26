@@ -12,7 +12,7 @@ const http = require('node:http');
 let origin;
 const types = {
   '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
-  '.css':'text/css; charset=utf-8','.zip':'application/zip','.png':'image/png','.webp':'image/webp',
+  '.css':'text/css; charset=utf-8','.zip':'application/zip','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp',
 };
 const server = http.createServer((req,res)=>{
   const u=new URL(req.url,origin);
@@ -61,6 +61,12 @@ async function inspect(page, lang, folder) {
   checkUrl(links[0],'apps.apple.com','/'+data.apple_store+'/app/id6820594185');
   checkUrl(links[1],'play.google.com','id=com.studjo.sanguocats&hl='+data.play_language);
   assert.equal(await page.getByRole('heading',{name:data.name,level:1}).count(),1);
+  const demo=page.locator('.trial');
+  assert.equal(await demo.locator('h2').textContent(),source.demoTitle);
+  assert.equal(await demo.locator('.trial-note').textContent(),source.demoNote);
+  assert.equal(await demo.locator('a').getAttribute('href'),'/play/?lang='+data.lang+'&via=press');
+  assert.equal(await demo.locator('img').getAttribute('alt'),source.demoAlt);
+  assert.equal(await demo.locator('img').evaluate(e=>e.src),origin+'/assets/hulao-'+lang+'.jpg');
   const coverage=page.locator('.coverage a');
   assert.deepEqual(await coverage.evaluateAll(els=>els.map(e=>e.href)),[
     'https://taptested.currenture.com/reviews/tuicheng-sanguo/',
@@ -82,6 +88,9 @@ async function inspect(page, lang, folder) {
       await document.fonts.ready;
     });
     if(output && [390,1280].includes(w)) {
+      const dims=await demo.locator('img').evaluate(e=>[e.naturalWidth,e.naturalHeight]);
+      assert.deepEqual(dims,[1280,720]);
+      await demo.screenshot({path:path.join(output,lang+'-'+w+'-trial.png'),animations:'disabled'});
       await page.locator('.coverage').screenshot({path:path.join(output,lang+'-'+w+'-press.png'),animations:'disabled'});
       await page.evaluate(()=>window.scrollTo(0,0));
     }
@@ -189,6 +198,7 @@ async function inspect(page, lang, folder) {
       assert(!await basic.locator('#copy').isVisible());
       assert(!await basic.locator('#switcher').isVisible());
       assert(await basic.locator('#description').isVisible());
+      assert(await basic.locator('.trial .launch').isVisible());
     }
     await noscript.close();
     assert.deepEqual(errors,[]);

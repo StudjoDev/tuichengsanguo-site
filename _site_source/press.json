@@ -48,7 +48,12 @@
     "contact": "如需採訪、特定尺寸或素材使用說明，請聯絡遊戲團隊。",
     "contactLabel": "推城三國團隊",
     "website": "遊戲官網",
-    "version": "實際介面可能因版本與裝置而異。"
+    "version": "實際介面可能因版本與裝置而異。",
+    "demoTitle": "虎牢關，限時 60 秒",
+    "demoCall": "呂布來了，要立刻讓關羽出刀，還是等後面的騎兵追上再一起斬？",
+    "demoNote": "這是獨立的網頁試玩，戰績不會轉入手機版。",
+    "demoPlay": "免安裝試玩",
+    "demoAlt": "關羽在虎牢關對呂布施放青龍偃月斬"
   },
   "en": {
     "kit": "Press kit",
@@ -99,7 +104,12 @@
     "contact": "For interviews, other image sizes or questions about using these assets, contact the game team.",
     "contactLabel": "Tuicheng Sanguo team",
     "website": "Website",
-    "version": "Screens may vary by device and game version."
+    "version": "Screens may vary by device and game version.",
+    "demoTitle": "60 seconds at Hulao Pass",
+    "demoCall": "Lü Bu is charging. Should Guan Yu strike now or wait until the riders behind him are in reach?",
+    "demoNote": "This is a standalone browser demo. Progress stays separate from the mobile game.",
+    "demoPlay": "Play in your browser",
+    "demoAlt": "Guan Yu uses Green Dragon Slash against Lü Bu at Hulao Pass"
   },
   "ja": {
     "kit": "プレスキット",
@@ -150,6 +160,11 @@
     "contact": "取材、画像サイズ、素材の使用については、開発チームまでお問い合わせください。",
     "contactLabel": "推城三国 開発チーム",
     "website": "公式サイト",
-    "version": "実際の画面は端末やバージョンにより異なります。"
+    "version": "実際の画面は端末やバージョンにより異なります。",
+    "demoTitle": "虎牢関、勝負は60秒",
+    "demoCall": "呂布が迫る。今すぐ関羽の奥義を放つか、後ろの騎兵まで引きつけて一気に斬るか。",
+    "demoNote": "ブラウザ専用の体験版です。戦績はスマホ版には引き継がれません。",
+    "demoPlay": "ブラウザで遊ぶ",
+    "demoAlt": "虎牢関で呂布に青龍偃月斬を放つ関羽"
   }
 }

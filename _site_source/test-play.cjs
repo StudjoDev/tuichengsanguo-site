@@ -96,6 +96,14 @@ async function entry(browser) {
     await page.locator('#resume').tap();
     assert(!await page.locator('#panel').isVisible());
   }
+  for(const [src,expectedVia] of [['press','press'],['rocket','rocket'],['rocket-other','site']]){
+    await page.setViewportSize({width:800,height:600});
+    await page.goto(origin+'/play/?lang=ja&via='+src+'&private=injected');
+    await ready(page,'ja');
+    await page.locator('#pause').tap();
+    await panel(page,expectedVia,'ja');
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),origin+'/assets/hulao-en.jpg');
+  }
   for(const lang of ['ms','vi','id']){
     await page.setViewportSize({width:360,height:640});
     await page.goto(origin+'/play/?lang='+lang+'&via=yt&private=injected');

@@ -40,7 +40,7 @@
     // Keep reporting aggregate. Accept only named channels on the official site.
     // Never pass arbitrary query strings to a store or send a background event.
     const via=new URLSearchParams(location.search).get('via');
-    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press'];
+    const accepted=['x','note','reddit','threads','yt','fb','ig','tiktok','bsky','press','rocket'];
     const src=Sheets.source==='site'&&via==='friend'&&target?'friend':
       Sheets.source==='site'&&accepted.includes(via)?via:Sheets.source;
     let apple='https://apps.apple.com/app/id6820594185';

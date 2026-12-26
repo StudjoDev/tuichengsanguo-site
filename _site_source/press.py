@@ -128,7 +128,7 @@ def render(slug, size):
                         f'{escape(INFO[other]["label"])}</a>')
         alternates.append(f'<link rel="alternate" hreflang="{lang}" href="{base}{folder}">')
     data = {**c, **{k:escape(v) for k,v in links(slug).items()}}
-    data.update(name=name, lang=info['lang'], langLabel=c['lang'], root=root, assets=assets,
+    data.update(name=name, demoFile='hulao-'+slug+'.jpg', lang=info['lang'], langLabel=c['lang'], root=root, assets=assets,
                 display=display, canonical=base+FOLDERS[slug], size=f'ZIP · {size / 1000000:.1f} MB',
                 switches=''.join(switches), alternates='\n  '.join(alternates),
                 choices=''.join(option(k, slug, assets) for k in INFO),

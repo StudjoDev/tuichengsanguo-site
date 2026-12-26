@@ -35,3 +35,7 @@ https://tuichengsanguo.com
 八語首頁從 `trial` 欄位產生免安裝入口，網址用 `/play/?lang=en`。專用入口可加 `&via=x`。支援 11 語，越南、馬來與印尼文結算頁提示本傳可用英文。體驗的數值獨立，沒有廣告、購買、發獎、背景追蹤和登入。分享只限玩家主動操作。商店收到 `intl18_try_來源_語系` 活動標記，不帶計時、點擊識別碼或私人參數。
 
 遊戲專案的 `tools/line_trial/` 是來源，更新時以 `tools/build_line_trial.py --source site` 在獨立資料夾產出，僅取網站版本的公開 26 檔。重新產生首頁與 sitemap 後跑 `node _site_source/test-play.cjs` 及加 `--webkit` 的版本。測試攔截所有網路請求，由本機提供檔案，繁中首頁採系統後備字體。Chrome 測到勝利、分享入口與重玩，不會真的傳送邀請。
+
+### 媒體試玩
+
+中英日媒體頁獨立顯示 60 秒網頁體驗，維持原 ZIP 只收錄手機版本素材。三張 `assets/hulao-{zh-hant,en,ja}.jpg` 是三語遊玩時的關羽實際出招，另有 `assets/hulao-ja-lubu.jpg` 供日文目錄展示呂布登場。皆以遊戲專案 `tools/line_trial/capture.cjs` 的 `--wide` 模式擷取。體驗入口 `via=press` 供一般媒體，`via=rocket` 僅供 TEAM ROCKET GAMES，頁面不載入分析工具。
