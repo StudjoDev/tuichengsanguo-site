@@ -36,6 +36,12 @@ https://tuichengsanguo.com
 
 遊戲專案的 `tools/line_trial/` 是來源，更新時以 `tools/build_line_trial.py --source site` 在獨立資料夾產出，只同步網站版本的 27 份共用檔和 11 份語言頁。另將 11 語的實機橫圖保存在 assets，三種東南亞文字只用於試玩。重新產生首頁與 sitemap 後跑 `node _site_source/test-play.cjs` 及加 `--webkit` 的版本。測試攔截所有網路請求，由本機提供檔案，繁中首頁採系統後備字體。Chrome 測到勝利、分享入口與重玩，不會真的傳送邀請。
 
+### 從招募攻略進入試玩
+
+八語攻略首屏並列趙雲的招募挑戰與呂布的首勝加入。從遊戲已採用的 `assets/hero_display/{zhaoyun,lvbu}/icon_0.png` 取得頭像。關卡、招募條件或頭像版本調整時，請一併核對生成頁面。
+
+執行 `node _site_source/test-guide-trial.cjs` 和 `node _site_source/test-guide-trial.cjs --webkit`，用本機檔案測試六種尺寸、兩種入隊路徑、試玩語系，以及前往雙平台時保留的活動代碼。可用 `GUIDE_SHOTS` 指定截圖資料夾。另有 WebKit 安裝時用 `PLAYWRIGHT_WEBKIT_EXECUTABLE` 指向該版本的啟動檔。
+
 ### 媒體試玩
 
 八語媒體頁提供 60 秒網頁體驗，ZIP 只收錄手機版本素材與八語文字資料。八張 `assets/hulao-{zh-hant,zh-hans,en,ja,ko,th,es,pt-br}.jpg` 是各語遊玩時的關羽實際出招，另有 `assets/hulao-ja-lubu.jpg` 供日文目錄展示呂布登場。皆以遊戲專案 `tools/line_trial/capture.cjs` 的 `--wide` 模式擷取。體驗入口 `via=press` 供一般媒體，`via=rocket` 僅供 TEAM ROCKET GAMES，頁面不載入分析工具。

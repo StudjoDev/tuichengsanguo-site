@@ -7,14 +7,26 @@ from urllib.parse import urlencode
 SOURCE = Path(__file__).resolve().parent
 ROSTER = json.loads((SOURCE/'roster.json').read_text())
 COPY = {
- 'zh-hant': ('32 位武將招募攻略', '開局加入', '先通過下方關卡並完成登場短篇。到「{heroes}」選擇想招募的武將，進入「{trial}」。守住我方營寨，擊敗武將就能招募他。敵營無法攻破。'),
- 'zh-hans': ('32 位武将招募攻略', '开局加入', '先通过下方关卡并完成登场短篇。在「{heroes}」选择想招募的武将，进入「{trial}」。守住己方营寨，击败武将就能招募他。敌营无法攻破。'),
- 'en': ('How to recruit all 32 heroes', 'Starting heroes', 'Clear the stage and finish the hero’s introduction. Open {heroes}, select the hero and enter {trial}. Defend your camp and defeat the hero to recruit them. The enemy camp is invulnerable.'),
- 'ja': ('全32武将を仲間にする方法', '開幕時の仲間', '指定ステージをクリアして登場エピソードを終えたら、「{heroes}」で目当ての武将を選び、「{trial}」へ。自陣を守り、相手の武将を倒せば仲間になります。敵陣は破壊できません。'),
- 'ko': ('무장 32명 등용 가이드', '시작 무장', '해당 스테이지와 등장 이야기를 완료한 뒤 「{heroes}」에서 원하는 무장을 선택하고 「{trial}」에 도전하세요. 적 진지는 파괴할 수 없어요. 아군 진지를 지키며 상대 무장을 쓰러뜨리면 동료가 됩니다.'),
- 'th': ('วิธีรับขุนพลทั้ง 32 คน', 'ขุนพลเริ่มต้น', 'ผ่านด่านที่ระบุและจบเรื่องราวเปิดตัว จากนั้นไปที่ «{heroes}» เลือกขุนพลแล้วเข้า «{trial}» ป้องกันค่ายของเราและเอาชนะขุนพลเพื่อรับเข้าทีม ค่ายศัตรูทำลายไม่ได้'),
- 'es': ('Cómo reclutar a los 32 héroes', 'Héroes iniciales', 'Supera la fase y completa la historia de presentación. En «{heroes}», elige al personaje y entra en «{trial}». Defiende tu campamento y derrota al héroe para reclutarlo. El campamento enemigo es indestructible.'),
- 'pt-br': ('Como recrutar os 32 heróis', 'Heróis iniciais', 'Vença a fase e conclua a história de apresentação. Em “{heroes}”, escolha o personagem e entre em “{trial}”. Defenda seu acampamento e derrote o herói para recrutá-lo. O acampamento inimigo é indestrutível.')
+ 'zh-hant': ('32 位武將招募攻略', '開局加入', '標示「{trial}」的武將，先通關並看完登場短篇，再到「{heroes}」點頭像挑戰。守住我方營寨，擊敗敵將就能招募他。挑戰時敵營無法攻破。'),
+ 'zh-hans': ('32 位武将招募攻略', '开局加入', '标有“{trial}”的武将，先通关并看完登场短篇，再到“{heroes}”点头像挑战。守住己方营寨，击败敌将就能招募他。挑战时敌营无法攻破。'),
+ 'en': ('How to recruit all 32 heroes', 'Starting heroes', 'For heroes marked “{trial}”, clear the stage and finish their introduction. Tap their portrait in {heroes}. Defend your camp and defeat the hero. The enemy camp cannot be destroyed during a trial.'),
+ 'ja': ('全32武将を仲間にする方法', '開幕時の仲間', '「{trial}」とある武将は、指定ステージをクリアして登場エピソードを見たあと、「{heroes}」で顔アイコンをタップ。自陣を守りながら相手の武将を倒すと仲間になります。挑戦中は敵陣を破壊できません。'),
+ 'ko': ('무장 32명 등용 가이드', '시작 무장', '「{trial}」이 표시된 무장은 해당 스테이지와 등장 이야기를 마친 뒤 「{heroes}」에서 초상화를 누르세요. 아군 진지를 지키며 적장을 쓰러뜨리면 동료가 됩니다. 도전 중에는 적 진지를 파괴할 수 없어요.'),
+ 'th': ('วิธีรับขุนพลทั้ง 32 คน', 'ขุนพลเริ่มต้น', 'หากมีคำว่า «{trial}» ให้ผ่านด่านและดูเรื่องราวเปิดตัวให้จบ แล้วแตะรูปขุนพลใน «{heroes}» ป้องกันค่ายของเราและเอาชนะขุนพลเพื่อรับเข้าทีม ระหว่างการท้าประลองจะทำลายค่ายศัตรูไม่ได้'),
+ 'es': ('Cómo reclutar a los 32 héroes', 'Héroes iniciales', 'Para los héroes con «{trial}», supera la fase y completa su presentación. Toca su retrato en «{heroes}». Defiende tu campamento y derrota al héroe para reclutarlo. Durante la prueba no puedes destruir el campamento enemigo.'),
+ 'pt-br': ('Como recrutar os 32 heróis', 'Heróis iniciais', 'Para os heróis com “{trial}”, vença a fase e assista à apresentação. Toque no retrato em “{heroes}”. Defenda seu acampamento e derrote o herói para recrutá-lo. Durante o desafio, o acampamento inimigo é indestrutível.')
+}
+
+# Keep these verbs short enough to compare both routes before scrolling on a phone.
+EXAMPLES = {
+    'zh-hant': ('打贏招募挑戰', '首勝直接加入'),
+    'zh-hans': ('打赢招募挑战', '首胜直接加入'),
+    'en': ('Win his recruit trial', 'Joins on first clear'),
+    'ja': ('登用挑戦で勝利', '初クリアで加入'),
+    'ko': ('등용 도전에서 승리', '첫 승리 시 합류'),
+    'th': ('ชนะการท้าประลอง', 'เข้าทีมเมื่อผ่านครั้งแรก'),
+    'es': ('Gana el duelo', 'Se une al ganar la fase'),
+    'pt-br': ('Vença o duelo', 'Entra na primeira vitória'),
 }
 
 
@@ -73,6 +85,12 @@ def guide(slug, locales, origin, play):
     if 'zhaoyun' in ROSTER['joins'] or ROSTER['joins'].get('lvbu') != ROSTER['gates']['lvbu']:
         raise ValueError('Review recruitment examples before publishing')
     preview = PREVIEW[slug].format(zhao_stage=stage_name('zhaoyun'), lu_stage=stage_name('lvbu'), **text)
+    examples = ''.join(
+        f'<a href="#{hero}"><img src="/assets/portrait-{hero}.png" width="64" height="64" alt="">'
+        f'<strong>{text[hero]}</strong><span>{stage_name(hero)}</span>'
+        f'<span>{escape(action)} <i aria-hidden="true">↓</i></span></a>'
+        for hero, action in zip(('zhaoyun', 'lvbu'), EXAMPLES[slug], strict=True)
+    )
     headline = f"{name} | {title} · {text['zhaoyun']} · {text['lvbu']}"
     copy, done = ACTIONS[slug]
     share, challenge = SHARE[slug]
@@ -142,7 +160,7 @@ def guide(slug, locales, origin, play):
 <meta property="og:description" content="{preview}">
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="/assets/global-landing.css">
-<link rel="stylesheet" href="/assets/guide.css?v=2">
+<link rel="stylesheet" href="/assets/guide.css?v=3">
 <script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
 <script type="module" src="/assets/guide.js?v=3"></script>
 </head>
@@ -150,9 +168,11 @@ def guide(slug, locales, origin, play):
 <header class="wrap header-content"><a class="brand" hreflang="{loc['lang']}" href="{loc['path']}"><img src="/assets/icon-256.png" width="40" height="40" alt="">{name}</a><a href="#languages">{loc['label']} ↓</a></header>
 <main class="wrap">
 <h1>{title}</h1>
-<p>{description}</p>
-<nav class="routes">{"".join(links)}</nav>
+<div class="examples">{examples}</div>
 <div class="stores"><a class="store store-play" href="{escape(play(loc,campaign))}">Google Play ↗</a><a class="store store-apple" href="{escape(apple)}">App Store ↗</a></div>
+<a id="trial-link" href="/play/{slug}.html"><span aria-hidden="true">▶</span> {escape(loc['trial'])}</a>
+<nav class="routes">{"".join(links)}</nav>
+<p>{description}</p>
 <button type="button" id="share" hidden>{share}</button>
 <button type="button" id="copy" data-label="{copy}" data-done="{done}" aria-live="polite" hidden></button>
 <input readonly hidden id="manual" aria-label="{copy}">
