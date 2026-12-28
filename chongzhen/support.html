@@ -16,7 +16,7 @@ a{color:var(--seal);text-underline-offset:3px}
 header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
 header{display:flex;align-items:center;gap:12px;padding-top:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 header img{width:40px;height:40px;border-radius:10px}
-header strong{font-size:18px}
+header strong{font-size:18px;line-height:1.45}
 nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
 nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}
 nav a[aria-current]{color:var(--ink);font-weight:700}
@@ -29,6 +29,10 @@ p,li{margin:0 0 12px}ul{padding-left:22px}
 .addr{overflow-wrap:anywhere}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 footer{padding-top:24px;padding-bottom:40px;color:var(--dim);font-size:14px}
+header,main,footer{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));overflow-wrap:anywhere}
+footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+nav a{min-width:44px;justify-content:center;white-space:nowrap}
+@media(max-width:440px){header{flex-wrap:wrap;row-gap:4px;padding-bottom:4px}nav{width:100%;gap:24px}header strong{flex:1}.card{padding:16px}}
 </style>
 </head>
 <body>
@@ -37,22 +41,24 @@ footer{padding-top:24px;padding-bottom:40px;color:var(--dim);font-size:14px}
 <h1>客服與常見問題</h1>
 <p class="meta">《推城三國：衝陣》的戰鬥、養成與基本離線收益可離線使用。</p>
 <div class="card">
-<p>遇到問題或有建議，請寫信給我們：</p>
+<p>遇到問題或有建議，歡迎寫信給我們。</p>
 <a class="btn" href="mailto:support@tuichengsanguo.com?subject=推城三國：衝陣 問題回報">寫信給客服</a>
 <p class="addr">support@tuichengsanguo.com</p>
-<p class="meta">來信請附上：手機型號與系統版本、遊戲版本（遊戲內「設定」最下面那一行）、當時在第幾關，以及截圖或錄影。</p>
+<p class="meta">請提供手機型號、系統版本、遊戲版本（在「設定」最下方）及遇到問題的關卡。如附截圖或錄影，請先遮住帳號、訂單和付款資訊。</p>
 </div>
 <h2>常見問題</h2>
 <p><strong>進度存在哪裡？換手機可以帶走嗎？</strong><br>存檔只存在這支手機上，沒有帳號也沒有雲端備份，所以沒辦法轉移到另一支手機。</p>
 <p><strong>刪除 App 會怎樣？</strong><br>刪除 App 或在「設定」裡按「重置存檔」，進度會一起刪除，無法復原。</p>
-<p><strong>需要網路嗎？</strong><br>核心遊戲可離線玩。播放自選廣告與商店交易時需要網路。</p>
-<p><strong>在哪裡看獎勵廣告？</strong><br>第一次升級或通過第 1 關後，在「養成 → 等級 → 免費補給」打開行營。也可從「任務 → 行營補給與軍需」進入。領完免費補給就可選擇看廣告加領金幣。離線滿 30 分鐘、領完基本離線收益後，也可能出現一筆加碼。</p>
-<p><strong>廣告暫時播不出來怎麼辦？</strong><br>廣告需要連線並由廣告服務提供。你可以稍後重試。免費行營補給和基本離線收益都可直接領取；擁有永久免看廣告的玩家可直接領取原本的廣告加碼。</p>
+<p><strong>需要網路嗎？</strong><br>戰鬥、養成和基本離線收益可離線使用。連線時，遊戲啟動後會查詢廣告隱私選擇、商店價格和已購權益。這些查詢不會扣款。</p>
+<p><strong>在哪裡看獎勵廣告？</strong><br>第一次升級或通過第 1 關後，從「任務 → 每日 → 行營補給與軍需」進入行營。也可以從「養成 → 等級」進入，按鈕會依狀態顯示「免費補給」、「廣告加碼」或「行營」。領完免費補給就可選擇看廣告加領金幣。離線滿 30 分鐘、領完基本離線收益後，也可能出現一筆加碼。</p>
+<p><strong>廣告暫時播不出來怎麼辦？</strong><br>廣告需要連線並由廣告服務提供。你可以稍後重試。免費行營補給和基本離線收益都可直接領取。擁有永久免看廣告的玩家可直接領取加碼。</p>
 <p><strong>招募要花錢嗎？機率在哪裡看？</strong><br>不用。招募只用遊戲內取得的招募令，每一項機率都在「招募」分頁公開。</p>
-<p><strong>永久商品怎麼恢復？</strong><br>在同一平台以原購買帳號登入商店，到遊戲內「設定 → 永久外觀」選擇「恢復購買」。恢復後可使用購得的永久權益，戰令旗幟依目前存檔的關卡進度解鎖。</p>
+<p><strong>商品沒有標價怎麼辦？</strong><br>商品沒有顯示價格時，請先確認網路與商店帳號，再點「重新讀取價格」。不必重複購買。</p>
+<p><strong>永久商品怎麼恢復？</strong><br>在同一平台登入原購買帳號，開啟「設定」，往上滑到「購買權益」，點「恢復購買」。也可到「行營」的「軍需」分頁，滑到最下方恢復。戰令旗幟會依目前存檔的關卡進度解鎖。</p>
 <p><strong>已付款卻沒有取得商品，或需要申請退款？</strong><br>先確認原購買帳號的商店訂單狀態。已完成付款的永久商品可在遊戲內按「恢復購買」。查詢交易或申請退款，請使用原購買平台的商店支援。</p>
+<p><strong>如何調整廣告隱私選項？</strong><br>在「設定」找到「隱私權與授權」，點「閱讀」。如果畫面顯示「廣告隱私選項」，就能在這裡調整。</p>
 <p><strong>廣告與內購服務會處理哪些資料？</strong><br>詳見<a href="privacy.html">隱私權政策</a>。</p>
-<p class="meta">English: Charge of the Three Kingdoms supports offline play, optional rewarded ads, permanent cosmetics and a one-time purchase to claim ad bonuses directly. Contact: <a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a>.</p>
+<p class="meta">Charge of the Three Kingdoms supports offline play. At startup, the game may check ad privacy choices, prices and purchases. To restore a purchase, sign in with the original store account, open Settings and scroll to Purchase Entitlements → Restore Purchases. For help, email <a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a>.</p>
 </main>
 <footer>開發者：嬌滴滴遊戲（JIAODIDI GAMES）・聯絡：<a href="mailto:support@tuichengsanguo.com">support@tuichengsanguo.com</a></footer>
 </body>
