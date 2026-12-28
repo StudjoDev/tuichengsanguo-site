@@ -52,7 +52,9 @@ export function registeredCampaign(query, referrer='') {
   const channels = ['x','youtube','ig','fb','threads','tiktok','reddit','note','bluesky','mastodon','discord','tap','press','appmikke','appvillage','appbase','gameyard'];
   const topics = ['shu12','spears','tactics','rivals','zhouyu','lubu','guanyu','guide','launch','nlgl_shu','snappy_readability'];
   const officialDuel = ['x','reddit'].includes(source) && campaign === 'shu11' && medium === 'organic_social';
-  if (!invite && !officialDuel && !fromDirectory && (!channels.includes(source) || !topics.includes(campaign) ||
+  // The earlier Korean roster post already used x/shu12. Keep this English tip distinct.
+  const recruitTip = source === 'x' && medium === 'organic_social' && campaign === 'recruit_en';
+  if (!invite && !officialDuel && !recruitTip && !fromDirectory && (!channels.includes(source) || !topics.includes(campaign) ||
       !['organic_social','referral'].includes(medium))) return;
   const tag = officialDuel ? 'intl18_duel_' + source : 'intl18_' + source + '_' + campaign;
   const params = {utm_source:source, utm_medium:medium, utm_campaign:campaign};

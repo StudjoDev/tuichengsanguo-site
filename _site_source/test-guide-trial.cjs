@@ -87,6 +87,11 @@ async function stores(page, selector, tag) {
     await page.goto(dest+query+'&utm_source=fb');
     assert.equal(new URL(await page.locator('#trial-link').getAttribute('href'),origin).href,origin+'/play/'+slug+'.html');
   }
+  // Both store pairs follow the post. Trial installs stay in the language-level bucket.
+  await page.goto(origin+'/guide/en/?utm_source=x&utm_medium=organic_social&utm_campaign=recruit_en&fbclid=injected#zhaoyun');
+  await stores(page,'main > .stores a','intl18_x_recruit_en');
+  await stores(page,'.hero-stores a','intl18_x_recruit_en');
+  assert.equal(await page.locator('#trial-link').getAttribute('href'),origin+'/play/en.html?via=x');
   assert.deepEqual(errors,[]);
   console.log(engine.name(),'8 locales, 48 screen sizes, 16 hero jumps, 8 trial routes, 8 conflicting sources passed');
  } finally {await browser.close()}

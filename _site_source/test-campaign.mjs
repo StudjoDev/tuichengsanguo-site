@@ -3,6 +3,13 @@ import {readFileSync} from 'node:fs';
 import {applyCampaign,registeredCampaign} from '../assets/attribution.mjs?v=6';
 
 const origin = 'https://tuichengsanguo.com';
+const tip = 'utm_source=x&utm_medium=organic_social&utm_campaign=recruit_en';
+const entry = registeredCampaign(new URLSearchParams(tip+'&extra=injected'));
+assert.equal(entry.tag,'intl18_x_recruit_en');
+assert.equal(entry.search,tip);
+for(const bad of [tip.replace('=x','=reddit'),tip.replace('organic_social','referral'),
+                  tip+'&utm_source=x',tip+'&utm_campaign=shu12',tip+'&utm_medium=organic_social'])
+  assert.equal(registeredCampaign(new URLSearchParams(bad)),undefined);
 for (const dir of ['','en/','ja/','ko/','zh-hans/','es/','th/','pt-br/']) {
   const html = readFileSync(dir+'index.html','utf8');
   assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=3"'));
