@@ -92,6 +92,7 @@ def guide(slug, locales, origin, play):
         for hero, action in zip(('zhaoyun', 'lvbu'), EXAMPLES[slug], strict=True)
     )
     headline = f"{name} | {title} · {text['zhaoyun']} · {text['lvbu']}"
+    card = f"{origin}/assets/recruit-{slug}.jpg"
     copy, done = ACTIONS[slug]
     share, challenge = SHARE[slug]
     url = origin + path(slug)
@@ -152,11 +153,17 @@ def guide(slug, locales, origin, play):
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{origin}{path('en')}">
-<meta property="og:image" content="{origin}/assets/og.jpg">
+<meta property="og:image" content="{card}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{preview}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{loc['og_locale']}">
 <meta property="og:site_name" content="{name}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{card}">
+<meta name="twitter:image:alt" content="{preview}">
 <meta property="og:title" content="{headline}">
 <meta property="og:description" content="{preview}">
 <meta property="og:url" content="{url}">

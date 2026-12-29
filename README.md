@@ -49,3 +49,9 @@ https://tuichengsanguo.com
 GamerFocus、Gamizm、PLiCy、AlGameExpert、GAMES.GG、IndieGaming.News 的刊登網址在 `assets/attribution.mjs` 以來源和活動碼配對。從首頁、攻略或沒有輸入比分的戰帖進入商店時，保留該活動碼。進入虎牢關試玩只保留 `via=press`，不區分這六家。站外自行改寫或刪除的參數無法用此方法還原。不要把活動碼、測試資料或點擊當作成交。驗證使用 `node _site_source/test-campaign.mjs` 和 `node _site_source/test-play.cjs`。
 
 本傳八語首頁和八語武將招募頁有 [Apple Smart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)。只給 app-id，沒有把瀏覽網址、戰帖分數、好友碼或分析標籤交給遊戲，不宣稱能直接跳到指定關卡。iOS 模擬器不會顯示此橫幅。試玩、戰帖、媒體、客服及其他作品的頁面不加入。搜尋站名依 [Google 網站名稱指引](https://developers.google.com/search/docs/appearance/site-names)只在根目錄列出繁體、英文及簡體品牌名。用 `python3 -B _site_source/test-links.py` 檢查。
+
+### 招募攻略分享預覽
+
+八語的 `/guide/` 連結各有一張 1200×630 預覽。社群預覽拿不到網址的 `#武將`，因此每張圖都介紹完整名冊，並列趙雲挑戰及呂布首勝兩種加入方式。分享給朋友的網址仍保留選定的武將。圖中標題、角色、關卡和條件由產生後的攻略頁讀取，不另抄譯文。圖片使用網站既有肖像與主視覺，僅供預覽，不會由一般頁面額外載入。
+
+更新標題、招募範例或相關素材後，先執行 `python3 -B _site_source/render.py`，再執行 `node _site_source/render-guide-cards.cjs` 重新輸出八張圖，最後執行 `node _site_source/test-guide.cjs` 檢查各語的圖片解碼、尺寸、替代文字與分享路徑。產圖與測試使用 Playwright 和本機 Chrome。用 `GUIDE_CARD_DIR` 可在正式輸出前檢視草稿。

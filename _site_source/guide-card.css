@@ -1,0 +1,49 @@
+/* A print layout of the recruitment guide for social previews. */
+* { box-sizing: border-box; }
+html,body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
+body {
+  background:
+    linear-gradient(to bottom, #120e09d6, #150f09bc 38%, #100c09de 75%, #100c09f5),
+    linear-gradient(90deg, #0c2a4ab5, transparent 46%, transparent 54%, #61190fb5),
+    #130f0a url('/assets/keyart.webp') center 31% / cover;
+  color: #fff7e4;
+  font: 700 34px / 1.3 system-ui, sans-serif;
+  text-align: center;
+  text-shadow: 0 3px 12px #120802;
+  padding: 37px 58px 35px;
+}
+a { color: inherit; text-decoration: none; }
+.brand { display: inline-flex; align-items:center; gap:25px; color: #ffd788; font-size: 31px; }
+.brand::before, .brand::after {
+  content: "";
+  width:130px;
+  height:2px;
+  background:linear-gradient(to right, transparent, #dfa554);
+}
+.brand::after { transform: rotate(180deg); }
+h1, strong { font: bold 74px / 1.16 Georgia, "Songti TC", serif; }
+h1 { margin: 12px 0 32px; }
+.examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: relative; }
+.examples::before {
+  content:"";
+  position:absolute;
+  top:6px;
+  left:50%;
+  height:99%;
+  width:1px;
+  background:linear-gradient(transparent,#ffeaba8c 25% 75%,transparent);
+}
+.examples a { padding-inline:20px; display:grid; justify-items:center; gap:9px; }
+.examples img {
+  width:190px;
+  height:190px;
+  filter: drop-shadow(0 6px 12px #1107058c);
+}
+.examples strong { display:block; font-size: 53px; }
+.examples span { display:block; }
+.examples span:first-of-type { color: #ffda8d; line-height:1.2; font-size:35px; }
+.examples span:last-of-type { font-size:37px; }
+h1, strong, span, .brand { white-space: nowrap; max-width:100%; }
+:lang(ko) h1, :lang(ko) strong, :lang(th) h1, :lang(th) strong { font-family: system-ui, sans-serif; }
+:lang(th) h1 { font-size:66px; line-height:1.4; margin-block:12px 23px; }
+:lang(th) .examples a { gap:8px; }

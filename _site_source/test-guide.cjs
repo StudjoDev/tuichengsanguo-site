@@ -39,6 +39,20 @@ const origin='https://tuichengsanguo.com';
       assert.equal(await meta('og:locale'),loc.og_locale);
       assert.equal(await meta('og:url'),url);
       assert.equal(await meta('twitter:card'),'summary_large_image');
+      const card = origin+'/assets/recruit-'+slug+'.jpg';
+      for (const prefix of ['og','twitter']) {
+        assert.equal(await meta(prefix+':image'),card);
+        assert.equal(await meta(prefix+':image:alt'),summary);
+      }
+      assert.equal(await meta('og:image:type'),'image/jpeg');
+      assert.equal(await meta('og:image:width'),'1200');
+      assert.equal(await meta('og:image:height'),'630');
+      assert.deepEqual(await page.evaluate(async src=>{
+        const img=new Image();
+        img.src=src;
+        await img.decode();
+        return [img.naturalWidth,img.naturalHeight];
+      },card),[1200,630]);
       for(const hero of ['zhaoyun','lvbu']){
         const [route,chapter,stage]=roster.gates[hero].split('-');
         const text=roster.text[slug];
