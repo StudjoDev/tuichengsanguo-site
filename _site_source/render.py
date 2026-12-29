@@ -150,7 +150,7 @@ def render():
             apple_url=apple_url(locale),
             feature_items=feature_items, language_links=language_links(locales, path),
             battle_style='?v=2' if slug in {"ja", "ko", "en"} else "",
-            battle_script=('\n<script type="module" src="/assets/battle-guides.mjs?v=1"></script>'
+            battle_script=('\n<script type="module" src="/assets/battle-guides.mjs?v=2"></script>'
                            if slug in {"ja", "ko", "en"} else ""),
         )
         outputs[f"{slug}/index.html"] = template.substitute(fields)

@@ -1,4 +1,12 @@
 // Pass only registered campaign labels to the two stores. Never forward raw query strings.
+// Exact pairs from our submission forms. Older directories already use the
+// full store label. GAMES.GG received the short language code on its website URL.
+const listings = new Map([
+  ['gamerfocus','intl18_gamerfocus_es'], ['gamizm','intl18_gamizm_en'],
+  ['plicy','intl18_plicy_ja'], ['algamexpert','intl18_algamexpert_en'],
+  ['indiegamingnews','intl18_indiegamingnews_en'], ['gamesgg','en']
+]);
+
 export function registeredCampaign(query, referrer='') {
   const keys = ['utm_source','utm_campaign','utm_medium'];
   if (keys.some(key => query.getAll(key).length > 1)) return;
@@ -38,6 +46,12 @@ export function registeredCampaign(query, referrer='') {
   let source = invite ? 'friend' : query.get('utm_source');
   const campaign = invite ? via : query.get('utm_campaign');
   const medium = invite ? 'referral' : query.get('utm_medium');
+  if (medium === 'referral' && listings.has(source) && listings.get(source) === campaign &&
+      !query.has('via') && !query.has('entry')) {
+    const tag = source === 'gamesgg' ? 'intl18_gamesgg_en' : campaign;
+    const params = {utm_source:source, utm_medium:medium, utm_campaign:campaign};
+    return {tag, params, search:new URLSearchParams(params).toString(), trial:'press'};
+  }
   // Only distinguish published press links when their exact referring
   // origin is available. Carry the resulting label across internal links.
   const directory = medium==='referral' && (

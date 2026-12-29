@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyCampaign,registeredCampaign} from '../assets/attribution.mjs?v=6';
+import {applyCampaign,registeredCampaign} from '../assets/attribution.mjs?v=7';
 
 const origin = 'https://tuichengsanguo.com';
 const tip = 'utm_source=x&utm_medium=organic_social&utm_campaign=recruit_en';
@@ -12,7 +12,7 @@ for(const bad of [tip.replace('=x','=reddit'),tip.replace('organic_social','refe
   assert.equal(registeredCampaign(new URLSearchParams(bad)),undefined);
 for (const dir of ['','en/','ja/','ko/','zh-hans/','es/','th/','pt-br/']) {
   const html = readFileSync(dir+'index.html','utf8');
-  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=3"'));
+  assert(html.includes('type="module" src="/assets/campaign-entry.mjs?v=4"'));
   for (const source of ['x','unknown','']) {
     const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>/g)].map(([tag,url])=>({
       href:new URL(url.replaceAll('&amp;','&'),origin+'/'+dir).href,
@@ -176,3 +176,29 @@ for(const q of ['private=1',bus+'&via=invite',bus+'&entry=a',bus+'&utm_campaign=
  assert.equal(registeredCampaign(new URLSearchParams(q),'https://gamebus.app/'),undefined);
 }
 console.log('GameBus exact host, locale switch, attribution precedence and private input checks passed');
+
+// Every accepted URL maps to exactly one store label across language changes.
+for (const [source,lang] of [['gamesgg','en'],['indiegamingnews','en'],['gamizm','en'],
+    ['plicy','ja'],['gamerfocus','es'],['algamexpert','en']]) {
+  const tag='intl18_'+source+'_'+lang;
+  const campaign=source==='gamesgg'?lang:tag;
+  const search='utm_source='+source+'&utm_medium=referral&utm_campaign='+campaign;
+  const links=['https://apps.apple.com/app/id6820594185','https://play.google.com/store/apps/details?id=com.studjo.sanguocats',
+    origin+'/duel/',origin+'/guide/en/',origin+'/ja/','https://example.com/'].map(href=>({href,hasAttribute:k=>k==='hreflang'}));
+  const hit=applyCampaign({origin,search:search+'&click=private'},{documentElement:{lang},querySelectorAll:()=>links});
+  assert.equal(hit.tag,tag);
+  assert.equal(hit.trial,'press');
+  assert.equal(hit.search,search);
+  const [apple,play,...next]=links.map(a=>new URL(a.href));
+  assert.equal(apple.searchParams.get('ct'),tag);
+  const params=new URLSearchParams(play.searchParams.get('referrer'));
+  assert.deepEqual(Object.fromEntries(params),{utm_source:source,utm_medium:'referral',utm_campaign:tag,utm_content:lang});
+  assert.equal(next.pop().href,'https://example.com/');
+  for (const url of next) assert.deepEqual(registeredCampaign(url.searchParams),hit);
+  for (const bad of [search+'&utm_source='+source,search+'&via=invite',search+'&entry=web',
+      search.replace('=referral','=organic_social'),search.replace('='+source+'&','='+source+'.com&'),
+      search.replace('='+campaign,'=wrong'),search+'&utm_campaign=en',search+'&utm_medium=other'])
+    assert.equal(registeredCampaign(new URLSearchParams(bad)),undefined);
+  for (const {href} of links) assert.doesNotMatch(href,/private|click|intl18_intl18/);
+}
+console.log('6 registered listing pairs across both stores, 3 internal destinations and conflict cases passed');

@@ -161,7 +161,7 @@ def guide(slug, locales, origin, play):
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="/assets/global-landing.css">
 <link rel="stylesheet" href="/assets/guide.css?v=3">
-<script type="module" src="/assets/campaign-entry.mjs?v=1"></script>
+<script type="module" src="/assets/campaign-entry.mjs?v=4"></script>
 <script type="module" src="/assets/guide.js?v=3"></script>
 </head>
 <body>

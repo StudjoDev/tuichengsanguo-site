@@ -1,6 +1,6 @@
 // Answer only the question in the referring post. Keep the ordinary landing
 // and the download buttons usable with scripts disabled or a stale template.
-import {registeredCampaign} from './attribution.mjs?v=6';
+import {registeredCampaign} from './attribution.mjs?v=7';
 
 const answers = new Map([
   ['ja/intl18_x_spears', [

@@ -136,6 +136,8 @@ async function entry(browser) {
     ['','zh-Hant','utm_source=gamemint&utm_medium=referral&utm_campaign=launch','gamemint'],
     ['en/','en','utm_source=pixelpicked&utm_medium=referral&utm_campaign=tactics','pixelpicked'],
     ['en/','en','utm_source=discord&utm_medium=referral&utm_campaign=tactics','discord'],
+    ['en/','en','utm_source=gamesgg&utm_medium=referral&utm_campaign=en&click=injected','press'],
+    ['es/','es','utm_source=gamerfocus&utm_medium=referral&utm_campaign=intl18_gamerfocus_es','press'],
     ['','zh-Hant','utm_source=fb&utm_medium=organic_social&utm_campaign=lubu&fbclid=injected','fb'],
     ['','zh-Hant','utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=injected','ig']
   ]){

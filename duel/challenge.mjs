@@ -1,4 +1,4 @@
-import {registeredCampaign} from '../assets/attribution.mjs?v=6';
+import {registeredCampaign} from '../assets/attribution.mjs?v=7';
 import {messages} from './messages.mjs?v=12';
 import {decode,encode} from './code.mjs';
 const el=id=>document.getElementById(id);

@@ -1,4 +1,4 @@
-import {applyCampaign} from './attribution.mjs?v=6';
+import {applyCampaign} from './attribution.mjs?v=7';
 const hit = applyCampaign(location, document);
 const note = document.getElementById('friend-note');
 if (note && hit?.tag === 'intl18_friend_invite') note.hidden = false;
@@ -11,7 +11,7 @@ if (korean && hit?.tag === 'intl18_gamebus_ko') {
 // Only a recognized channel travels to the demo. Omit referrer URLs,
 // campaign names, user-supplied text, scores and click IDs.
 const trial = document.getElementById('trial-link');
-const channel = new Map([
+const channel = hit?.trial ?? new Map([
   ['x','x'],['youtube','yt'],['ig','ig'],['fb','fb'],['threads','threads'],
   ['tiktok','tiktok'],['bluesky','bsky'],['reddit','reddit'],['note','note'],['press','press'],
   ['gamebus','gamebus'],['gamemint','gamemint'],['pixelpicked','pixelpicked'],['discord','discord']
