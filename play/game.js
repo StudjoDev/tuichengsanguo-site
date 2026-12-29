@@ -20,11 +20,18 @@
     vi:['vi','vi'],ms:['ms','ms'],id:['id','id'],
   };
   function language(value) {
-    const code=String(value||'').toLowerCase();
-    if(code.startsWith('zh'))return /hans|cn|sg/.test(code)?'zh-Hans':'zh-Hant';
-    if(code.split('-')[0]==='in')return 'id'; // Legacy Indonesian browser locale.
-    if(code.startsWith('pt'))return 'pt-BR';
-    return Object.keys(Translations).find(lang=>code.split('-')[0]===lang);
+    const parts=String(value||'').toLowerCase().split(/[-_]/);
+    const base=parts[0];
+    // Use written Chinese for Cantonese browsers. Respect an explicit
+    // script before falling back to the region, as in the mobile game.
+    if(base==='zh'||base==='yue'){
+      const script=parts.find(part=>part==='hant'||part==='hans');
+      if(script)return script==='hant'?'zh-Hant':'zh-Hans';
+      return parts[1]==='cn'||parts[1]==='sg'?'zh-Hans':'zh-Hant';
+    }
+    if(base==='in')return 'id'; // Legacy Indonesian browser locale.
+    if(base==='pt')return 'pt-BR';
+    return Object.keys(Translations).find(lang=>base===lang);
   }
   function setLanguage(lang) {
     locale=lang;words=Translations[lang];

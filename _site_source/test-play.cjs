@@ -14,8 +14,8 @@ const engine=process.argv.includes('--webkit')?webkit:chromium;
 async function save(page, label) {
   if(process.env.TRIAL_SHOTS) await page.screenshot({path:path.join(process.env.TRIAL_SHOTS,engine.name()+'-'+label+'.png')});
 }
-async function launch(browser){
-  const page=await browser.newPage({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
+async function launch(browser,locale){
+  const page=await browser.newPage({locale,viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
   page.setDefaultTimeout(5200);
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
@@ -67,6 +67,33 @@ async function panel(page,src,lang){
     assert.equal(gp.searchParams.get('hl'),lang);
     assert.match(await page.locator('[data-t=mission]').innerText(),/chưa|belum/);
   }
+}
+async function regionalLinks(browser) {
+  for(const [locale,lang] of [['yue-HK','zh-Hant'],['zh-HK','zh-Hant'],['ms-MY','ms'],['en-MY','en']]){
+    const page=await launch(browser,locale);
+    try{
+      await page.goto(origin+'/play/?via=fb&private=injected#beat=39');
+      await ready(page,lang);
+      assert.match(await page.locator('#intro').innerText(),/39/);
+      await save(page,locale+'-entry');
+      await page.locator('#pause').tap();
+      await panel(page,'fb',lang);
+      await page.waitForFunction(()=>document.querySelector('.download img').naturalWidth>0,null,{timeout:5200});
+      await save(page,locale+'-stores');
+      // A shared page wins over the browser, and the explicit language wins over both.
+      await page.goto(origin+'/play/ja.html?via=yt');
+      await ready(page,'ja');
+    }finally{await page.close()}
+  }
+  const page=await launch(browser,'en-MY');
+  try{
+    for(const [tag,lang] of [['zh-Hant-SG','zh-Hant'],['zh-Hans-HK','zh-Hans'],['yue-Hant-HK','zh-Hant'],['ms_MY','ms'],['zh-SG','zh-Hans'],['in-ID','id'],['zhunknown','ja']]){
+      await page.goto(origin+'/play/ja.html?via=yt&lang='+tag);
+      await ready(page,lang);
+      await page.locator('#pause').tap();
+      await panel(page,'yt',lang);
+    }
+  }finally{await page.close()}
 }
 async function entry(browser) {
   const page=await launch(browser);
@@ -217,6 +244,7 @@ async function fight(browser){
 (async()=>{
   const browser=await engine.launch(engine===chromium?{channel:'chrome',args:['--mute-audio']}:{executablePath:process.env.PLAYWRIGHT_WEBKIT_EXECUTABLE});
   try{
+    await regionalLinks(browser);
     await entry(browser);
     await fallback(browser);
     if(engine===chromium)await fight(browser);
