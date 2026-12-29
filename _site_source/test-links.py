@@ -11,15 +11,32 @@ class Page(HTMLParser):
     def __init__(self,path):
         super().__init__()
         self.links=[]
+        self.smart=[]
+        self.in_head=False
+        self.jsonld=None
+        self.data=[]
         self.ids=set()
         self.feed((root/path.lstrip('/')).read_text())
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
+        if tag=='head': self.in_head=True
+        if tag=='meta' and attrs.get('name')=='apple-itunes-app':
+            assert self.in_head,'Smart App Banner must be in the document head'
+            self.smart.append(attrs.get('content'))
+        if tag=='script' and attrs.get('type')=='application/ld+json':
+            self.jsonld=[]
         if 'id' in attrs:
             assert attrs['id'] not in self.ids, attrs['id']
             self.ids.add(attrs['id'])
         for name in ['href','src','poster']:
             if attrs.get(name): self.links.append((tag,attrs[name]))
+    def handle_data(self,data):
+        if self.jsonld is not None: self.jsonld.append(data)
+    def handle_endtag(self,tag):
+        if tag=='head': self.in_head=False
+        if tag=='script' and self.jsonld is not None:
+            self.data.append(json.loads(''.join(self.jsonld)))
+            self.jsonld=None
 def file_for(path):
     return path+'index.html' if path.endswith('/') else path
 paths={urlparse(n.text).path for n in parse(root/'sitemap.xml').iterfind('.//{*}loc')}
@@ -30,6 +47,18 @@ assert len(demo_paths)==11
 expected.update(demo_paths)
 assert paths==expected,(paths-expected,expected-paths)
 pages={file_for(path):Page(file_for(path)) for path in paths}
+banner_pages={file_for(prefix+v['path']) for v in locales.values() for prefix in ['', '/guide']}
+assert len(banner_pages)==16
+for path,page in pages.items():
+    expected_banner=['app-id=6820594185'] if path in banner_pages else []
+    assert page.smart==expected_banner, (path,page.smart)
+    site=[obj for obj in page.data if obj.get('@type')=='WebSite']
+    if path=='/index.html':
+        assert site==[{'@type':'WebSite','@context':'https://schema.org','url':origin+'/',
+                       'name':locales['zh-hant']['name'],
+                       'alternateName':[locales['en']['name'],locales['zh-hans']['name']]}],site
+    else: assert not site,path
+print(f'{len(banner_pages)} Apple app banners, {len(pages)-len(banner_pages)} other pages without a banner, one canonical website name')
 for locale in locales.values():
     path=locale['path']
     target='/press'+path

@@ -146,6 +146,7 @@ def guide(slug, locales, origin, play):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6820594185">
 <title>{headline}</title>
 <meta name="description" content="{preview}">
 <link rel="canonical" href="{url}">

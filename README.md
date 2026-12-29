@@ -47,3 +47,5 @@ https://tuichengsanguo.com
 八語媒體頁提供 60 秒網頁體驗，ZIP 只收錄手機版本素材與八語文字資料。八張 `assets/hulao-{zh-hant,zh-hans,en,ja,ko,th,es,pt-br}.jpg` 是各語遊玩時的關羽實際出招，另有 `assets/hulao-ja-lubu.jpg` 供日文目錄展示呂布登場。皆以遊戲專案 `tools/line_trial/capture.cjs` 的 `--wide` 模式擷取。體驗入口 `via=press` 供一般媒體，`via=rocket` 僅供 TEAM ROCKET GAMES，頁面不載入分析工具。
 
 GamerFocus、Gamizm、PLiCy、AlGameExpert、GAMES.GG、IndieGaming.News 的刊登網址在 `assets/attribution.mjs` 以來源和活動碼配對。從首頁、攻略或沒有輸入比分的戰帖進入商店時，保留該活動碼。進入虎牢關試玩只保留 `via=press`，不區分這六家。站外自行改寫或刪除的參數無法用此方法還原。不要把活動碼、測試資料或點擊當作成交。驗證使用 `node _site_source/test-campaign.mjs` 和 `node _site_source/test-play.cjs`。
+
+本傳八語首頁和八語武將招募頁有 [Apple Smart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)。只給 app-id，沒有把瀏覽網址、戰帖分數、好友碼或分析標籤交給遊戲，不宣稱能直接跳到指定關卡。iOS 模擬器不會顯示此橫幅。試玩、戰帖、媒體、客服及其他作品的頁面不加入。搜尋站名依 [Google 網站名稱指引](https://developers.google.com/search/docs/appearance/site-names)只在根目錄列出繁體、英文及簡體品牌名。用 `python3 -B _site_source/test-links.py` 檢查。
