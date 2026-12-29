@@ -82,6 +82,7 @@ h3 {font-size:clamp(1.18rem,1.6vw,1.4rem);line-height:1.26}
 .challenge a {margin-top:4px}
 .facts {border-left:1px solid var(--rule);padding-left:clamp(30px,4.4vw,68px)}
 .facts dl {display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:25px 0}
+.facts #studio {min-height:44px;margin-block:-8px;color:var(--jade);font-weight:600;text-decoration:underline;text-underline-offset:.18em}
 .facts dt {font-weight:600;color:var(--muted);font-size:.93rem;padding-top:.07rem}
 .stores {display:flex;gap:12px;flex-wrap:wrap}
 .stores a {padding:8px 18px;min-height:46px;justify-content:center;color:var(--jade);border:1px solid var(--jade);border-radius:5px;font-weight:650}

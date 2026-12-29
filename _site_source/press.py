@@ -15,6 +15,8 @@ SITE = 'https://tuichengsanguo.com'
 TRAILER = 'https://www.youtube.com/watch?v=VOD_95JuIKM'
 SHORT = 'https://www.youtube.com/shorts/d73HLjerSuQ'
 MAIL = 'support@tuichengsanguo.com'
+STUDIO = '嬌滴滴遊戲 (JIAODIDI GAMES)'
+PROFILE = 'https://play.google.com/store/apps/dev?id=8747538530971753725'
 INFO = json.loads((SOURCE / 'locales.json').read_text(encoding='utf-8'))
 COPY = json.loads((SOURCE / 'press.json').read_text(encoding='utf-8'))
 TEMPLATE = Template((SOURCE / 'press.html').read_text(encoding='utf-8'))
@@ -37,6 +39,7 @@ def links(slug):
     # Link directly to the same game and market as the published landing page.
     # Editorial copies of these links must not be counted as campaign traffic.
     return {
+        'studioName': STUDIO, 'studioURL': PROFILE,
         'siteurl': SITE + data['path'], 'trailer': TRAILER, 'short': SHORT, 'mail': MAIL,
         'app': f'https://apps.apple.com/{data["apple_store"]}/app/id6820594185',
         'playstore': 'https://play.google.com/store/apps/details?id=com.studjo.sanguocats&hl=' + data['play_language'],
@@ -47,9 +50,10 @@ def sheet(slug):
     c, url, data = COPY[slug], links(slug), INFO[slug]
     fields = [
         data['name'], c['pitch'], c['intro'], c['try'] + '\n' + c['trytext'],
-        c['info'] + '\n' + '\n'.join([c['platform']+' · iOS / Android',
+        c['info'] + '\n' + '\n'.join([c['studio']+' · '+STUDIO,
+                                        c['platform']+' · iOS / Android',
                                         c['lang']+' · '+c['langs'], c['price']]),
-        '\n'.join([url['siteurl'], url['app'], url['playstore']]),
+        '\n'.join([url['siteurl'], url['app'], url['playstore'], PROFILE]),
         c['reel'] + '\n' + TRAILER + '\n' + SHORT,
         c['galleryNote']+' '+c['version'], c['credits']+'\n'+c['disclosure'],
         c['contact']+'\n'+MAIL,

@@ -39,6 +39,14 @@ class PressPackage(unittest.TestCase):
                 self.assertEqual(info.external_attr >> 16, 0o100644)
                 self.assertFalse(info.extra or info.comment)
 
+    def test_studio_links(self):
+        for lang in LANGS:
+            with self.subTest(language=lang):
+                html = (ROOT / 'press' / press.FOLDERS[lang] / 'index.html').read_text()
+                self.assertEqual(html.count('id="studio"'), 1)
+                self.assertIn('href="https://play.google.com/store/apps/dev?id=8747538530971753725" rel="author">嬌滴滴遊戲 (JIAODIDI GAMES)</a>', html)
+                self.assertIn('<dt>'+press.COPY[lang]['studio']+'</dt>', html)
+
     def test_unchanged_art(self):
         with ZipFile(BytesIO(self.blob)) as archive:
             for dest, source in FILES.items():
@@ -54,6 +62,8 @@ class PressPackage(unittest.TestCase):
                     for value in ('support@tuichengsanguo.com', 'https://tuichengsanguo.com/',
                                   'https://apps.apple.com/', '/app/id6820594185',
                                   'https://play.google.com/store/apps/details?id=com.studjo.sanguocats&hl=',
+                                  '嬌滴滴遊戲 (JIAODIDI GAMES)',
+                                  'https://play.google.com/store/apps/dev?id=8747538530971753725',
                                   'VOD_95JuIKM', 'd73HLjerSuQ', '36', '32',
                                   'IA' if file in ('text/es.txt', 'text/pt-br.txt') else 'AI'):
                         self.assertIn(value, copy)

@@ -69,6 +69,9 @@ for path,page in pages.items():
     seen=set()
     for tag,link in page.links:
         u=urlparse(urljoin(origin+path,link))
+        if u.hostname=='play.google.com' and u.path=='/store/apps/dev':
+            assert path.startswith('/press/') and link=='https://play.google.com/store/apps/dev?id=8747538530971753725', (path, link)
+            continue  # Listing the studio is not a download link.
         if u.hostname=='play.google.com':
             assert parse_qs(u.query)['id']==['com.studjo.sanguocats'], link
             seen.add('android')
