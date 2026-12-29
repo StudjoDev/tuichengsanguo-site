@@ -129,7 +129,9 @@
       "next12": "下一關 1-2",
       "deploy12": "出戰・1-2",
       "heroes": "武將",
-      "trial": "招募挑戰"
+      "trial": "招募挑戰",
+      "openTrial": "前往招募挑戰",
+      "startTrial": "開始挑戰"
     },
     "zh-hans": {
       "liubei": "刘备",
@@ -207,7 +209,9 @@
       "next12": "下一关 1-2",
       "deploy12": "出战・1-2",
       "heroes": "武将",
-      "trial": "招募挑战"
+      "trial": "招募挑战",
+      "openTrial": "前往招募挑战",
+      "startTrial": "开始挑战"
     },
     "en": {
       "liubei": "Liu Bei",
@@ -285,7 +289,9 @@
       "next12": "Next 1-2",
       "deploy12": "Deploy 1-2",
       "heroes": "Heroes",
-      "trial": "Recruit trials"
+      "trial": "Recruit trials",
+      "openTrial": "Recruitment challenge",
+      "startTrial": "Start Trial"
     },
     "ja": {
       "liubei": "劉備",
@@ -363,7 +369,9 @@
       "next12": "次へ 1-2",
       "deploy12": "出陣・1-2",
       "heroes": "武将",
-      "trial": "登用挑戦"
+      "trial": "登用挑戦",
+      "openTrial": "登用戦へ",
+      "startTrial": "挑戦開始"
     },
     "ko": {
       "liubei": "유비",
@@ -441,7 +449,9 @@
       "next12": "다음 1-2",
       "deploy12": "출전 1-2",
       "heroes": "무장",
-      "trial": "등용 도전"
+      "trial": "등용 도전",
+      "openTrial": "영입전으로",
+      "startTrial": "도전 시작"
     },
     "th": {
       "liubei": "เล่าปี่",
@@ -519,7 +529,9 @@
       "next12": "ด่าน 1-2",
       "deploy12": "ออกรบ 1-2",
       "heroes": "ขุนพล",
-      "trial": "ท้าทายรับสมัคร"
+      "trial": "ท้าทายรับสมัคร",
+      "openTrial": "ไปศึกรับสมัคร",
+      "startTrial": "เริ่มท้าทาย"
     },
     "es": {
       "liubei": "Liu Bei",
@@ -597,7 +609,9 @@
       "next12": "Fase 1-2",
       "deploy12": "Desplegar 1-2",
       "heroes": "Héroes",
-      "trial": "Pruebas de recluta"
+      "trial": "Pruebas de recluta",
+      "openTrial": "Ir al reclutamiento",
+      "startTrial": "Iniciar reto"
     },
     "pt-br": {
       "liubei": "Liu Bei",
@@ -675,7 +689,9 @@
       "next12": "Fase 1-2",
       "deploy12": "Combater 1-2",
       "heroes": "Heróis",
-      "trial": "Desafios de recruta"
+      "trial": "Desafios de recruta",
+      "openTrial": "Ir ao recrutamento",
+      "startTrial": "Iniciar desafio"
     }
   }
 }

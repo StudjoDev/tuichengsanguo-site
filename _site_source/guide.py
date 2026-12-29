@@ -111,7 +111,7 @@ def guide(slug, locales, origin, play):
                 message = f'{stage} · {text[hero]} · {AUTO[slug]}'
             else:
                 message = challenge.format(stage=stage, hero=text[hero])
-                steps = f' data-route="{text["heroes"]} → {text[hero]} → {text["trial"]}"'
+                steps = f' data-route="{text["heroes"]} → {text[hero]} → {text["openTrial"]} → {text["startTrial"]}"'
         groups.setdefault(gate, []).append(f'<a data-tip="{message}"{steps} id="{hero}" href="#{hero}">{text[hero]}</a>')
     for gate in ROSTER['rewards']:
         groups.setdefault(gate, [])

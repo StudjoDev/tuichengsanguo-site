@@ -104,14 +104,16 @@ const origin='https://tuichengsanguo.com';
     assert.equal(await path.count(),Number(trial),slug+' '+id);
     if(trial){
       const t=roster.text[slug];
-      assert.equal(await path.textContent(),await page.locator('#'+id).getAttribute('data-tip')+' '+[t.heroes,t[id],t.trial].join(' → '));
+      assert.equal(await path.textContent(),await page.locator('#'+id).getAttribute('data-tip')+' '+[t.heroes,t[id],t.openTrial,t.startTrial].join(' → '));
       assert(await path.evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().bottom<=innerHeight && el.scrollWidth<=el.clientWidth));
     }
     const bounds=await page.locator('.hero-stores a').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().toJSON()));
     assert.equal(bounds.length,2);
     assert(bounds.every(b=>b.top>=0 && b.bottom<=640 && b.left>=0 && b.right<=360 && b.height>=44),slug+' '+id+' '+JSON.stringify(bounds));
    }
-   for(const [search,expected] of [['','intl18_roster_'+slug.replace('-','_')],
+   for(const [search,expected] of [['?utm_source=note&utm_medium=organic_social&utm_campaign=rivals','intl18_note_rivals'],
+      ['?utm_source=note&utm_medium=organic_social&utm_campaign=tactics','intl18_note_tactics'],
+      ['','intl18_roster_'+slug.replace('-','_')],
       ['?via=roster&private=secret','intl18_friend_roster'],
       ['?via=rostershare&private=secret','intl18_friend_rostershare'],
       ['?via=invite&private=secret','intl18_friend_invite'],

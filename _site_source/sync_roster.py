@@ -46,5 +46,6 @@ for slug, language in zip('zh-hant zh-hans en ja ko th es pt-br'.split(), 'zh_TW
                          'first':tr('首次通關'),
                          'next12':tr('下一關 %s') % '1-2',
                          'deploy12':tr('%s・%s') % (tr('出戰'), '1-2'),
-                         'heroes':tr('武將'), 'trial':tr('招募挑戰')}
+                         'heroes':tr('武將'), 'trial':tr('招募挑戰'),
+                         'openTrial':tr('前往招募挑戰'), 'startTrial':tr('開始挑戰')}
 (here/'roster.json').write_text(json.dumps(out, ensure_ascii=False, indent=2)+'\n')
