@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 810" preserveAspectRatio="xMidYMin slice" fill="none">
+ <defs>
+  <path id="ranges" d="M0 253l64-42 44 17 50-62 74 65 33-8 62 52 114 16 68-26 71 71 89-11 94 54 92-24 74 41 65-118 95 40 103-72 75 36 81-42 39 44 97-57 37-63 33 20 86-40v700H0Z"/>
+  <path id="wind" d="M0 33h91c30 0 42-10 42-22s-23-11-23 0c0 6 10 8 12 2M-24 40h136c43 0 32-20 60-20h43m-239 29h65"/>
+  <path id="fort" d="M9 104V55h7V38L2 33Q49 30 59 9h6q10 21 56 24l-14 5v17h8v49h-13V80H94v24H70V90a9 9 0 0 0-18 0v14H29V80h-7v24zm22-65v12h10V39zm24 0v12h11V39zm25 0v12h10V39z" fill-rule="evenodd"/>
+ </defs>
+ <use href="#ranges" fill="#295461" opacity=".57"/>
+ <g stroke="#88b8bf" opacity=".28"><use href="#ranges"/><use href="#ranges" y="7"/><use href="#ranges" y="13"/></g>
+ <path fill="#153948" d="M0 257l96 20 45-43 57 4 49-39 130 49 73 28 61 52 91 25 136 78 302-69 60-36 68-30 68-61 56 17 65-78 31 27 51 6 41 68 120-20v592H0Z"/>
+ <g fill="#0e2635"><use href="#fort" transform="translate(72 214) scale(.65)"/><use href="#fort" transform="translate(1460 220) scale(.9)"/></g>
+ <path fill="#0e2635" d="M0 294l112-25 76 26 57-26 99 46 132 7 135 54 186 32 194-17 143-45 196 21 134-66 52 8 84-61v572H0Z"/>
+ <g stroke="#8ab7bd" stroke-width="1.4" stroke-linecap="round" opacity=".3">
+  <use href="#wind" transform="translate(245 147) scale(.85)"/><use href="#wind" transform="translate(1290 97) scale(-.6 .6)"/>
+  <use href="#wind" transform="translate(1418 163) scale(.87)"/><use href="#wind" transform="translate(172 93) scale(-.6 .6)"/>
+ </g>
+ <g fill="#ffda86">
+  <circle cx="361" cy="90" r="1.4"/><circle cx="1229" cy="165" r="1.8"/><circle cx="1369" cy="93" r="1.5"/>
+  <circle cx="488" cy="168" r="1.2"/><circle cx="121" cy="210" r="1.5"/><circle cx="1452" cy="136" r="1"/>
+ </g>
+</svg>
