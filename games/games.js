@@ -13,7 +13,9 @@
         referrer.set('utm_medium', 'organic_social');
         url.searchParams.set('referrer', referrer.toString());
       } else {
-        url.searchParams.set('ct', 'games_tw_' + source + '_main');
+        const game = link.closest('article').id;
+        if (!['main', 'guard'].includes(game)) return;
+        url.searchParams.set('ct', 'games_tw_' + source + '_' + game);
       }
       link.href = url.href;
     });
