@@ -101,6 +101,48 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 .g-item{flex:0 0 72%;max-width:280px;scroll-snap-align:start}
 .h2{font-size:30px!important}
 }
+/* Series navigation */
+#series{padding:26px 0 32px;background:radial-gradient(ellipse at 50% 130%,#35251566,transparent 78%),#110e0b;border-block:1px solid #685033}
+#series h2,#series h3{margin:0;display:flex;align-items:center;justify-content:center;text-align:center}
+#series h2{color:#fae4b8;font:900 26px/1.45 "Noto Serif TC","Songti TC",serif;letter-spacing:.12em;gap:16px}
+#series h2::before,#series h2::after{content:"";width:48px;height:9px;background:#d6af67;clip-path:polygon(0 44%,80% 44%,90% 0,100% 50%,90% 100%,80% 56%,0 56%)}
+#series h2::after{transform:scaleX(-1)}
+#series .roster{margin-top:16px;display:grid;grid-template-columns:2fr 1fr;gap:26px}
+#series .company{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#series .company:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+#series h3{grid-column:1/-1;gap:12px;color:#eac581;font:700 15px/1.5 "Noto Sans TC",sans-serif;letter-spacing:.08em}
+#series .company:last-child h3{color:#d8c5ae}
+#series h3::before,#series h3::after{content:"";flex:1;height:1px;background:#735831}
+#series a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;color:#fff0cf;line-height:1.45;text-decoration:none}
+#series a:hover,#series a:focus-visible{background:#f3c16f12;color:#ffe6a1}
+#series a:hover b,#series a:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#series svg{width:42px;flex:none;color:#ffe3a2}
+#series b{display:block;font:900 23px/1.3 "Noto Serif TC","Songti TC",serif;letter-spacing:.06em}
+#series small{display:block;font-size:14px;margin-top:4px;color:#d9cdb8}
+#series a::after{content:"";width:7px;height:7px;border-top:1.5px solid #d6af67;border-right:1.5px solid #d6af67;transform:rotate(45deg)}
+@media(max-width:1060px){
+ #series .roster{gap:16px}
+ #series a{gap:8px}
+ #series svg{width:36px}
+}
+@media(max-width:927px){
+ #series .roster{grid-template-columns:1fr;gap:18px}
+ #series .company:last-child{width:calc(50% - 4px);justify-self:center}
+}
+@media(max-width:615px){
+ #series{padding:22px 0 24px}
+ #series h2{font-size:23px;gap:12px}
+ #series h2::before,#series h2::after{width:35px}
+ #series .company{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #series .company:last-child{width:100%}
+ #series a{min-height:68px;gap:clamp(6px,2.5vw,12px)}
+ #series a span{min-width:70px}
+ #series b{font-size:21px}
+}
+@media(max-width:355px){
+ #series a{gap:5px}
+ #series svg{width:32px}
+}
 </style>
 <script type="module" src="/assets/campaign-entry.mjs?v=4"></script>
 <link rel="stylesheet" href="/assets/update.css?v=3">
@@ -157,6 +199,44 @@ a:focus-visible,summary:focus-visible{outline:2px solid #e2c07e;outline-offset:4
 <!-- invite:end -->
 </div>
 </section>
+
+<nav id="series" aria-labelledby="series-heading">
+<div class="wrap">
+<h2 id="series-heading">推城三國系列</h2>
+<div class="roster">
+<div class="company">
+<h3>已開放下載</h3>
+<a href="/games/#main" aria-label="本傳，出兵策略，已開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#25614d" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M3 24V10h5v4h5v-4h6v4h5v-4h5v14H3Zm10 0v-4a3 3 0 0 1 6 0v4M16 10V2l8 2-8 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>本傳</b><small>出兵策略</small></span>
+</a>
+<a href="/games/#survivors" aria-label="倖存，走位生存，已開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#994427" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M4 19v-6l6-7h11l7 7v6H4Zm0-6h24M9 13l5-7m4 7V6m-9 7v6m14-6v6M7 22a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm12 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>倖存</b><small>走位生存</small></span>
+</a>
+<a href="/games/#guard" aria-label="鎮守，單將塔防，已開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#275a88" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M3 12Q11 11 16 3q5 8 13 9L25 15H7Zm6 3-2 10h18l-2-10m-9 10v-6h4v6M16 3V1m-6 5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>鎮守</b><small>單將塔防</small></span>
+</a>
+<a href="/games/#charge" aria-label="衝陣，放置養成，已開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#834662" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M4 25 23 6m-6 2L28 2l-5 11-1-5-5 0Zm-4 4 5 5m-6-3q-6 0-9 6l8-3m5 1q0 5-6 8l3-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>衝陣</b><small>放置養成</small></span>
+</a>
+</div>
+<div class="company">
+<h3>尚未開放下載</h3>
+<a href="/games/#order" aria-label="軍令，回合制卡牌，尚未開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#664b83" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M9 5a3 3 0 0 1 3-3h15a3 3 0 0 0-3 3v17a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3Zm-3 20a3 3 0 0 1-3-3v-2h14v2a3 3 0 0 0 3 3M12 10l4-4 5 4m-8 2h7l-4 5-2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>軍令</b><small>回合制卡牌</small></span>
+</a>
+<a href="/games/#tower" aria-label="鎮關，策略塔防，尚未開放下載，查看玩法">
+<svg viewBox="0 0 44 58" aria-hidden="true" focusable="false"><path d="M4 3H40V55L22 46 4 55Z" fill="#81532c" stroke="#bd955a"/><path d="M1 3H43" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path transform="translate(6 11)" d="M3 25V12l3-4 4 4v4h12v-4l4-4 3 4v13H3m10 0v-4a3 3 0 0 1 6 0v4M12 16V8h8v8M9 8l7-6 7 6H9ZM3 12h7m12 0h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><b>鎮關</b><small>策略塔防</small></span>
+</a>
+</div>
+</div>
+</div>
+</nav>
 
 <a href="/duel/" style="display:block;background:#271a10;color:#f4d48e;text-align:center;padding:16px;font-weight:700">蜀軍 1-1 好友戰帖　比比誰守住更多營寨 →</a>
 <!-- guide:start -->
